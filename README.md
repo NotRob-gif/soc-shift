@@ -2,7 +2,9 @@
 
 **A Security+ practice RPG set on a university campus** · Browser demo · One incident · About 15–25 minutes
 
-**[Get the offline demo](SOC-Shift-V1-Offline.html)** · On the file page, select **Download raw file** (down arrow). Open the saved HTML file in Chrome or Edge. GitHub cannot preview this large file.
+## [▶ Play SOC Shift in your browser](https://notrob-gif.github.io/soc-shift/)
+
+Nothing to install. Works on desktop and phone-size screens.
 
 [Testing](docs/TESTING.md) · [Credits](docs/CREDITS.md)
 
@@ -55,7 +57,7 @@ The incident is fictional. All email and log exhibits are local text with reserv
 
 ## Play offline
 
-Open **SOC-Shift-V1-Offline.html** in a desktop browser. This single file contains the game, Phaser, art, fonts and music. After you have the file, you can disconnect from the internet and double-click it. No server or installation is needed to play. Keep the file in the same location and use the same browser for Continue. Browser settings can limit local file saves. A hosted copy would keep separate progress.
+Download [SOC-Shift-V1-Offline.html](SOC-Shift-V1-Offline.html) by selecting **Download raw file** (down arrow) on its page, since GitHub cannot preview a file this large. Then open it in a desktop browser. This single file contains the game, Phaser, art, fonts and music. After you have the file, you can disconnect from the internet and double-click it. No server or installation is needed to play. Keep the file in the same location and use the same browser for Continue. Browser settings can limit local file saves. The online version keeps separate progress.
 
 To generate the standalone file from this repository, run the following once with Node.js 22.12 or newer. The packager uses only built-in modules and refuses to overwrite an existing file.
 
