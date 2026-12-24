@@ -2,7 +2,7 @@
 
 **A Security+ practice RPG set on a university campus** · Browser demo · One incident · About 15–25 minutes
 
-**[Download the offline demo (23.8 MB)](https://github.com/NotRob-gif/soc-shift/raw/refs/heads/main/SOC-Shift-V1-Offline.html)** · Save the HTML file and open it in a desktop browser.
+**[Get the offline demo](SOC-Shift-V1-Offline.html)** · On the file page, select **Download raw file** (down arrow). Open the saved HTML file in Chrome or Edge. GitHub cannot preview this large file.
 
 [Testing](docs/TESTING.md) · [Credits](docs/CREDITS.md)
 
