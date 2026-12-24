@@ -3634,8 +3634,10 @@ function draw() {
           .filter((i) => i !== -1),
       ),
     );
-    while (piles[0].length)
-      game.deck.push(...shuffle(piles.map((p) => p.pop())));
+    while (piles.some((p) => p.length))
+      game.deck.push(
+        ...shuffle(piles.filter((p) => p.length).map((p) => p.pop())),
+      );
   }
   return game.deck.pop();
 }

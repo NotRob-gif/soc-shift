@@ -6,7 +6,7 @@ Nothing to install. Click the link and the game starts.
 
 **A Security+ practice RPG set on a university campus** · Browser demo · One incident · About 15–25 minutes
 
-[Testing](docs/TESTING.md) · [Credits](docs/CREDITS.md)
+[Contribute](CONTRIBUTING.md) · [Testing](docs/TESTING.md) · [Credits](docs/CREDITS.md) · [License](LICENSE)
 
 [![SOC Shift title screen with the campus and three companions at sunset](docs/title.png)](https://notrob-gif.github.io/soc-shift/)
 
@@ -85,6 +85,10 @@ Run **npm test** with Node.js 22.12 or later to check the question bank. The [br
 * **HTML, CSS and JavaScript modules** provide the interface, battle state, incident progression, responsive layouts and local persistence. The world loop sleeps during quizzes and menus.
 * [World](src/world.js) and [characters](src/people.js) handle exploration. [Game flow](src/main.js), [case evidence](src/case.js) and [questions](src/questions.js) keep authored data separate from rendering.
 * [Browser tests](tests/play.mjs) play through the UI using Playwright. [Content checks](tests/content.mjs) validate bank structure and objective coverage.
+
+## Contributing
+
+Questions, story ideas, bug reports and art are welcome, and you don't need to code. Start with the [contributing guide](CONTRIBUTING.md). SOC Shift is shared under the [MIT License](LICENSE). Phaser and the fonts keep [their own licenses](docs/CREDITS.md#bundled-third-party-software).
 
 ## Development disclosure
 

@@ -2,6 +2,7 @@
   "name": "soc-shift",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A browser RPG for practicing incident response and Security+ concepts",
   "scripts": {

@@ -172,7 +172,7 @@ function controls(close) {
 function about() {
   modal(
     head('SOC Shift • Demo v1.0', 'About') +
-      `<p>One morning at Mesa Vista University. A suspicious email. Your first shift in a security operations center.</p><p>Play a 15–25 minute campus RPG with 45 original practice questions mapped to all five CompTIA Security+ SY0-701 domains.</p><p>Independent study demo. Not affiliated with or endorsed by CompTIA. All people, records and systems are fictional.</p>`,
+      `<p>One morning at Mesa Vista University. A suspicious email. Your first shift in a security operations center.</p><p>Play a 15–25 minute campus RPG with ${questions.length} original practice questions mapped to all five CompTIA Security+ SY0-701 domains.</p><p>Independent study demo. Not affiliated with or endorsed by CompTIA. All people, records and systems are fictional.</p>`,
     [['Back', title, 'btn primary']],
     title,
   );
@@ -664,8 +664,10 @@ function draw() {
           .filter((i) => i !== -1),
       ),
     );
-    while (piles[0].length)
-      game.deck.push(...shuffle(piles.map((p) => p.pop())));
+    while (piles.some((p) => p.length))
+      game.deck.push(
+        ...shuffle(piles.filter((p) => p.length).map((p) => p.pop())),
+      );
   }
   return game.deck.pop();
 }

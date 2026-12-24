@@ -26,7 +26,7 @@ Run the following from the repository root. The structure check needs only Node.
 npm test
 ```
 
-This checks 45 distinct prompts, four distinct nonempty choices each, explanations, nine items per domain and coverage of all 28 objective codes. Answer keys and explanations were also reviewed for consistency with their scenarios. These checks do not establish official exam equivalence or independent expert validation.
+This checks 45 distinct prompts, four distinct nonempty choices each, explanations, at least nine items per domain and coverage of all 28 objective codes. Answer keys and explanations were also reviewed for consistency with their scenarios. These checks do not establish official exam equivalence or independent expert validation.
 
 For the optional browser suite, install Playwright locally and start the server.
 
