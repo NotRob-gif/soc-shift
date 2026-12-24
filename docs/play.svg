@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="44" viewBox="0 0 202 44" role="img" aria-label="Play Live Demo">
+  <rect width="202" height="44" rx="7" fill="#11203f"/>
+  <rect x="2" y="2" width="198" height="40" rx="5" fill="#ffd36a"/>
+  <path fill="#11203f" d="M20 12v20l16-10z"/>
+  <text x="48" y="28" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#11203f">Play Live Demo</text>
+</svg>
