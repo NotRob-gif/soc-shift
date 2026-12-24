@@ -1,14 +1,14 @@
 # SOC Shift
 
+## [▶ Play from your browser](https://notrob-gif.github.io/soc-shift/)
+
+Nothing to install. Click the link and the game starts.
+
 **A Security+ practice RPG set on a university campus** · Browser demo · One incident · About 15–25 minutes
-
-## [▶ Play SOC Shift in your browser](https://notrob-gif.github.io/soc-shift/)
-
-Nothing to install. Works on desktop and phone-size screens.
 
 [Testing](docs/TESTING.md) · [Credits](docs/CREDITS.md)
 
-![SOC Shift title screen with the campus and three companions at sunset](docs/title.png)
+[![SOC Shift title screen with the campus and three companions at sunset](docs/title.png)](https://notrob-gif.github.io/soc-shift/)
 
 A student preparing for a help desk internship joins Mesa Vista University's security operations center. A grant offer appears in student inboxes. Minutes later, a library notice points to the same unfamiliar domain. Can you connect the reports and help the response team contain the incident?
 
