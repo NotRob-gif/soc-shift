@@ -226,7 +226,10 @@ try {
   if (start !== 2) {
     await click(label('Review misses'));
     await shot('review');
-    await click(label('Summary'));
+    const misses = result.answers.length - 28;
+    for (let n = 1; n < misses; n++) await click(label('Next'));
+    await click(label('Done'));
+    await get('.ending').waitFor();
   }
   await click(label('Title'));
   await click(label('Continue'));

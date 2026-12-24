@@ -883,7 +883,7 @@ function review(list, n) {
       ...(n ? [['Previous', () => review(list, n - 1)]] : []),
       [
         n < list.length - 1 ? 'Next' : 'Done',
-        () => (n < list.length - 1 ? review(list, n + 1) : summary),
+        () => (n < list.length - 1 ? review(list, n + 1) : summary()),
         'btn primary',
       ],
     ],
