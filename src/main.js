@@ -30,10 +30,48 @@ stars();
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(saveKey));
-    return data?.version === 1 ? data : null;
+    return validSave(data) ? data : null;
   } catch {
     return null;
   }
+}
+// Anyone using this browser can edit a save, so check every field before the
+// game puts it on the page. A save that fails is ignored, and New Game works.
+function validSave(g) {
+  const whole = (n, low, high) => Number.isInteger(n) && n >= low && n <= high;
+  const list = (items, check) => Array.isArray(items) && items.every(check);
+  const question = (i) => whole(i, 0, questions.length - 1);
+  if (
+    g?.version !== 1 ||
+    !whole(g.stage, 0, missions.length) ||
+    !whole(g.step, 0, 99) ||
+    !Object.hasOwn(names, g.room) ||
+    !Number.isFinite(g.x) ||
+    !Number.isFinite(g.y) ||
+    !list(g.deck, question) ||
+    !list(g.clues, (clue) => typeof clue === 'string') ||
+    !list(g.answers, (a) => question(a?.q) && whole(a.pick, 0, 3))
+  )
+    return false;
+  // The companion and its name are chosen together at the end of stage 0.
+  if (g.stage > 0) {
+    if (typeof g.name !== 'string' || !whole(g.pet, 0, 2)) return false;
+  } else if (g.name !== undefined || g.pet !== undefined) return false;
+  const b = g.battle;
+  if (b === undefined) return true;
+  return (
+    whole(b?.id, 0, threats.length - 1) &&
+    whole(b.enemy, 0, threats[b.id][1]) &&
+    whole(b.hp, 0, threats[b.id][2]) &&
+    whole(b.round, 1, 1e6) &&
+    whole(b.turn, 0, 1) &&
+    question(b.q) &&
+    list(b.order, (i) => whole(i, 0, 3)) &&
+    b.order.length === 4 &&
+    new Set(b.order).size === 4 &&
+    ['ask', 'feedback', 'foe'].includes(b.phase) &&
+    (whole(b.pick, 0, 3) || (b.phase === 'ask' && b.pick === undefined))
+  );
 }
 function title() {
   view = 'title';
@@ -107,6 +145,13 @@ const domains = [
 ];
 const escapeText = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+// Other people can contribute questions. Show their text as text, never as code.
+const safeQuestions = questions.map((q) => ({
+  objective: escapeText(q.objective),
+  prompt: escapeText(q.prompt),
+  explanation: escapeText(q.explanation),
+  choices: q.choices.map(escapeText),
+}));
 const shuffle = (list) => {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -760,7 +805,7 @@ function combatant(name, i, value, max, css) {
 function battle(animate = false) {
   save();
   const b = game.battle,
-    q = questions[b.q],
+    q = safeQuestions[b.q],
     foe = b.phase === 'foe',
     ask = b.phase === 'ask';
   const [enemy, total, max, type] = threats[b.id];
@@ -873,7 +918,7 @@ function summary() {
 }
 function review(list, n) {
   const a = list[n],
-    q = questions[a.q];
+    q = safeQuestions[a.q];
   modal(
     head(
       'Review • ' + (n + 1) + ' of ' + list.length,
