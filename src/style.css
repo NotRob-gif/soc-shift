@@ -242,9 +242,47 @@ h1 canvas {
   color: white;
 }
 .hints {
+  right: 2%;
+  white-space: nowrap;
+}
+.credits {
+  position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  bottom: max(env(safe-area-inset-bottom), clamp(20px, 4.7vh, 57px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 25px 13px;
+  border-radius: 5px;
+  background: #171232ca;
+  box-shadow: 0 2px 0 #191232, inset 0 0 0 1px #7762ae9c;
+  color: white;
+  font: 17.28px / 1.38 "Segoe UI", Tahoma, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px #191232, 0 0 8px #1f133d;
   white-space: nowrap;
+}
+.credits strong {
+  color: #ffdb82;
+}
+.credits .git {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font: bold 16px / 1.38 "Cascadia Mono", "Lucida Console", "Courier New", monospace;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  touch-action: manipulation;
+}
+.credits .git:hover {
+  text-decoration: underline;
+}
+.credits svg {
+  width: 21px;
+  height: 21px;
 }
 kbd {
   background: var(--cream);
@@ -343,6 +381,64 @@ kbd:last-of-type {
   }
   .hints {
     display: none;
+  }
+}
+/* Leave room below the menu for the creator credit. */
+@media (orientation: landscape) and (min-height: 541px) and (max-height: 960px) {
+  #menu {
+    top: 43%;
+  }
+}
+@media (max-width: 1050px) {
+  .hints {
+    inset: 2.6% auto auto 2%;
+  }
+}
+@media (max-width: 660px) {
+  .credits {
+    font-size: 16px;
+  }
+  .credits .git {
+    font-size: 14.88px;
+  }
+}
+@media (max-height: 690px) {
+  .credits {
+    bottom: max(13px, env(safe-area-inset-bottom));
+    padding: 8px 16px;
+    gap: 6px;
+    font-size: 15.36px;
+  }
+  .credits .git {
+    font-size: 14.56px;
+  }
+}
+@media (max-width: 460px), (max-width: 620px) and (orientation: landscape) {
+  .version {
+    top: max(14px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .credits {
+    flex-direction: row;
+    gap: 16px;
+    font-size: 13.6px;
+  }
+  .credits .git {
+    font-size: inherit;
+  }
+}
+@media (orientation: landscape) and (max-height: 440px) {
+  #menu {
+    font-size: 4.5vh;
+  }
+}
+@media (orientation: landscape) and (max-width: 440px) {
+  .credits {
+    font-size: 3vw;
+    gap: 2vw;
+    padding-inline: 2vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
