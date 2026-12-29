@@ -35,6 +35,16 @@ let lab = null,
   past = [],
   typing = '';
 
+// A saved lab is used only if its screens and checks can be built from it.
+function opens(item, state) {
+  try {
+    item.view(state);
+    item.guide.forEach(([, done]) => done(state));
+    return grade(item, state).length > 0;
+  } catch {
+    return false;
+  }
+}
 function readSave() {
   try {
     const store = session ? sessionStorage : localStorage;
@@ -45,7 +55,9 @@ function readSave() {
         const saved = data.labs?.[item.slug];
         if (!saved) continue;
         const ok =
-          valid(item, saved.state) && (item.check?.(saved.state) ?? true);
+          valid(item, saved.state) &&
+          (item.check?.(saved.state) ?? true) &&
+          opens(item, saved.state);
         book.labs[item.slug] = {
           passed: saved.passed === true,
           ...(ok ? { state: saved.state } : {}),
