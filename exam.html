@@ -23,7 +23,7 @@ body::before {
   background:linear-gradient(180deg,#0b16388a,#131d4055 40%,#0a1537ba),url(assets/sunset.png) center / cover;
 }
 header,main,footer {max-width:960px; margin-inline:auto}
-header,footer,.row,.headband,.strip,.actions,.report,.brand,.tabs {display:flex; align-items:center; gap:12px}
+header,footer,nav,.row,.headband,.strip,.actions,.report,.brand,.tabs {display:flex; align-items:center; gap:12px}
 header,footer,.row,.headband,.strip {justify-content:space-between; flex-wrap:wrap}
 header {padding:clamp(14px,3.5vh,36px) 2px 20px; color:white}
 .brand {font:700 32px/1 Pixel,monospace; text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink); letter-spacing:-1px}
@@ -154,6 +154,7 @@ dialog .actions:last-child {justify-content:flex-end;margin-top:20px}
   .grid {grid-template-columns:repeat(6,1fr)}
   .grid button {min-height:38px}
 }
+@media(max-width:440px) {nav {width:100%} nav .return {flex:auto}}
 @media(max-width:375px) {
   .nav button {padding:7px 9px;font-size:14px}
   .grid {grid-template-columns:repeat(5,1fr)}
@@ -165,7 +166,7 @@ dialog .actions:last-child {justify-content:flex-end;margin-top:20px}
 <body>
   <header>
     <div class="brand"><img src="./assets/shield.svg" alt="">SOC SHIFT</div>
-    <a class="return" href="./">‹ Main menu</a>
+    <nav aria-label="Game"><a class="return" id="labs-link" href="./labs.html">Practice Labs</a><a class="return" href="./">‹ Main menu</a></nav>
   </header>
   <p id="storage" role="alert" hidden>Browser storage is unavailable. Keep this page open to preserve your progress.</p>
   <main id="exam"><div class="paper pad">Loading practice questions…</div></main>
