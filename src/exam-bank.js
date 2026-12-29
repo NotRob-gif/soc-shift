@@ -1784,5 +1784,1317 @@ export const bank = [
     "pick": 1,
     "why": "A UPS supplies immediate temporary power until a generator takes over or a safe shutdown is possible.",
     "v7": "3.4"
+  },
+  {
+    "id": 110,
+    "obj": "1.1",
+    "prompt": "A dean says she never approved a contract. The contract carries her digital signature, and it verifies against her certificate. Which security goal does this support?",
+    "choices": [
+      "Non-repudiation",
+      "Availability",
+      "Confidentiality",
+      "Redundancy"
+    ],
+    "pick": 1,
+    "why": "Non-repudiation means someone cannot credibly deny an action. Only her private key could have made that signature. Confidentiality is about who can read the contract.",
+    "v7": "1.2"
+  },
+  {
+    "id": 111,
+    "obj": "1.1",
+    "prompt": "University leaders review and sign a risk assessment every year. Which category of control is this?",
+    "choices": [
+      "Managerial",
+      "Technical",
+      "Physical",
+      "Corrective"
+    ],
+    "pick": 1,
+    "why": "Managerial controls oversee the security program, such as risk assessments and policy reviews. Technical controls are built into systems. Corrective describes what a control does, not its category.",
+    "v7": "1.1"
+  },
+  {
+    "id": 112,
+    "obj": "1.1",
+    "prompt": "A new policy tells staff to lock their screens when they step away. Nothing in the system enforces it. Which type of control is the policy?",
+    "choices": [
+      "Directive",
+      "Preventive",
+      "Detective",
+      "Compensating"
+    ],
+    "pick": 1,
+    "why": "A directive control tells people what to do. A forced screen lock would be preventive, because it would act by itself.",
+    "v7": "1.1"
+  },
+  {
+    "id": 113,
+    "obj": "1.1",
+    "prompt": "In a zero trust design, which component looks at policy and risk signals and makes the final decision to grant or deny a request?",
+    "choices": [
+      "Policy engine",
+      "Policy enforcement point",
+      "Data plane",
+      "Jump server"
+    ],
+    "pick": 1,
+    "why": "The policy engine decides. The policy enforcement point carries out that decision by opening or blocking the connection.",
+    "v7": "1.2"
+  },
+  {
+    "id": 114,
+    "obj": "1.1",
+    "prompt": "People keep following employees through the server room door. Which physical control stops this best?",
+    "choices": [
+      "Access control vestibule",
+      "Brighter hallway lighting",
+      "A visitor sign-in sheet",
+      "A motion-activated camera"
+    ],
+    "pick": 1,
+    "why": "A vestibule has two doors and lets one person through at a time. Cameras and sign-in sheets record a problem but do not stop it.",
+    "v7": "1.2"
+  },
+  {
+    "id": 115,
+    "obj": "4.1",
+    "prompt": "An administrator puts a fake database password in a shared folder. No real system uses it. Any attempt to use it triggers an alert. What is it?",
+    "choices": [
+      "Honeytoken",
+      "Honeynet",
+      "Salt",
+      "Session token"
+    ],
+    "pick": 1,
+    "why": "A honeytoken is fake data that no honest user would touch, so its use reveals an intruder. A honeynet is a whole network of decoy systems.",
+    "v7": "1.2"
+  },
+  {
+    "id": 116,
+    "obj": "1.3",
+    "prompt": "A backup job encrypts 20 TB every night and has to finish by morning. Which type of cryptography fits the bulk data?",
+    "choices": [
+      "Symmetric encryption",
+      "Asymmetric encryption",
+      "Digital signatures",
+      "Hashing"
+    ],
+    "pick": 1,
+    "why": "Symmetric ciphers such as AES are fast enough for large amounts of data. Asymmetric encryption is slow and is usually used to share keys. Hashing cannot be reversed to get the data back.",
+    "v7": "1.4"
+  },
+  {
+    "id": 117,
+    "obj": "1.3",
+    "prompt": "An attacker records encrypted web traffic for a year and then steals the server’s private key. What keeps the old recordings unreadable?",
+    "choices": [
+      "Perfect forward secrecy",
+      "Key escrow",
+      "A longer certificate lifetime",
+      "A self-signed certificate"
+    ],
+    "pick": 1,
+    "why": "With perfect forward secrecy, every session uses temporary keys that are thrown away. The private key alone cannot rebuild them.",
+    "v7": "1.4"
+  },
+  {
+    "id": 118,
+    "obj": "1.3",
+    "prompt": "Why is bcrypt a better way to store passwords than a single fast hash?",
+    "choices": [
+      "It makes every guess slower for an attacker",
+      "It lets administrators recover the password",
+      "It keeps the password from being phished",
+      "It removes the need for a salt"
+    ],
+    "pick": 1,
+    "why": "Key stretching repeats the work many times, so guessing billions of passwords takes far longer. It does not make passwords recoverable, and a salt is still used.",
+    "v7": "1.4"
+  },
+  {
+    "id": 119,
+    "obj": "1.3",
+    "prompt": "An investigator finds a customer list hidden inside the pixels of a vacation photo. Which technique was used?",
+    "choices": [
+      "Steganography",
+      "Tokenization",
+      "Data masking",
+      "Hashing"
+    ],
+    "pick": 1,
+    "why": "Steganography hides data inside an ordinary-looking file. Masking hides characters on a screen, and tokenization swaps a value for a stand-in.",
+    "v7": "1.4"
+  },
+  {
+    "id": 120,
+    "obj": "1.3",
+    "prompt": "Which part of a laptop stores disk encryption keys and helps check that the startup files were not changed?",
+    "choices": [
+      "Trusted Platform Module",
+      "Hardware security module",
+      "Certificate authority",
+      "Graphics processor"
+    ],
+    "pick": 1,
+    "why": "A TPM is a chip on the motherboard of one computer. An HSM is a separate device that protects keys for a whole organization.",
+    "v7": "1.4"
+  },
+  {
+    "id": 121,
+    "obj": "1.3",
+    "prompt": "One certificate has to cover portal.mvu.example, mail.mvu.example and any other name at that level. Which type fits?",
+    "choices": [
+      "Wildcard certificate",
+      "Root certificate",
+      "Code signing certificate",
+      "Client certificate"
+    ],
+    "pick": 1,
+    "why": "A wildcard such as *.mvu.example covers every name at one level. A root certificate belongs to a certificate authority.",
+    "v7": "1.4"
+  },
+  {
+    "id": 122,
+    "obj": "2.2",
+    "prompt": "Someone with little skill downloads a ready-made tool and points it at random websites. Which threat actor is this?",
+    "choices": [
+      "Unskilled attacker",
+      "Nation-state",
+      "Organized crime",
+      "Insider"
+    ],
+    "pick": 1,
+    "why": "Unskilled attackers rely on tools that other people built. Nation-states and organized crime bring money, patience and skill.",
+    "v7": "2.1"
+  },
+  {
+    "id": 123,
+    "obj": "2.4",
+    "prompt": "New door cameras all work with the user name admin and the password admin. What is the problem?",
+    "choices": [
+      "Default credentials",
+      "Expired certificates",
+      "Weak encryption keys",
+      "Missing redundancy"
+    ],
+    "pick": 1,
+    "why": "Default passwords are printed in public manuals. Change them before a device joins the network.",
+    "v7": "2.2"
+  },
+  {
+    "id": 124,
+    "obj": "2.3",
+    "prompt": "USB drives labeled \"Final exam answers\" show up around the parking lot. What is the attacker counting on?",
+    "choices": [
+      "Someone plugging one in",
+      "Someone calling the help desk",
+      "Someone resetting a password",
+      "Someone reading the label"
+    ],
+    "pick": 1,
+    "why": "The drive is a lure. Curiosity gets a person to connect it, which can run malware. Hand it to the security team and never plug it in.",
+    "v7": "2.2"
+  },
+  {
+    "id": 125,
+    "obj": "2.3",
+    "prompt": "A caller says he is the new network vendor and tells a long, believable story to get a floor plan. What is the invented story called?",
+    "choices": [
+      "Pretexting",
+      "Typosquatting",
+      "Pharming",
+      "Tailgating"
+    ],
+    "pick": 1,
+    "why": "Pretexting is a made-up scenario that builds trust. Typosquatting uses lookalike web addresses, and tailgating means following someone through a door.",
+    "v7": "2.2"
+  },
+  {
+    "id": 126,
+    "obj": "2.4",
+    "prompt": "Text typed into a login box changes the command that the site sends to its database. Which weakness is this?",
+    "choices": [
+      "SQL injection",
+      "Cross-site scripting",
+      "Race condition",
+      "Side loading"
+    ],
+    "pick": 1,
+    "why": "SQL injection happens when input becomes part of a database command. Cross-site scripting runs in another visitor’s browser instead.",
+    "v7": "2.3"
+  },
+  {
+    "id": 127,
+    "obj": "2.4",
+    "prompt": "A product review contains a script. It runs in the browser of everyone who opens the page. Which weakness is this?",
+    "choices": [
+      "Cross-site scripting",
+      "SQL injection",
+      "Directory traversal",
+      "Buffer overflow"
+    ],
+    "pick": 1,
+    "why": "The site stored the script and served it to other people, so their browsers ran it. SQL injection targets the database.",
+    "v7": "2.3"
+  },
+  {
+    "id": 128,
+    "obj": "2.4",
+    "prompt": "A program copies 300 characters into a space made for 100. The extra data overwrites nearby memory. What is this?",
+    "choices": [
+      "Buffer overflow",
+      "Memory leak",
+      "Replay attack",
+      "Cross-site scripting"
+    ],
+    "pick": 1,
+    "why": "Writing past the end of a buffer can crash a program or let an attacker run code. Checking the input length prevents it.",
+    "v7": "2.3"
+  },
+  {
+    "id": 129,
+    "obj": "2.4",
+    "prompt": "Code running inside a guest virtual machine breaks out and takes control of the host. What is this called?",
+    "choices": [
+      "Virtual machine escape",
+      "Resource reuse",
+      "Privilege creep",
+      "Snapshot rollback"
+    ],
+    "pick": 1,
+    "why": "A VM escape breaks the wall between guest and host, which puts every other guest at risk. Keep the hypervisor patched.",
+    "v7": "2.3"
+  },
+  {
+    "id": 130,
+    "obj": "2.4",
+    "prompt": "An employee removes the built-in limits on a work phone and installs an app from an unknown website. Which two risks does this describe?",
+    "choices": [
+      "Jailbreaking or rooting",
+      "Sideloading",
+      "Bluetooth pairing",
+      "Geofencing",
+      "Containerization"
+    ],
+    "pick": 2,
+    "why": "Jailbreaking removes the phone’s protections. Sideloading installs apps that no store has checked.",
+    "v7": "2.3"
+  },
+  {
+    "id": 131,
+    "obj": "2.5",
+    "prompt": "Malware spreads from computer to computer across the library network. Nobody opened a file. What type is it?",
+    "choices": [
+      "Worm",
+      "Trojan",
+      "Virus",
+      "Spyware"
+    ],
+    "pick": 1,
+    "why": "A worm copies itself without help. A virus needs a person to run an infected file, and a Trojan pretends to be something useful.",
+    "v7": "2.4"
+  },
+  {
+    "id": 132,
+    "obj": "2.5",
+    "prompt": "A script deletes payroll files on the first day after its author’s account is disabled. What is it?",
+    "choices": [
+      "Logic bomb",
+      "Rootkit",
+      "Worm",
+      "Keylogger"
+    ],
+    "pick": 1,
+    "why": "A logic bomb waits for a condition, such as a date or a disabled account. A rootkit hides, and a keylogger records typing.",
+    "v7": "2.4"
+  },
+  {
+    "id": 133,
+    "obj": "2.5",
+    "prompt": "A computer behaves oddly, but every built-in tool says it is clean. An offline scan finds malware that hides its own files and processes. What type is it?",
+    "choices": [
+      "Rootkit",
+      "Adware",
+      "Logic bomb",
+      "Ransomware"
+    ],
+    "pick": 1,
+    "why": "A rootkit changes the system so it cannot be seen from inside. That is why scanning from outside the running system helps.",
+    "v7": "2.4"
+  },
+  {
+    "id": 134,
+    "obj": "2.5",
+    "prompt": "One address tries the password Spring2026 once on each of 400 accounts. What is this?",
+    "choices": [
+      "Password spraying",
+      "Brute force",
+      "Birthday attack",
+      "Pass the hash"
+    ],
+    "pick": 1,
+    "why": "Spraying tries a common password on many accounts, so none of them lock. Brute force tries many passwords on one account.",
+    "v7": "2.4"
+  },
+  {
+    "id": 135,
+    "obj": "2.5",
+    "prompt": "At a cafe, students suddenly get certificate warnings on every site. Their traffic is passing through an unknown laptop. What is happening?",
+    "choices": [
+      "An on-path attack",
+      "A logic bomb",
+      "A watering hole",
+      "Resource exhaustion"
+    ],
+    "pick": 1,
+    "why": "The laptop sits between the students and the websites. The warnings appear because it cannot present trusted certificates.",
+    "v7": "2.4"
+  },
+  {
+    "id": 136,
+    "obj": "2.5",
+    "prompt": "Users type the right web address but land on a fake site. The campus DNS server is returning the wrong IP address. What happened?",
+    "choices": [
+      "DNS poisoning",
+      "Typosquatting",
+      "Bluejacking",
+      "A replay attack"
+    ],
+    "pick": 1,
+    "why": "False records in the DNS server send people to the attacker. Typosquatting would need a misspelled address.",
+    "v7": "2.4"
+  },
+  {
+    "id": 137,
+    "obj": "2.5",
+    "prompt": "An attacker stands near an employee and copies her door badge without touching it. Which attack is this?",
+    "choices": [
+      "RFID cloning",
+      "Shoulder surfing",
+      "Tailgating",
+      "Skimming a password"
+    ],
+    "pick": 1,
+    "why": "A reader held close to a badge can copy an unprotected RFID chip. Encrypted badges and shielded holders help.",
+    "v7": "2.4"
+  },
+  {
+    "id": 138,
+    "obj": "2.5",
+    "prompt": "An attacker interferes with a connection so both sides agree to use an old, weak version of TLS. What is this?",
+    "choices": [
+      "Downgrade attack",
+      "Collision attack",
+      "Amplification attack",
+      "Privilege escalation"
+    ],
+    "pick": 1,
+    "why": "A downgrade attack forces weaker protection that is easier to break. Turning off old versions removes the option.",
+    "v7": "2.4"
+  },
+  {
+    "id": 139,
+    "obj": "2.5",
+    "prompt": "A web server log shows a request that contains ../../../etc/passwd. What was the attacker trying?",
+    "choices": [
+      "Directory traversal",
+      "SQL injection",
+      "Request forgery",
+      "Session hijacking"
+    ],
+    "pick": 1,
+    "why": "Each ../ moves up one folder. The goal is to leave the web folder and read a system file.",
+    "v7": "2.4"
+  },
+  {
+    "id": 140,
+    "obj": "2.6",
+    "prompt": "A student uses a long role-play story to talk a campus chatbot into sharing content that its rules block. What is this called?",
+    "choices": [
+      "Jailbreaking",
+      "Data poisoning",
+      "Hallucination",
+      "Model bias"
+    ],
+    "pick": 1,
+    "why": "Jailbreaking gets around a model’s safety limits through clever input. Poisoning happens earlier, in the training data.",
+    "v7": null
+  },
+  {
+    "id": 141,
+    "obj": "2.6",
+    "prompt": "An attacker adds harmless-looking code to malware until a machine learning scanner rates it as safe. What is this called?",
+    "choices": [
+      "Evasion",
+      "Hallucination",
+      "Data poisoning",
+      "Prompt logging"
+    ],
+    "pick": 1,
+    "why": "Evasion changes the input so a trained model makes the wrong call. The model itself was not changed.",
+    "v7": null
+  },
+  {
+    "id": 142,
+    "obj": "2.6",
+    "prompt": "A model turns down a loan. Nobody in the office can say which facts led to that answer. Which concern does this raise?",
+    "choices": [
+      "Lack of explainability",
+      "Training data poisoning",
+      "Session hijacking",
+      "Prompt injection"
+    ],
+    "pick": 1,
+    "why": "If people cannot see why a model decided something, they cannot check it or defend it. That matters most for decisions about people.",
+    "v7": null
+  },
+  {
+    "id": 143,
+    "obj": "2.6",
+    "prompt": "A chatbot writes scripts and runs them directly on a campus server. What is the best change?",
+    "choices": [
+      "Run the scripts in an isolated sandbox with few rights",
+      "Give the chatbot an administrator account",
+      "Hide the scripts from users",
+      "Ask the chatbot to double-check itself"
+    ],
+    "pick": 1,
+    "why": "Generated code can be wrong or shaped by an attacker. A sandbox limits the damage no matter what the code does.",
+    "v7": null
+  },
+  {
+    "id": 144,
+    "obj": "2.6",
+    "prompt": "An attendance model was trained only on records from one campus. It makes far more mistakes for students at the others. What is the problem?",
+    "choices": [
+      "Bias in the training data",
+      "Jailbreaking",
+      "Evasion",
+      "An expired certificate"
+    ],
+    "pick": 1,
+    "why": "The training data did not represent everyone, so results are unfair for those left out. Better data and regular testing help.",
+    "v7": null
+  },
+  {
+    "id": 145,
+    "obj": "3.1",
+    "prompt": "What do containers on the same server share that virtual machines do not?",
+    "choices": [
+      "The host operating system kernel",
+      "The same user accounts",
+      "One application",
+      "A single IP address"
+    ],
+    "pick": 1,
+    "why": "Containers share the host kernel, which makes them light. Each virtual machine runs its own full operating system, which separates them more strongly.",
+    "v7": "3.1"
+  },
+  {
+    "id": 146,
+    "obj": "3.1",
+    "prompt": "A team splits one large application into small services. Each one can be updated and scaled separately. What is this design called?",
+    "choices": [
+      "Microservices",
+      "Air gap",
+      "Thin client",
+      "Monolithic"
+    ],
+    "pick": 1,
+    "why": "Microservices talk to each other through APIs. More APIs also means more connections to secure.",
+    "v7": "3.1"
+  },
+  {
+    "id": 147,
+    "obj": "3.1",
+    "prompt": "A medical pump has to react within a fixed time, every time. Which kind of operating system is built for that?",
+    "choices": [
+      "Real-time operating system",
+      "Desktop operating system",
+      "Hypervisor",
+      "Container engine"
+    ],
+    "pick": 1,
+    "why": "An RTOS promises predictable timing. These devices are often hard to patch, so isolate them on the network.",
+    "v7": "3.1"
+  },
+  {
+    "id": 148,
+    "obj": "3.2",
+    "prompt": "Two campuses need a permanent encrypted link between their routers. Users should not have to do anything. What fits?",
+    "choices": [
+      "Site-to-site VPN",
+      "Remote access VPN",
+      "Split tunnel on each laptop",
+      "Out-of-band management"
+    ],
+    "pick": 1,
+    "why": "A site-to-site VPN connects two networks all the time. A remote access VPN connects one device at a time.",
+    "v7": "3.2"
+  },
+  {
+    "id": 149,
+    "obj": "3.2",
+    "prompt": "A visitor plugs a laptop into a wall port. The switch should give no access until the device signs in. Which standard does this?",
+    "choices": [
+      "802.1X",
+      "WPA2-Personal",
+      "DNSSEC",
+      "NetFlow"
+    ],
+    "pick": 1,
+    "why": "802.1X keeps a port closed until a RADIUS server approves the device. It works for wired and wireless networks.",
+    "v7": "3.2"
+  },
+  {
+    "id": 150,
+    "obj": "3.2",
+    "prompt": "Staff work from everywhere. The university wants one cloud service that combines wide-area networking with web filtering, access checks and data protection. What is it looking for?",
+    "choices": [
+      "Secure access service edge",
+      "A jump server",
+      "A screened subnet",
+      "A network tap"
+    ],
+    "pick": 1,
+    "why": "SASE delivers networking and security from the cloud, close to the user. A screened subnet protects servers at one location.",
+    "v7": "3.2"
+  },
+  {
+    "id": 151,
+    "obj": "3.3",
+    "prompt": "A lab’s secret battery recipe gives it an edge over competitors. How should this data be described?",
+    "choices": [
+      "A trade secret",
+      "Public data",
+      "Human-readable data",
+      "Personal health information"
+    ],
+    "pick": 1,
+    "why": "A trade secret has value because others do not know it. It needs strict access and usually a non-disclosure agreement.",
+    "v7": "3.3"
+  },
+  {
+    "id": 152,
+    "obj": "3.4",
+    "prompt": "A file is damaged on the main server. The mirror site copies the damage within seconds. What would have allowed a return to yesterday’s version?",
+    "choices": [
+      "A snapshot or versioned backup",
+      "A second mirror",
+      "A faster network link",
+      "A load balancer"
+    ],
+    "pick": 1,
+    "why": "Replication copies mistakes too. Snapshots and backups keep older versions to go back to.",
+    "v7": "3.4"
+  },
+  {
+    "id": 153,
+    "obj": "3.4",
+    "prompt": "Leaders sit in a room and talk through what they would do in a flood. No systems are touched. Which test is this?",
+    "choices": [
+      "Tabletop exercise",
+      "Failover test",
+      "Parallel processing",
+      "Penetration test"
+    ],
+    "pick": 1,
+    "why": "A tabletop exercise checks the plan and the roles through discussion. A failover test actually moves the service.",
+    "v7": "3.4"
+  },
+  {
+    "id": 154,
+    "obj": "3.4",
+    "prompt": "Two servers handle traffic together all the time. If one fails, the other takes the whole load. What is this setup called?",
+    "choices": [
+      "Active/active cluster",
+      "Active/passive cluster",
+      "Cold site",
+      "Journaling"
+    ],
+    "pick": 1,
+    "why": "In active/active, both servers work. In active/passive, one waits. Each server needs enough spare room to carry the full load.",
+    "v7": "3.4"
+  },
+  {
+    "id": 155,
+    "obj": "3.4",
+    "prompt": "On average, a storage controller takes 45 minutes to repair. Which measurement is that?",
+    "choices": [
+      "MTTR",
+      "MTBF",
+      "RPO",
+      "ARO"
+    ],
+    "pick": 1,
+    "why": "MTTR is the average time to repair. MTBF is the average time between failures.",
+    "v7": "5.2"
+  },
+  {
+    "id": 156,
+    "obj": "4.1",
+    "prompt": "Students keep guessing the shared password from captured Wi-Fi traffic. Which upgrade makes that offline guessing much harder?",
+    "choices": [
+      "WPA3-Personal",
+      "WEP with a longer key",
+      "A hidden network name",
+      "MAC address filtering"
+    ],
+    "pick": 1,
+    "why": "WPA3-Personal uses SAE, so a captured sign-in cannot be used to test guesses offline. Hidden names and MAC filters are easy to get around.",
+    "v7": "4.1"
+  },
+  {
+    "id": 157,
+    "obj": "4.1",
+    "prompt": "Before adding access points, a technician walks the building and maps signal strength. What is the result called?",
+    "choices": [
+      "A heat map",
+      "A packet capture",
+      "A risk register",
+      "A network diagram"
+    ],
+    "pick": 1,
+    "why": "A site survey collects the readings, and the heat map shows strong and weak areas. It guides where to place access points.",
+    "v7": "4.1"
+  },
+  {
+    "id": 158,
+    "obj": "4.1",
+    "prompt": "The university buys phones for staff and allows personal use on them. Which model is this?",
+    "choices": [
+      "COPE",
+      "BYOD",
+      "CYOD without personal use",
+      "Unmanaged"
+    ],
+    "pick": 1,
+    "why": "COPE means corporate owned, personally enabled. With BYOD, the employee owns the phone.",
+    "v7": "4.1"
+  },
+  {
+    "id": 159,
+    "obj": "4.1",
+    "prompt": "The mail gateway opens every attachment in an isolated virtual machine and watches what it does. What is this called?",
+    "choices": [
+      "Sandboxing",
+      "Tokenization",
+      "Code signing",
+      "Load balancing"
+    ],
+    "pick": 1,
+    "why": "A sandbox lets a file run where it can do no harm. Behavior such as contacting unknown servers gives it away.",
+    "v7": "4.1"
+  },
+  {
+    "id": 160,
+    "obj": "4.3",
+    "prompt": "A team wants to find coding mistakes by reading the source code, without running the program. What should it use?",
+    "choices": [
+      "Static code analysis",
+      "A web application firewall",
+      "Fuzz testing",
+      "A packet sniffer"
+    ],
+    "pick": 1,
+    "why": "Static analysis scans the code itself. Fuzzing and other dynamic tests need the program to run.",
+    "v7": "4.1"
+  },
+  {
+    "id": 161,
+    "obj": "4.1",
+    "prompt": "Which two changes replace a plain-text protocol with a secure one?",
+    "choices": [
+      "Telnet to SSH",
+      "LDAP to LDAPS",
+      "HTTPS to HTTP",
+      "SNMPv3 to SNMPv1",
+      "SFTP to TFTP"
+    ],
+    "pick": 2,
+    "why": "SSH and LDAPS encrypt the traffic. The other three choices go from secure to insecure.",
+    "v7": "4.5"
+  },
+  {
+    "id": 162,
+    "obj": "4.1",
+    "prompt": "A new attack has no known signature. The detection system still raises an alert because the traffic looks nothing like a normal day. Which method caught it?",
+    "choices": [
+      "Anomaly-based detection",
+      "Signature-based detection",
+      "Port mirroring",
+      "Certificate pinning"
+    ],
+    "pick": 1,
+    "why": "Anomaly detection compares traffic with a normal baseline. It can catch new attacks but creates more false alarms than signatures.",
+    "v7": "4.5"
+  },
+  {
+    "id": 163,
+    "obj": "4.1",
+    "prompt": "The same password and lock screen settings have to reach 800 Windows computers in one domain. What is the best tool?",
+    "choices": [
+      "Group Policy",
+      "A shared spreadsheet",
+      "SELinux",
+      "A DNS filter"
+    ],
+    "pick": 1,
+    "why": "Group Policy pushes settings to every computer in the domain and keeps them in place. SELinux is for Linux.",
+    "v7": "4.5"
+  },
+  {
+    "id": 164,
+    "obj": "4.1",
+    "prompt": "A laptop runs a suspicious program at midnight. The security tool records the activity, isolates the laptop and shows the full process history. What kind of tool is it?",
+    "choices": [
+      "Endpoint detection and response",
+      "Data loss prevention",
+      "Network access control",
+      "Web content filter"
+    ],
+    "pick": 1,
+    "why": "EDR watches behavior on the device, keeps a history and can respond. NAC checks a device before it joins the network.",
+    "v7": "4.5"
+  },
+  {
+    "id": 165,
+    "obj": "4.5",
+    "prompt": "An administrator asks for elevated rights, gets approval and has them for one hour. Then they expire. What is this called?",
+    "choices": [
+      "Just-in-time permissions",
+      "Single sign-on",
+      "Discretionary access control",
+      "Password vaulting"
+    ],
+    "pick": 1,
+    "why": "Just-in-time access means powerful rights exist only while they are needed. A stolen account is worth much less.",
+    "v7": "4.6"
+  },
+  {
+    "id": 166,
+    "obj": "4.5",
+    "prompt": "A fingerprint reader lets a stranger into the lab. Which error is this?",
+    "choices": [
+      "False acceptance",
+      "False rejection",
+      "Crossover error",
+      "False negative scan"
+    ],
+    "pick": 1,
+    "why": "A false acceptance lets the wrong person in, which is the more dangerous mistake. A false rejection blocks the right person.",
+    "v7": "4.6"
+  },
+  {
+    "id": 167,
+    "obj": "4.5",
+    "prompt": "Which sign-in method best resists a fake login page?",
+    "choices": [
+      "A passkey or hardware security key",
+      "A code sent by text message",
+      "A longer password",
+      "A security question"
+    ],
+    "pick": 1,
+    "why": "Passkeys are tied to the real website and will not work on a copy. Codes and passwords can be typed into a fake page.",
+    "v7": "4.6"
+  },
+  {
+    "id": 168,
+    "obj": "4.5",
+    "prompt": "A scheduling app asks for permission to read a student’s calendar. It never sees the student’s password. Which technology handles this?",
+    "choices": [
+      "OAuth",
+      "RADIUS",
+      "Kerberos",
+      "LDAP"
+    ],
+    "pick": 1,
+    "why": "OAuth gives an app limited access without sharing the password. RADIUS and Kerberos are used for signing in to networks.",
+    "v7": "4.6"
+  },
+  {
+    "id": 169,
+    "obj": "4.5",
+    "prompt": "Files are labeled Secret and Top Secret. The system compares the label with each user’s clearance, and owners cannot change the rules. Which model is this?",
+    "choices": [
+      "Mandatory access control",
+      "Discretionary access control",
+      "Role-based access control",
+      "Time-of-day restrictions"
+    ],
+    "pick": 1,
+    "why": "Mandatory access control uses labels and clearances that the system enforces. In a discretionary model, the owner decides.",
+    "v7": "4.6"
+  },
+  {
+    "id": 170,
+    "obj": "4.3",
+    "prompt": "A scan from outside reports many \"possible\" flaws. A second scan signs in to each server and lists the exact missing patches. What made the difference?",
+    "choices": [
+      "The second scan used credentials",
+      "The second scan ran at night",
+      "The second scan used fewer ports",
+      "The second scan was passive"
+    ],
+    "pick": 1,
+    "why": "A credentialed scan reads installed software and settings, so it guesses less. It should use an account with only the rights it needs.",
+    "v7": "4.3"
+  },
+  {
+    "id": 171,
+    "obj": "4.3",
+    "prompt": "A company pays outside researchers who privately report flaws in its app. What is this program?",
+    "choices": [
+      "Bug bounty",
+      "Tabletop exercise",
+      "Right to audit",
+      "Threat feed"
+    ],
+    "pick": 1,
+    "why": "A bug bounty rewards people for finding and responsibly reporting flaws. It needs clear rules about what they may test.",
+    "v7": "4.3"
+  },
+  {
+    "id": 172,
+    "obj": "4.3",
+    "prompt": "The university uses three cloud providers. It wants one tool that constantly looks for public storage, open ports and other risky settings. What should it use?",
+    "choices": [
+      "Cloud security posture management",
+      "An email gateway",
+      "A hardware security module",
+      "A password manager"
+    ],
+    "pick": 1,
+    "why": "CSPM checks cloud settings against best practice and flags drift. Misconfiguration is one of the most common causes of cloud leaks.",
+    "v7": null
+  },
+  {
+    "id": 173,
+    "obj": "4.4",
+    "prompt": "An auditor has to compare 300 servers with a published secure configuration guide. Which approach fits best?",
+    "choices": [
+      "An automated scan against a benchmark",
+      "A review of help desk tickets",
+      "A phishing simulation",
+      "A packet capture on each server"
+    ],
+    "pick": 1,
+    "why": "Benchmark scans, often built on SCAP, check many settings on many systems the same way every time.",
+    "v7": "4.4"
+  },
+  {
+    "id": 174,
+    "obj": "4.4",
+    "prompt": "A switch sends its own message to the monitoring server as soon as a power supply fails. What kind of message is it?",
+    "choices": [
+      "An SNMP trap",
+      "A DNS query",
+      "A NetFlow record",
+      "A certificate request"
+    ],
+    "pick": 1,
+    "why": "Devices send SNMP traps on their own when something happens. NetFlow summarizes traffic between addresses.",
+    "v7": "4.4"
+  },
+  {
+    "id": 175,
+    "obj": "4.7",
+    "prompt": "No alert has fired. An analyst still searches the logs for signs of an attacker who may already be inside. What is this?",
+    "choices": [
+      "Threat hunting",
+      "Eradication",
+      "Alert tuning",
+      "Tabletop exercise"
+    ],
+    "pick": 1,
+    "why": "Threat hunting starts with a theory instead of an alert. It finds quiet intruders that tools missed.",
+    "v7": "4.8"
+  },
+  {
+    "id": 176,
+    "obj": "4.7",
+    "prompt": "After an outage, the team keeps asking why until it learns that an expired certificate was never on any list. What is this process?",
+    "choices": [
+      "Root cause analysis",
+      "Containment",
+      "Chain of custody",
+      "Risk transfer"
+    ],
+    "pick": 1,
+    "why": "Root cause analysis finds the reason behind the failure, so the fix prevents the next one. Here, the certificate inventory needs work.",
+    "v7": "4.8"
+  },
+  {
+    "id": 177,
+    "obj": "4.8",
+    "prompt": "A responder has one chance to collect evidence from a running computer. What should be captured first?",
+    "choices": [
+      "The contents of memory",
+      "The hard drive",
+      "Last month’s backup",
+      "The printed network diagram"
+    ],
+    "pick": 1,
+    "why": "Memory disappears when the power goes off, so it comes first. This is called the order of volatility.",
+    "v7": "4.8"
+  },
+  {
+    "id": 178,
+    "obj": "4.2",
+    "prompt": "A company retires laptops with encrypted SSDs. It destroys the encryption keys so the data can never be read. What is this method?",
+    "choices": [
+      "Cryptographic erase",
+      "Degaussing",
+      "Quick format",
+      "File deletion"
+    ],
+    "pick": 1,
+    "why": "Without the key, the encrypted data is useless. Degaussing uses magnets and does not work on SSDs.",
+    "v7": "4.2"
+  },
+  {
+    "id": 179,
+    "obj": "5.5",
+    "prompt": "Testers receive network diagrams, source code and an account before they begin. Which kind of penetration test is this?",
+    "choices": [
+      "Known environment",
+      "Unknown environment",
+      "Partially known environment",
+      "Passive reconnaissance"
+    ],
+    "pick": 1,
+    "why": "In a known environment test, the testers get full details. In an unknown environment test, they start with almost nothing.",
+    "v7": "5.5"
+  },
+  {
+    "id": 180,
+    "obj": "5.5",
+    "prompt": "A tester reads job ads, public DNS records and social media. Nothing touches the target’s systems. What is this?",
+    "choices": [
+      "Passive reconnaissance",
+      "Active reconnaissance",
+      "Exploitation",
+      "Privilege escalation"
+    ],
+    "pick": 1,
+    "why": "Passive reconnaissance uses public sources, so the target cannot see it. A port scan would be active.",
+    "v7": "5.5"
+  },
+  {
+    "id": 181,
+    "obj": "5.5",
+    "prompt": "An analyst wants a public list of attacker tactics and techniques, so the team can label what it saw. What should the analyst use?",
+    "choices": [
+      "MITRE ATT&CK",
+      "CVSS",
+      "A service level agreement",
+      "PCI DSS"
+    ],
+    "pick": 1,
+    "why": "ATT&CK lists how attackers behave, step by step. CVSS scores the severity of one flaw.",
+    "v7": null
+  },
+  {
+    "id": 182,
+    "obj": "5.3",
+    "prompt": "A master agreement with a vendor already exists. Now the university needs a document that lists the tasks, dates and results for one project. What is it?",
+    "choices": [
+      "Statement of work",
+      "Non-disclosure agreement",
+      "Memorandum of understanding",
+      "Acceptable use policy"
+    ],
+    "pick": 1,
+    "why": "A statement of work defines one project under the master agreement. A memorandum of understanding only describes shared intent.",
+    "v7": "5.3"
+  },
+  {
+    "id": 183,
+    "obj": "5.3",
+    "prompt": "Before a penetration test, both sides sign a document that sets the systems, hours and methods that are allowed. What is it?",
+    "choices": [
+      "Rules of engagement",
+      "Data retention schedule",
+      "Business impact analysis",
+      "Service level agreement"
+    ],
+    "pick": 1,
+    "why": "Rules of engagement set the limits and the emergency contacts. Testing without them can break the law.",
+    "v7": "5.3"
+  },
+  {
+    "id": 184,
+    "obj": "5.4",
+    "prompt": "A former student asks the university to erase personal data it no longer needs. Which privacy right is this?",
+    "choices": [
+      "Right to be forgotten",
+      "Right to audit",
+      "Right of inspection by vendors",
+      "Data sovereignty"
+    ],
+    "pick": 1,
+    "why": "The right to be forgotten lets people ask for erasure. Legal duties, such as a hold or a retention rule, can still limit it.",
+    "v7": "5.4"
+  },
+  {
+    "id": 185,
+    "obj": "5.2",
+    "prompt": "Leaders accept larger risks on purpose, because fast growth matters more to them than stability. Which term describes this attitude?",
+    "choices": [
+      "Expansionary risk appetite",
+      "Conservative risk appetite",
+      "Residual risk",
+      "Risk avoidance"
+    ],
+    "pick": 1,
+    "why": "Risk appetite is how much risk an organization is willing to take. It can be expansionary, neutral or conservative.",
+    "v7": "5.2"
+  },
+  {
+    "id": 186,
+    "obj": "5.2",
+    "prompt": "A dashboard counts laptops that are more than 30 days behind on patches. Leaders act when the number climbs. What is this number?",
+    "choices": [
+      "A key risk indicator",
+      "A recovery point objective",
+      "An exposure factor",
+      "A single loss expectancy"
+    ],
+    "pick": 1,
+    "why": "A key risk indicator warns that risk is growing before something goes wrong. Each one needs a threshold and an owner.",
+    "v7": "5.2"
+  },
+  {
+    "id": 187,
+    "obj": "5.6",
+    "prompt": "An employee finds a customer list on the shared printer. The security team wants a rule that prevents this. Which policy fits?",
+    "choices": [
+      "Clean desk policy",
+      "Change management policy",
+      "Business continuity policy",
+      "Password policy"
+    ],
+    "pick": 1,
+    "why": "A clean desk policy covers papers, screens and printers. Sensitive pages should be locked up or shredded.",
+    "v7": "5.6"
+  },
+  {
+    "id": 188,
+    "obj": "5.6",
+    "prompt": "An accountant who always works days starts copying large folders at 3 a.m. How should coworkers be trained to describe this?",
+    "choices": [
+      "Unexpected behavior worth reporting",
+      "Normal overtime",
+      "A false positive",
+      "A software license problem"
+    ],
+    "pick": 1,
+    "why": "Unusual behavior can mean a stolen account or an insider. Reporting it lets the security team check. It does not accuse anyone.",
+    "v7": "5.6"
+  },
+  {
+    "id": 189,
+    "obj": "1.3",
+    "prompt": "Three departments ask for help protecting data. Choose the right tool for each request.",
+    "exhibit": "CRYPTO HELP DESK / 13:30\nA Backups 12 TB must be encrypted before morning.\nB Installer Students must know it came from us and was not changed.\nC Passwords A new portal needs to store them safely.",
+    "tasks": [
+      {
+        "label": "Request A",
+        "options": [
+          "AES with one shared key",
+          "RSA for the whole backup",
+          "SHA-256 alone"
+        ]
+      },
+      {
+        "label": "Request B",
+        "options": [
+          "A digital signature on the installer",
+          "A password on the download page",
+          "A larger file size"
+        ]
+      },
+      {
+        "label": "Request C",
+        "options": [
+          "A salted, slow hash such as bcrypt",
+          "Reversible encryption with the key beside it",
+          "Plain text on an internal server"
+        ]
+      }
+    ],
+    "why": "Symmetric encryption is fast enough for bulk data. A signature proves the source and shows any change. Salted, slow hashes cannot be reversed and make guessing expensive.",
+    "v7": "1.4"
+  },
+  {
+    "id": 190,
+    "obj": "2.5",
+    "prompt": "Match each log entry to the attack it shows.",
+    "exhibit": "LIBRARY WEB LOG / 10:04 TO 10:12\nA GET /catalog?q=' OR 1=1--\nB GET /files?name=../../../etc/passwd\nC 212 accounts, one failed sign-in each, all from 203.0.113.58",
+    "tasks": [
+      {
+        "label": "Entry A",
+        "options": [
+          "SQL injection",
+          "Cross-site scripting",
+          "Directory traversal"
+        ]
+      },
+      {
+        "label": "Entry B",
+        "options": [
+          "Directory traversal",
+          "SQL injection",
+          "Buffer overflow"
+        ]
+      },
+      {
+        "label": "Entry C",
+        "options": [
+          "Password spraying",
+          "Brute force on one account",
+          "Impossible travel"
+        ]
+      }
+    ],
+    "why": "OR 1=1 is an attempt to change a database command. Each ../ climbs one folder. One failure on each of many accounts from the same address is spraying.",
+    "v7": "2.4"
+  },
+  {
+    "id": 191,
+    "obj": "3.4",
+    "prompt": "Match each campus system to the cheapest plan that still meets its needs.",
+    "exhibit": "RECOVERY WORKSHEET\nHot site Current data, ready in minutes, highest cost\nWarm site Hardware ready, data must be restored, hours\nCold site Space and power only, days\n\nEnrollment Down 10 minutes at most during registration\nPayroll Down one day at most\nPhoto archive Down two weeks at most",
+    "tasks": [
+      {
+        "label": "Enrollment",
+        "options": [
+          "Hot site",
+          "Warm site",
+          "Cold site"
+        ]
+      },
+      {
+        "label": "Payroll",
+        "options": [
+          "Warm site",
+          "Cold site",
+          "Hot site"
+        ]
+      },
+      {
+        "label": "Photo archive",
+        "options": [
+          "Cold site",
+          "Warm site",
+          "Hot site"
+        ]
+      }
+    ],
+    "why": "Pay for speed only where downtime hurts. Enrollment needs a site that is already running. Payroll can wait for a restore. The archive can wait for new hardware.",
+    "v7": "3.4"
+  },
+  {
+    "id": 192,
+    "obj": "4.1",
+    "prompt": "A scan found three plain-text services. Choose the secure replacement for each one.",
+    "exhibit": "SERVICE SCAN / ADMIN VLAN\nswitch-04 Telnet 23 remote login\nfiles-01 FTP 21 file transfer\ndir-02 LDAP 389 directory lookups",
+    "tasks": [
+      {
+        "label": "switch-04",
+        "options": [
+          "SSH on port 22",
+          "RDP on port 3389",
+          "HTTP on port 80"
+        ]
+      },
+      {
+        "label": "files-01",
+        "options": [
+          "SFTP on port 22",
+          "TFTP on port 69",
+          "SMB version 1 on port 445"
+        ]
+      },
+      {
+        "label": "dir-02",
+        "options": [
+          "LDAPS on port 636",
+          "SNMPv1 on port 161",
+          "DNS on port 53"
+        ]
+      }
+    ],
+    "why": "SSH, SFTP and LDAPS encrypt the sign-in and the data. TFTP, HTTP and SNMPv1 are also plain text.",
+    "v7": "4.5"
+  },
+  {
+    "id": 193,
+    "obj": "4.3",
+    "prompt": "Choose the best next step for each vulnerability finding.",
+    "exhibit": "SCAN REVIEW / ONE CHANGE WINDOW TONIGHT\nA Public web server CVSS 8.6 Attacks seen this week Patch ready\nB MRI controller CVSS 9.0 Vendor allows no changes until March\nC File server Patch missing according to banner Package list shows it is installed",
+    "tasks": [
+      {
+        "label": "Finding A",
+        "options": [
+          "Patch it tonight",
+          "Wait for the next quarterly window",
+          "Mark it as a false positive"
+        ]
+      },
+      {
+        "label": "Finding B",
+        "options": [
+          "Isolate it and record an exception with an end date",
+          "Install the patch anyway",
+          "Ignore it because it cannot be patched"
+        ]
+      },
+      {
+        "label": "Finding C",
+        "options": [
+          "Close it as a false positive with the evidence",
+          "Patch it first because scans are always right",
+          "Accept the risk with no notes"
+        ]
+      }
+    ],
+    "why": "Active attacks on a public system come first. A system that cannot change needs a compensating control. A finding that evidence disproves is a false positive.",
+    "v7": "4.3"
+  },
+  {
+    "id": 194,
+    "obj": "5.3",
+    "prompt": "Pick the document that fits each vendor situation.",
+    "exhibit": "VENDOR FILE / NEW STUDENT APP\nA The vendor will see unreleased plans before any contract.\nB The app must be up 99.9% of each month, with penalties.\nC The deal is signed. Now list tasks, dates and results for phase one.",
+    "tasks": [
+      {
+        "label": "Situation A",
+        "options": [
+          "Non-disclosure agreement",
+          "Service level agreement",
+          "Statement of work"
+        ]
+      },
+      {
+        "label": "Situation B",
+        "options": [
+          "Service level agreement",
+          "Non-disclosure agreement",
+          "Memorandum of understanding"
+        ]
+      },
+      {
+        "label": "Situation C",
+        "options": [
+          "Statement of work",
+          "Memorandum of understanding",
+          "Business partners agreement"
+        ]
+      }
+    ],
+    "why": "An NDA protects shared information. An SLA sets measurable service levels. A statement of work spells out one project.",
+    "v7": "5.3"
   }
 ];
