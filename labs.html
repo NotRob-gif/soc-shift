@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131d40">
+  <title>Practice Labs • SOC Shift</title>
+  <link rel="icon" href="./assets/shield.svg">
+  <style>
+@font-face {font-family: Pixel; src: url(assets/pixelify-sans.woff2); font-display: swap}
+@font-face {font-family: Tiny; src: url(assets/silkscreen.woff2); font-display: swap}
+@font-face {font-family: Body; src: url(assets/nunito-sans.woff2); font-display: swap}
+:root {
+  --ink:#131d40; --navy:#192b57; --blue:#224b8b; --gold:#ffbf36; --paper:#fff8e3;
+  --edge:#dfad68; --muted:#455172; --green:#175442; color:var(--ink); background:var(--ink);
+  font:17px/1.48 Body,Arial,sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100dvh; padding:0 max(16px,env(safe-area-inset-left)) 30px}
+body::before {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#0b16388a,#131d4055 40%,#0a1537ba),url(assets/sunset.png) center / cover;
+}
+header,main,footer,#warning {max-width:1160px;margin:auto}
+header,footer,nav,.between,.tools,.homebar,.titlebar,.brand,.dock {display:flex;align-items:center;gap:10px}
+header,footer,nav,.between,.tools,.homebar,.dock {flex-wrap:wrap}
+header,footer,.between,.homebar,.dock {justify-content:space-between}
+header {padding:21px 0;color:white}
+.brand {font:700 32px/1 Pixel,monospace;text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink)}
+.brand img {width:36px;height:36px;filter:drop-shadow(0 3px 0 var(--ink))}
+footer,.footnote {color:white;background:#101b39ed;padding:14px 20px;border-radius:10px;font-size:.9rem}
+footer {margin-top:20px}
+a {color:var(--blue);font-weight:800;text-underline-offset:3px}
+footer a,.homebar a {color:#ffda78}
+button,.button,nav a,.box {font:700 .94rem/1.25 Body,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button,.button,nav a {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 14px;background:#fffefb;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:0 3px 0 var(--ink);text-decoration:none}
+nav a,.homebar button {color:#fff;background:var(--ink);border-color:#fff1c8}
+button:hover,.button:hover,nav a:hover,.tile:hover {transform:translateY(-2px);filter:brightness(1.05)}
+button:active,.button:active,nav a:active,.tile:active {transform:translateY(2px)}
+button:disabled {opacity:.55;cursor:default;transform:none}
+:focus-visible {outline:3px solid #138cbc;outline-offset:3px}
+[tabindex="-1"]:focus {outline:none}
+.gold,button[aria-pressed=true],button.selected {color:var(--ink);background:linear-gradient(#ffe791,#ffbe37);box-shadow:inset 0 2px #fff3c2,inset 0 -3px #e48522,0 3px var(--ink)}
+h1,h2,h3,h4,p,pre,ol {margin:0}
+h1,h2,h3,.homebar>b {font:700 28px/1.12 Pixel,monospace;letter-spacing:-.02em}
+h1 {font-size:36px;margin:12px 0}
+h3 {font-size:25px;margin-bottom:14px}
+h4 {margin:17px 0 5px}
+.tiny {font:13px/1.55 Tiny,monospace;color:var(--blue)}
+.tag {display:inline-block;background:#dce8fa;color:#24477b;padding:5px 10px;border-radius:6px;font-size:14px;line-height:1.25;font-weight:800;white-space:nowrap}
+.good {color:#15513e;background:#c5f3dd}
+.bad {color:#8b311e;background:#ffe1ce}
+.hero,aside,.tile,dialog {border-radius:14px;border:4px solid var(--ink);background:linear-gradient(135deg,#fffbee,#ffedc3);box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px var(--edge),0 5px 0 #0b1635,0 10px 0 #0c153744}
+.hero {background:linear-gradient(90deg,#122046fc,#172951d9 41%,#17295100 85%),url(assets/lab.png) center 48% / cover;color:white;padding:clamp(24px,3.5vw,42px);text-shadow:0 2px 3px var(--ink);box-shadow:0 5px 0 #0b1635}
+.hero h1 {font-size:clamp(46px,6vw,68px);text-shadow:0 4px var(--ink);margin:4px 0 10px}
+.hero p,.hero .between {max-width:490px}
+.hero .between {margin-top:20px}
+.hero .tiny,.titlebar .tiny {color:#ffdc78}
+progress {flex:1;max-width:360px;height:14px;accent-color:#ffc340}
+.homebar {margin:22px 0 15px;background:var(--navy);color:white;padding:11px 18px;border-radius:11px}
+.tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tile {text-decoration:none;display:block;padding:22px 26px;color:var(--ink)}
+.tile h2 {margin:9px 0 3px}
+.tile p {font-size:.94rem;font-weight:600;color:var(--muted)}
+.tile:hover {background:#fff2ab}
+.tile:last-child {grid-column:1/-1}
+.footnote {margin-top:21px}
+.workspace {display:grid;grid-template-columns:minmax(260px,31%) minmax(0,1fr);gap:16px;align-items:start}
+aside {padding:25px;position:sticky;top:12px}
+aside .tiny {display:block;margin-top:18px}
+aside .between {border-top:2px dashed #dcba7a;margin:19px 0 11px;padding-top:14px}
+aside ol {padding-left:21px;font-size:16px}
+li+li {margin-top:9px}
+aside li::marker {font-weight:900;color:var(--blue)}
+.note {font-size:.93rem;color:var(--muted);margin:9px 0}
+aside .note {margin-top:20px}
+.console {border:4px solid var(--ink);border-radius:12px;background:#e1e9f5;box-shadow:0 6px #0b1635;min-width:0;scroll-margin:10px}
+.titlebar {padding:15px 18px;color:white;background:var(--navy);font:700 24px/1.2 Pixel,monospace;border-radius:7px 7px 0 0}
+.titlebar .tiny {margin-left:auto;white-space:nowrap}
+.light {background:#86ffca;box-shadow:0 0 7px #6afedc8f;width:10px;height:10px;flex:none}
+.work {margin:14px;padding:20px;min-width:0;border:2px solid #92a1bc;background:#fffefa;border-radius:10px;box-shadow:0 3px #c3cee0}
+.tools {margin:10px 0 5px;gap:11px}
+.homebar .tools,.dock .tools {margin:0}
+.box {display:flex;gap:9px;align-items:center;background:#ecf1f8;border-radius:7px;min-height:43px;padding:8px 12px}
+.box:has(:checked){background:#d5eeeb;color:#13483d}
+input {width:20px;height:20px;accent-color:#176c60;cursor:pointer;margin:0}
+.scroll {overflow:auto;margin:8px 0;max-width:100%;border:1px solid #c4cfdc;border-radius:7px}
+table {width:100%;border-collapse:collapse;font-size:15px}
+th,td {text-align:left;padding:9px 11px;border-bottom:1px solid #dce3ed}
+th {background:#e1e9f5;color:#273e69}
+tr:nth-child(even) {background:#f6f8fb}
+td button {font-size:15px;padding:6px 10px;min-height:36px}
+td .tools {margin:0 0 3px;min-width:156px;gap:7px}
+td .box {width:max-content;min-width:40px;justify-content:center}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+pre {padding:16px 18px;border-radius:8px;background:#142449;color:#e1fff7;font:16px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bars,.map {display:grid;gap:9px;grid-template-columns:repeat(6,minmax(0,1fr));margin:18px 0 15px}
+.bar {min-width:0;flex-direction:column;font:700 15px/1.3 Consolas,monospace;padding:10px 0;justify-content:flex-end;background:#f0f6fc}
+.bar span {display:flex;align-items:end;background:#f09829;width:58%;border-radius:4px 4px 0 0;overflow:hidden}
+.bar[aria-pressed=true] {background:#fff0bf}
+.bar i {display:block;background:#1c837a;width:100%}
+.map {grid-template-columns:repeat(4,minmax(0,1fr))}
+.map button {flex-direction:column;min-height:94px;background:#eef4ff;padding:9px}
+.map span {font-size:14px;font-weight:500}
+.dock {position:sticky;bottom:0;background:var(--navy);color:white;border-top:3px solid var(--ink);padding:12px 15px 15px;z-index:3}
+.dock span {font-size:15px;flex:1 1 165px}
+.dock span:empty {display:none}
+.dock .tools {margin-left:auto}
+.result {scroll-margin:15px;border-color:#345887;padding-bottom:25px}
+.complete {border-color:#266b5a}
+.finding {display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid #ced7e2}
+.finding p {color:var(--muted);margin-top:3px}
+.lesson {margin:12px 0 15px;background:#dff4ef;padding:14px;border-radius:7px}
+dialog {color:var(--ink);max-width:min(440px,94vw);padding:24px}
+dialog::backdrop {background:#101c3abf}
+dialog p {margin:14px 0}
+#warning {background:#ffe391;padding:10px}
+@media(max-width:920px){
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  aside {position:static;padding:20px}
+  aside h1 {font-size:30px;margin:6px 0}
+  aside .note,aside .tiny {margin-top:8px}
+}
+@media(max-width:680px){
+  :root {font-size:16px}
+  body {padding-inline:9px}
+  header {padding:15px 3px}
+  .brand {font-size:24px;gap:6px}
+  .brand img {width:28px;height:28px}
+  button,.button,nav a {padding:8px 10px;font-size:15px}
+  .hero {background-position:left center;background-image:linear-gradient(90deg,#142447f7,#142447ad),url(assets/lab.png)}
+  .tiles {grid-template-columns:1fr}
+  .tile {padding:19px 20px}
+  .tiny {font-size:12px}
+  .work {margin:8px;padding:14px 12px}
+  .tools {gap:8px}
+  .titlebar {font-size:21px;padding:12px}
+  .titlebar .tiny {display:none}
+  .dock {padding:10px 7px max(13px,env(safe-area-inset-bottom))}
+  .dock .tools {justify-content:space-between;width:100%;gap:4px}
+  .bars {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .map {grid-template-columns:repeat(2,minmax(0,1fr))}
+  pre {font-size:14px;padding:11px}
+  th,td {padding:8px 7px;font-size:14px}
+  .scroll {background:linear-gradient(to left,#eff3fb,white)}
+  .homebar {padding:14px}
+  .homebar .tools {justify-content:space-between;width:100%;font-size:14px}
+}
+@media(max-width:440px){nav {width:100%} nav a {flex:auto} .dock button {font-size:14px;padding:7px 8px}}
+  </style>
+  <script type="module" src="./src/labs.js?v=0580757"></script>
+</head>
+<body>
+  <header><div class="brand"><img src="./assets/shield.svg" alt="">SOC SHIFT</div>
+    <nav aria-label="Game"><a href="./exam.html">Practice Exam</a><a href="./">‹ Main menu</a></nav>
+  </header>
+  <p id="warning" hidden role="alert">Storage unavailable. Keep this page open to preserve your progress.</p>
+  <main><p class="footnote">Opening the security lab…</p></main>
+  <dialog id="reset" aria-labelledby="reset-title">
+    <form method="dialog"><h2 id="reset-title">Reset this lab?</h2><p>The current configuration will return to its starting values. Passed labs keep their badges.</p>
+    <div class="tools"><button value="no">Keep working</button><button class="gold" value="yes">Reset lab</button></div></form>
+  </dialog>
+  <footer><span>Simulated campus systems · No live network access</span><a href="https://github.com/NotRob-gif" target="_blank" rel="noopener noreferrer">Created by NotRob-gif</a></footer>
+  <noscript>Enable JavaScript to use the practice labs.</noscript>
+</body>
+</html>
