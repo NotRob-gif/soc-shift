@@ -79,17 +79,26 @@ function title() {
   world?.engine.loop.sleep();
   $('title').hidden = false;
   screen.hidden = hud.hidden = $('world').hidden = true;
-  menu.innerHTML = ['New Game', 'Continue', 'Controls', 'About']
-    .map(
-      (name, i) =>
-        `<button ${i === 1 && !load() ? 'disabled' : ''}>${icon(['play', 'folder', 'pad', 'info'][i])}${name}</button>`,
+  const entries = [
+    ['New Game', 'play', newGame],
+    ['Continue', 'folder', resume],
+    ['Controls', 'pad', () => controls(title)],
+    ['About', 'info', about],
+  ];
+  // The single-file campaign has no separate exam page.
+  const hosted = location.protocol === 'https:' || location.protocol === 'http:';
+  if (hosted) entries.splice(2, 0, ['Practice Exam', 'badge', () => location.assign('./exam.html')]);
+  menu.classList.toggle('with-exam', hosted);
+  menu.innerHTML = entries
+    .map(([name, glyph], i) =>
+      `<button ${i === 1 && !load() ? 'disabled' : ''}>${icon(glyph)}${name}</button>`,
     )
     .join('');
   [...menu.children].forEach((btn, i) => {
     btn.onpointerenter = btn.onfocus = () => {
       if (!btn.disabled) highlight(i);
     };
-    btn.onclick = () => [newGame, resume, () => controls(title), about][i]();
+    btn.onclick = () => entries[i][2]();
   });
   highlight(0);
 }
@@ -565,9 +574,11 @@ window.addEventListener('keydown', (e) => {
     }
   } else if (view === 'title') {
     if (dir) {
+      const total = menu.children.length;
+      const step = ['up', 'left'].includes(dir) ? -1 : 1;
       let i = selected;
       do {
-        i = (i + (['up', 'left'].includes(dir) ? 3 : 1)) % 4;
+        i = (i + step + total) % total;
       } while (menu.children[i].disabled);
       highlight(i);
     } else if (select) menu.children[selected].click();
