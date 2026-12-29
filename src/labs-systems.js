@@ -827,14 +827,14 @@ export default (ui) => {
     'PubkeyAuthentication yes',
     'X11Forwarding no',
   ].join('\n');
-  const settings = {
-    port: /^\d{1,5}$/,
-    permitrootlogin: /^(yes|no|prohibit-password)$/,
-    passwordauthentication: /^(yes|no)$/,
-    pubkeyauthentication: /^(yes|no)$/,
-    x11forwarding: /^(yes|no)$/,
-    maxauthtries: /^\d{1,2}$/,
-  };
+  const settings = new Map([
+    ['port', /^\d{1,5}$/],
+    ['permitrootlogin', /^(yes|no|prohibit-password)$/],
+    ['passwordauthentication', /^(yes|no)$/],
+    ['pubkeyauthentication', /^(yes|no)$/],
+    ['x11forwarding', /^(yes|no)$/],
+    ['maxauthtries', /^\d{1,2}$/],
+  ]);
   // The first value for a keyword wins, as it does on a real server.
   function parse(config) {
     const map = {};
@@ -842,17 +842,17 @@ export default (ui) => {
       const line = raw.replace(/#.*/, '').trim();
       if (!line) continue;
       const [key, value = '', ...rest] = line.split(/\s+/);
-      const rule = settings[key.toLowerCase()];
+      const rule = settings.get(key.toLowerCase());
       if (!rule || rest.length || !rule.test(value.toLowerCase()))
         return { bad: i + 1, line: raw.trim() };
       map[key.toLowerCase()] ??= value.toLowerCase();
     }
     return { map };
   }
-  const paths = {
-    '/srv/grades/export.csv': 'grades',
-    '/etc/ssl/private/portal.key': 'key',
-  };
+  const paths = new Map([
+    ['/srv/grades/export.csv', 'grades'],
+    ['/etc/ssl/private/portal.key', 'key'],
+  ]);
   const letters = (mode) =>
     '-' +
     [...mode]
@@ -920,7 +920,7 @@ export default (ui) => {
       case '.':
         return ['Try /srv/grades, /etc/ssl/private, /etc/ssh, /home or ~/.ssh'];
     }
-    const mode = paths[path];
+    const mode = paths.get(path);
     if (mode)
       return [
         line(s[mode], mode === 'key' ? 'root root' : 'root grades', 1704, path),
@@ -973,13 +973,13 @@ export default (ui) => {
           ];
         if (/^(~|\/home\/mina)\/\.ssh\/authorized_keys$/.test(path))
           return ['ssh-ed25519 AAAAC3Nz...lab-key mina@admin-laptop'];
-        if (paths[path])
+        if (paths.has(path))
           return ['(contents hidden in this lab. Check who can read it with ls -l)'];
         return [`!cat: ${path || 'file'}: No such file or directory`];
       }
       case 'chmod': {
         const [mode = '', path = ''] = args,
-          field = paths[path];
+          field = paths.get(path);
         if (!field)
           return [`!chmod: cannot access '${path || mode}': No such file or directory`];
         if (!root) return denied(`chmod: changing permissions of '${path}'`);
