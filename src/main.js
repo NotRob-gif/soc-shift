@@ -546,7 +546,7 @@ window.addEventListener('keydown', (e) => {
     if (key === 'Enter') screen.querySelector('.primary')?.click();
     return;
   }
-  if (key === 'Tab') return;
+  if (key === 'Tab' || e.target.tagName === 'A') return;
   const select = ['Enter', ' ', 'e'].includes(key);
   if (!select && !dir && !/^[1-4]$/.test(key)) return;
   e.preventDefault();
