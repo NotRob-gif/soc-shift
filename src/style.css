@@ -456,6 +456,15 @@ kbd:last-of-type {
     padding-inline: 2vw;
   }
 }
+@media (orientation: portrait) and (max-height: 670px) {
+  #title:not([hidden]) ~ #sound {
+    top: 6px;
+    right: 8px;
+    width: 39px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   :before,
