@@ -1,4 +1,4 @@
-import { icon, wordmark, sprite, stars } from './art.js';
+import { icon, wordmark, sprite, stars } from './art.js?v=7b852f9';
 import { questions } from './questions.js';
 
 const $ = (id) => document.getElementById(id);
@@ -85,9 +85,15 @@ function title() {
     ['Controls', 'pad', () => controls(title)],
     ['About', 'info', about],
   ];
-  // The single-file campaign has no separate exam page.
+  // The single-file campaign has no separate exam or labs pages.
   const hosted = location.protocol === 'https:' || location.protocol === 'http:';
-  if (hosted) entries.splice(2, 0, ['Practice Exam', 'badge', () => location.assign('./exam.html')]);
+  if (hosted)
+    entries.splice(
+      2,
+      0,
+      ['Practice Exam', 'badge', () => location.assign('./exam.html')],
+      ['Practice Labs', 'flask', () => location.assign('./labs.html')],
+    );
   menu.classList.toggle('with-exam', hosted);
   menu.innerHTML = entries
     .map(([name, glyph], i) =>
@@ -575,7 +581,12 @@ window.addEventListener('keydown', (e) => {
   } else if (view === 'title') {
     if (dir) {
       const total = menu.children.length;
-      const step = ['up', 'left'].includes(dir) ? -1 : 1;
+      // Short screens show two columns, so up and down move by a full row.
+      const columns =
+        getComputedStyle(menu).gridTemplateColumns.split(' ').length;
+      const step =
+        (['up', 'left'].includes(dir) ? -1 : 1) *
+        (['up', 'down'].includes(dir) ? columns : 1);
       let i = selected;
       do {
         i = (i + step + total) % total;
