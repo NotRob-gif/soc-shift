@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131d40">
+  <title>Practice Exam • SOC Shift</title>
+  <link rel="icon" href="./assets/shield.svg">
+  <style>
+@font-face {font-family: Pixel; src: url(assets/pixelify-sans.woff2); font-display: swap}
+@font-face {font-family: Tiny; src: url(assets/silkscreen.woff2); font-display: swap}
+@font-face {font-family: Body; src: url(assets/nunito-sans.woff2); font-display: swap}
+:root {
+  --ink:#131d40; --navy:#192b57; --blue:#224b8b; --gold:#ffbf36; --paper:#fff8e3;
+  --edge:#dfad68; --muted:#455172; --green:#175442; color:var(--ink); background:var(--ink);
+  font:17px/1.48 Body,Arial,sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100dvh; padding:0 max(16px,env(safe-area-inset-left)) 30px}
+body::before {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#0b16388a,#131d4055 40%,#0a1537ba),url(assets/sunset.png) center / cover;
+}
+header,main,footer {max-width:960px; margin-inline:auto}
+header,footer,.row,.headband,.strip,.actions,.report,.brand,.tabs {display:flex; align-items:center; gap:12px}
+header,footer,.row,.headband,.strip {justify-content:space-between; flex-wrap:wrap}
+header {padding:clamp(14px,3.5vh,36px) 2px 20px; color:white}
+.brand {font:700 32px/1 Pixel,monospace; text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink); letter-spacing:-1px}
+.brand img {width:36px; height:36px; filter:drop-shadow(0 3px 0 var(--ink))}
+footer {margin-top:20px; color:white; background:#101b39ed; padding:12px 18px; border-radius:9px; font-size:.83rem}
+footer a {color:#ffda78}
+a {color:var(--blue); font-weight:bold; text-underline-offset:3px}
+button,select,.return {font:700 1rem/1.25 Body,Arial,sans-serif; cursor:pointer; color:inherit; touch-action:manipulation}
+button,.return {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:9px 17px;
+  background:#fffefa; border:2px solid var(--ink); border-radius:8px; box-shadow:0 3px 0 var(--ink); text-decoration:none;
+}
+button:hover:not(:disabled),.return:hover {filter:brightness(1.04); transform:translateY(-1px)}
+button:active:not(:disabled),.return:active {transform:translateY(2px); box-shadow:none}
+button:disabled {opacity:.5;cursor:default}
+:focus-visible {outline:3px solid #0d78bf; outline-offset:3px}
+[data-focus]:focus {outline:none}
+.return,.headband button {font-weight:800;background:var(--ink); color:white; border-color:#fff6d9; box-shadow:0 3px 0 #090f2e}
+.gold,.yellow,button[aria-pressed=true] {
+  color:var(--ink); background:linear-gradient(#ffe791,#ffbe37); box-shadow:inset 0 2px #fff3c2,inset 0 -3px #e48522,0 3px var(--ink);
+}
+.blue {background:linear-gradient(155deg,#355a9e,#1b3773); color:white;box-shadow:inset 0 2px #668ed1,inset 0 -3px #192c58,0 3px var(--ink)}
+h1,h2,p,ul,pre {margin:0}
+h1,h2,.mode strong,.report strong {font:700 clamp(24px,3vw,30px)/1.15 Pixel,monospace; letter-spacing:-.02em}
+.paper,dialog {
+  background:linear-gradient(130deg,#fffbeb,#fff0cc); border:4px solid var(--ink); border-radius:17px;
+  box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px var(--edge),0 6px 0 #0b1635,0 16px 0 #0c153744;
+}
+.paper {overflow:hidden}
+.pad {padding:clamp(20px,4vw,38px)}
+.splash {padding:25px clamp(20px,4vw,38px) 26px; color:white; border-bottom:4px solid var(--ink);
+  background:linear-gradient(90deg,#122046fa,#172951cb 35%,#17295100 80%),url(assets/sunset.png) right 43% / cover}
+.splash h1 {font-size:clamp(38px,6.5vw,68px);text-shadow:0 4px var(--ink); margin:6px 0}
+.splash p {font:700 21px/1.25 Body,Arial,sans-serif;text-shadow:0 2px var(--ink)}
+.kicker,.headband {font:clamp(12px,1.65vw,15px)/1.5 Tiny,monospace; color:var(--blue)}
+.splash .kicker,.blue .kicker {color:#ffda79}
+.tabs {gap:6px}
+.tabs button {min-width:100px;font-size:16px}
+.muted,.save-note {color:var(--muted);margin-top:9px;font-size:.92rem}
+.modes {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 27px}
+.mode {flex-direction:column; text-align:left; align-items:flex-start; justify-content:flex-start; padding:21px 24px; border-width:3px; border-radius:12px; gap:6px; line-height:1.45}
+.mode strong {font-size:clamp(28px,3.4vw,35px)}
+.mode span:last-child {font-weight:500; max-width:42ch}
+.mode.yellow .kicker {color:#5f3805}
+.strip,.study {padding:16px 20px; border-radius:9px; margin:20px 0 14px; border:2px solid #3c688b; background:#edf7ff}
+.drill {border-block:2px dashed #daba7e; padding:22px 0; gap:20px}
+.drill>div {flex:1 1 270px; min-width:0}
+.actions {flex-wrap:wrap;gap:10px}
+.pick .actions {margin-top:10px}
+.pick button {flex:auto}
+select {width:100%; padding:11px; min-height:46px; background:white; border-radius:7px; border:2px solid #405074; text-overflow:ellipsis}
+details {margin:19px 0 12px}
+summary {cursor:pointer; font-weight:800; color:var(--blue)}
+details p,.study p {margin-top:10px}
+.save-note {font-size:.85rem}
+#storage {max-width:960px;margin:0 auto 12px;background:#ffe398;color:var(--ink);padding:10px}
+.headband {background:var(--navy);color:white;padding:14px clamp(18px,4vw,36px); border-bottom:3px solid var(--ink)}
+.headband span:first-child {flex:1}
+.clock {font:700 24px/1.35 Consolas,monospace;color:#ffe27c}
+.urgent {color:#a02127;background:#ffeded;padding:3px 8px;border-radius:6px}
+progress {appearance:none;display:block;width:100%; height:13px;border-radius:5px;overflow:hidden;border:2px solid #182952;background:#d5ddef;accent-color:#247e76}
+progress::-webkit-progress-bar {background:#d5ddef}
+progress::-webkit-progress-value {background:#278278}
+progress::-moz-progress-bar {background:#278278}
+#meter {margin:18px 0}
+.prompt {font:800 clamp(19px,2.2vw,23px)/1.4 Body,Arial,sans-serif; letter-spacing:0;margin:14px 0 20px}
+.choices,.tasklist {display:grid;gap:11px}
+.choice {display:flex;align-items:center;gap:14px;background:#fffefd;border:2px solid #a6a9ba;border-radius:9px;padding:12px 15px;min-height:58px;line-height:1.4}
+label.choice {cursor:pointer}
+label.choice:hover {border-color:var(--blue)}
+.choice:has(:checked) {border-color:#215496;background:#dfecff;box-shadow:0 2px #224b8b}
+.choice:focus-within {outline:3px solid #197bc5;outline-offset:2px}
+.choice input {width:20px;height:20px;accent-color:#1d5192;flex:none;margin:0 0 0 auto;order:3}
+.letter {display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:6px;font:700 21px Pixel,monospace;background:#e9ebf4;color:var(--ink)}
+.choice:has(:checked) .letter {background:#224b8b;color:white}
+.choice small {margin-left:auto;flex-shrink:0;font-weight:bold}
+.feedback {border:2px solid;padding:9px;border-radius:6px;margin:6px 0}
+.yes {background:#e1f7ea;color:#144f3a;border-color:#2d8060}
+.no {background:#fff0e9;color:#892d23;border-color:#bf5141}
+#hint {color:#8b331b;font-weight:700;margin-top:8px}
+.nav {margin-top:23px}
+.exhibit {border-radius:10px;background:#122344;color:#faf5df;padding:18px 20px;box-shadow:inset 0 -4px #081634;margin:15px 0 20px;font:15px/1.6 Consolas,'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.exhibit::first-line {color:#ffdb76;font-weight:bold}
+.task {min-width:0}
+.task label {display:block;font-weight:800;margin:3px 0 6px}
+.report {gap:24px;margin-bottom:20px}
+.report strong {font-size:clamp(44px,7vw,72px); padding:14px 18px;background:var(--navy);color:#ffdc6e;border-radius:9px}
+.report h1 {margin:3px 0}
+.break {margin:28px 0 8px}
+.domain {width:100%;display:grid;grid-template-columns:1fr 30% 62px 12px;text-align:left;align-items:center;padding:12px 15px;gap:15px;margin:12px 0;box-shadow:0 2px var(--ink)}
+.domain b {text-align:right}
+.domain span:last-child {font-size:24px}
+.study ul {margin:10px 0 17px;padding-left:22px}
+dialog {color:var(--ink);width:min(94vw,680px);max-height:88dvh;padding:clamp(18px,4vw,28px);overscroll-behavior:contain}
+dialog::backdrop {background:#0c173bba}
+dialog p {margin:16px 0}
+dialog .actions:last-child {justify-content:flex-end;margin-top:20px}
+.grid {display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:20px 0}
+.grid button {padding:0;position:relative;min-width:0}
+.filled {background:var(--blue);color:white}
+.marked {outline:3px solid #ee9b08}
+.marked sup {position:absolute;top:-7px;right:-4px;font-size:14px;color:#6a3b01;background:#ffda67;line-height:1;padding:1px}
+@media(max-width:700px) {
+  :root {font-size:16px}
+  body {padding-inline:10px}
+  header {padding:12px 3px 15px}
+  .brand {font-size:25px;gap:6px}
+  .brand img {width:29px;height:29px}
+  .pad {padding:21px 17px 25px}
+  .splash {padding:22px 18px;background-position:60% center}
+  .modes {grid-template-columns:1fr;gap:14px;margin:19px 0 22px}
+  .mode {padding:14px 16px;gap:3px}
+  .tabs,.tabs button {flex:auto}
+  button,.return {padding:8px 11px; font-size:15px}
+  .row,.headband,.actions {gap:8px}
+  .headband {padding:12px 13px;letter-spacing:-.02em}
+  .clock {font-size:18px}
+  .choice {gap:9px;padding:10px}
+  .choice:has(small) {display:grid;grid-template-columns:auto 1fr}
+  .choice small {grid-column:2;margin:0}
+  .choice small:empty {display:none}
+  .exhibit {font-size:14px;padding:14px;line-height:1.5}
+  .domain {grid-template-columns:1fr auto 10px;gap:7px}
+  .domain progress {grid-row:2;grid-column:1/-1}
+  .report {gap:14px;flex-wrap:wrap}
+  .report strong {padding:9px 13px}
+  .strip,.study {padding:13px}
+  .grid {grid-template-columns:repeat(6,1fr)}
+  .grid button {min-height:38px}
+}
+@media(max-width:375px) {
+  .nav button {padding:7px 9px;font-size:14px}
+  .grid {grid-template-columns:repeat(5,1fr)}
+  .headband span:first-child {flex:1 0 100%}
+}
+  </style>
+  <script type="module" src="./src/exam.js?v=203b207"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./assets/shield.svg" alt="">SOC SHIFT</div>
+    <a class="return" href="./">‹ Main menu</a>
+  </header>
+  <p id="storage" role="alert" hidden>Browser storage is unavailable. Keep this page open to preserve your progress.</p>
+  <main id="exam"><div class="paper pad">Loading practice questions…</div></main>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+  <footer><span>Original study material · Independent of CompTIA</span><a href="https://github.com/NotRob-gif" target="_blank" rel="noopener noreferrer">Created by NotRob-gif</a></footer>
+  <noscript>Enable JavaScript to use the practice exam.</noscript>
+</body>
+</html>
