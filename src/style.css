@@ -169,7 +169,7 @@ h1 canvas {
   height: 1.94em;
   position: relative;
 }
-/* Keep the five hosted options within the original title panel. */
+/* Keep the six hosted options within the original title panel. */
 #menu.with-exam {
   container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
@@ -177,11 +177,11 @@ h1 canvas {
 #menu.with-exam button {
   font-size: 0.9em;
   font-size: min(0.91em, 9cqw);
-  height: 1.66em;
+  height: max(33px, 1.5em);
 }
 @media (orientation: portrait) and (min-height: 510px) {
   #menu.with-exam button {
-    height: max(41px, 1.94em);
+    height: max(41px, 1.8em);
   }
 }
 #menu svg {
@@ -1391,5 +1391,34 @@ summary {
     left: 68%;
     font-size: min(4.4vw, 3.4vh);
     width: min(51vw, 41vh);
+  }
+}
+/* Six options need more height, or two columns on short screens. */
+@media (orientation: landscape) and (min-height: 541px) {
+  #menu.with-exam {
+    top: 42%;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px), (max-height: 509px) {
+  #menu.with-exam {
+    top: 36%;
+    left: 50%;
+    width: min(94vw, 124vh);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25em 1.3em;
+    padding: 0.55em 0.7em;
+  }
+  #menu.with-exam button {
+    font-size: 1em;
+    font-size: min(1em, 4.4cqw);
+    height: max(40px, 2em);
+    padding-inline: 0.5em;
+  }
+}
+@media (max-height: 350px) {
+  #menu.with-exam {
+    top: 33.5%;
+    gap: 0.12em 1.3em;
+    padding-block: 0.35em;
   }
 }
