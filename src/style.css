@@ -169,6 +169,21 @@ h1 canvas {
   height: 1.94em;
   position: relative;
 }
+/* Keep the five hosted options within the original title panel. */
+#menu.with-exam {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+}
+#menu.with-exam button {
+  font-size: 0.9em;
+  font-size: min(0.91em, 9cqw);
+  height: 1.66em;
+}
+@media (orientation: portrait) and (min-height: 510px) {
+  #menu.with-exam button {
+    height: max(41px, 1.94em);
+  }
+}
 #menu svg {
   width: 1.02em;
   height: 1.02em;
