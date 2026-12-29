@@ -68,6 +68,7 @@ function validSave(g) {
     question(b.q) &&
     list(b.order, (i) => whole(i, 0, 3)) &&
     b.order.length === 4 &&
+    ['undefined', 'boolean'].includes(typeof b.help) &&
     new Set(b.order).size === 4 &&
     ['ask', 'feedback', 'foe'].includes(b.phase) &&
     (whole(b.pick, 0, 3) || (b.phase === 'ask' && b.pick === undefined))
@@ -151,6 +152,22 @@ const missions = [
   ['lab', 'soc', 'Defeat Phantom Root'],
   ['lab', 'prof', 'Collect your badge'],
 ];
+// What Help me says for each mission above.
+const tips = [
+  'Talk to Prof. Vega and choose a companion.',
+  'Talk to Prof. Vega in the Cyber Lab to start a practice battle. Each right answer lands one hit.',
+  'Use the mail console on the right side of the Cyber Lab. Read each email and pick the best answer. A wrong pick tells you why, and you can try again.',
+  'Use the mail console in the Cyber Lab again to start the battle. If you lose, you can try again right away.',
+  'Maya is by the fountain in the Courtyard. Ask her both questions.',
+  'Leon is in the Library, on the left side of the Courtyard. Ask him both questions.',
+  'Use the PC on the left side of the Library. Read the list of events, then answer two questions about it.',
+  'Use the Library PC again to start the battle. If you lose, you can try again right away.',
+  'Talk to Sam at the IT Help Desk, under the clock tower in the Courtyard. Answer three questions to fill in the ticket. Your case notes have the facts.',
+  'Use the security kiosk on the right side of the IT Help Desk. Pick the controls that would stop this attack next time.',
+  'Go back to the Cyber Lab, on the right side of the Courtyard, and talk to Prof. Vega.',
+  'Use the SOC console at the top of the Cyber Lab to start the last battle.',
+  'Talk to Prof. Vega in the Cyber Lab to collect your badge.',
+];
 const domains = [
   'General Security Concepts',
   'Threats, Vulnerabilities & Mitigations',
@@ -224,6 +241,7 @@ function controls(close) {
   <p><b>Move</b> with WASD or the arrow keys. Tap the ground to walk, or tap a person or label to walk over and interact.</p>
   <p><b>Interact</b> nearby with E, Space or Enter. Select the gold objective to walk there automatically.</p>
   <p><b>Menus</b> use arrows or Tab and Enter. In battle, press 1–4 to answer. Esc opens the field menu or goes back.</p>
+  <p><b>Stuck?</b> Press H or choose Help me. It tells you what to do next and can walk you there.</p>
   <p>Your progress saves in this browser. Music is optional.</p>`,
     [['Back', close, 'btn primary']],
     close,
@@ -294,7 +312,8 @@ function goal() {
 }
 function room() {
   hud.hidden = false;
-  hud.innerHTML = `<div id="markers"></div><div id="location">${icon('pin')}${names[game.room]}</div><button id="pause" class="square" aria-label="Field menu">${icon('pause')}</button><button id="quest"></button><div id="near"></div>`;
+  hud.innerHTML = `<div id="markers"></div><div id="location">${icon('pin')}${names[game.room]}</div><button id="help" class="square" aria-label="Help me">?<span>Help me</span></button><button id="pause" class="square" aria-label="Field menu">${icon('pause')}</button><button id="quest"></button><div id="near"></div>`;
+  $('help').onclick = helpMe;
   $('pause').onclick = pause;
   $('quest').onclick = () => world.guide();
   world.show(game);
@@ -336,9 +355,35 @@ function pause() {
       `<p><strong>${missions[game.stage][2]}</strong> · ${names[missions[game.stage][0]]}</p><p>${escapeText(game.name)} • ${game.answers.length} practice answers</p><p>${storageWarning ? 'Saving unavailable' : 'Saved to this browser'}</p>`,
     [
       ['Resume', field, 'btn primary'],
+      ['Help me', helpMe],
       ['Case notes', notes],
       ['Controls', () => controls(pause)],
       ['Title screen', title],
+    ],
+    field,
+  );
+}
+// Plain directions to the current mission, and a guide who walks the player there.
+let escort = false;
+window.addEventListener('pointerdown', () => (escort = false), true);
+function helpMe() {
+  const [place, , task] = missions[game.stage];
+  modal(
+    head('Help me', task) +
+      `<p>${tips[game.stage]}</p>
+  <p>You are in the ${names[game.room]}. ${place === game.room ? 'It is right here.' : `You need the ${names[place]}.`} Choose <b>Walk me there</b> and your character goes by itself.</p>
+  <p>To walk yourself, tap the ground or use the arrow keys. To talk or use something, tap its name, or stand close and press E.</p>`,
+    [
+      ['Close', field],
+      [
+        'Walk me there',
+        () => {
+          field();
+          escort = true;
+          world.guide();
+        },
+        'btn primary',
+      ],
     ],
     field,
   );
@@ -411,7 +456,7 @@ function confirmPet(i) {
           save();
           room();
           talk('Prof. Vega', [
-            `Look at ${escapeText(game.name)} go! Come talk to me to start training. Walk with WASD or the arrows, or tap my name. The gold objective also leads you to me.`,
+            `Look at ${escapeText(game.name)} go! Come talk to me to start training. Walk with WASD or the arrows, or tap my name. The gold objective also leads you to me. Stuck at any time? Choose Help me.`,
           ]);
         },
         'btn primary',
@@ -427,6 +472,7 @@ function travel(id) {
   game.x = id === 'exit' ? { lab: 654, library: 145, help: 400 }[from] : 400;
   game.y = id === 'exit' ? 277 : 358;
   room();
+  if (escort) world.guide();
 }
 function interact(id) {
   if (id === 'exit' || names[id]) return travel(id);
@@ -562,6 +608,12 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (key === 'Tab' || e.target.tagName === 'A') return;
+  escort = false;
+  if (key === 'h' && !e.repeat) {
+    if (view === 'field') helpMe();
+    else screen.querySelector('.ask')?.click();
+    return;
+  }
   const select = ['Enter', ' ', 'e'].includes(key);
   if (!select && !dir && !/^[1-4]$/.test(key)) return;
   e.preventDefault();
@@ -651,7 +703,10 @@ function assignment() {
       }[game.stage],
     ) +
       `<div class="progress"><i style="width:${(100 * game.step) / list.length}%"></i></div>${exhibit}${extra}<p>${prompt}</p><div class="options"></div>`,
-    [['Return to campus', field]],
+    [
+      ['? Help me', () => explain(tag, choices[0], why), 'btn ask'],
+      ['Return to campus', field],
+    ],
     field,
     'work',
   );
@@ -680,6 +735,14 @@ function assignment() {
       ),
     );
   }
+}
+function explain(tag, answer, why) {
+  modal(
+    head(tag, 'Help me') +
+      `<p>The best answer is <b>${answer}</b>.</p><p>${why}</p>`,
+    [['Back to the question', assignment, 'btn primary']],
+    assignment,
+  );
 }
 function finishTask() {
   const feedback = {
@@ -778,6 +841,11 @@ function nextQuestion() {
   b.phase = 'ask';
   b.q = draw();
   b.order = shuffle([0, 1, 2, 3]);
+  b.help = false;
+  battle();
+}
+function battleHelp() {
+  game.battle.help = true;
   battle();
 }
 function opponent() {
@@ -797,7 +865,7 @@ function respond(i) {
   b.phase = 'feedback';
   b.pick = i;
   if (!i) b.enemy--;
-  game.answers.push({ q: b.q, pick: i });
+  game.answers.push({ q: b.q, pick: i, ...(b.help && { help: true }) });
   battle(true);
 }
 function continueBattle() {
@@ -846,8 +914,10 @@ function battle(animate = false) {
     : success
       ? companions[game.pet][3] + '!'
       : 'Missed attack';
+  // One wrong answer stays, so there is still a choice to make.
+  const spare = 1 + (b.q % 3);
   const details = ask
-    ? '<div class="answers"></div>'
+    ? `${b.help ? '<p class="why">Two wrong answers are crossed out. Choose from the two that are left.</p>' : ''}<div class="answers"></div>`
     : `
  <div class="result ${success ? 'right' : 'wrong'}">${result} ${success ? '−1 HP' : ''}</div>
  <p>${foe ? enemy + ' chose' : 'Your answer'} · <b>${q.choices[b.pick]}</b>${success ? '' : '<br>Correct · <b>' + q.choices[0] + '</b>'}</p>
@@ -863,7 +933,11 @@ function battle(animate = false) {
           : 'Opponent turn';
   const card = modal(
     `<div class="turn"><small>${status}</small><small>SY0-701 • ${q.objective}</small></div><h3>${q.prompt}</h3>${details}`,
-    ask ? [] : [[action, continueBattle, 'btn primary']],
+    ask
+      ? b.help
+        ? []
+        : [['? Help me', battleHelp, 'btn ask']]
+      : [[action, continueBattle, 'btn primary']],
     battlePause,
     'battle',
   );
@@ -872,17 +946,15 @@ function battle(animate = false) {
   pauseButton.ariaLabel = 'Battle menu';
   card.append(pauseButton);
   if (ask)
-    b.order.forEach((i, k) =>
-      card
-        .querySelector('.answers')
-        .append(
-          button(
-            `<span>${k + 1}</span>${q.choices[i]}`,
-            () => respond(i),
-            'choice answer',
-          ),
-        ),
-    );
+    b.order.forEach((i, k) => {
+      const choice = button(
+        `<span>${k + 1}</span>${q.choices[i]}`,
+        () => respond(i),
+        'choice answer',
+      );
+      choice.disabled = b.help === true && i > 0 && i !== spare;
+      card.querySelector('.answers').append(choice);
+    });
   if (animate && success) {
     const target = screen.querySelector(foe ? '.ally' : '.foe');
     screen.querySelector(foe ? '.foe' : '.ally').classList.add('attack');
@@ -893,7 +965,7 @@ function battle(animate = false) {
 function battlePause() {
   modal(
     head('Simulation paused', threats[game.battle.id][0]) +
-      '<p>Answer two questions per round. Correct answers deal one damage. Then the opponent attempts a different question. Both sides can miss.</p><p>Only your answers count toward accuracy. Progress saves after every answer.</p>',
+      '<p>Answer two questions per round. Correct answers deal one damage. Then the opponent attempts a different question. Both sides can miss.</p><p>Not sure? Help me crosses out two wrong answers. You can use it on every question.</p><p>Only your answers count toward accuracy. Progress saves after every answer.</p>',
     [
       ['Resume', () => battle(), 'btn primary'],
       ['Title screen', title],
@@ -904,7 +976,8 @@ function battlePause() {
 function summary() {
   hud.hidden = true;
   const all = game.answers,
-    misses = all.filter((a) => a.pick !== 0);
+    misses = all.filter((a) => a.pick !== 0),
+    helped = all.filter((a) => a.help === true).length;
   const score = (list) =>
     list.length
       ? Math.round(
@@ -926,7 +999,7 @@ function summary() {
   modal(
     `<div class="award">${icon('badge')}<div>${head('Demo complete • Badge earned', 'Campus Defender')}</div></div>
  <p>You and ${escapeText(game.name)} helped secure Mesa Vista.</p>
- <div class="stats"><div>${score(all)}%<small>Accuracy</small></div><div>${all.length}<small>Answered</small></div><div>${misses.length}<small>Missed</small></div></div>
+ <div class="stats"><div>${score(all)}%<small>Accuracy</small></div><div>${all.length}<small>Answered</small></div><div>${misses.length}<small>Missed</small></div>${helped ? `<div>${helped}<small>Helped</small></div>` : ''}</div>
  ${areas.map(({ i, name, list, rate }) => `<div class="domain">${i + 1}. ${name}<span>${list.filter((a) => !a.pick).length}/${list.length} · ${rate}%</span></div><div class="progress"><i style="width:${rate}%"></i></div>`).join('')}
  <p><strong>Study next</strong> · ${focus}</p>`,
     [
