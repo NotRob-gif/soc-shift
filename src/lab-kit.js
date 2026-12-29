@@ -1,7 +1,13 @@
 // Markup helpers shared by every lab. Typed text always passes through esc().
-const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const entities = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
 export const esc = (text) =>
-  String(text).replace(/[&<>"]/g, (c) => entities[c]);
+  String(text).replace(/[&<>"']/g, (c) => entities[c]);
 
 export const btn = (label, act, arg = '', css = '') =>
   `<button type="button" class="${css}" data-act="${act}" data-arg="${arg}">${label}</button>`;
