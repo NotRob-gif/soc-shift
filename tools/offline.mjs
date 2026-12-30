@@ -38,7 +38,7 @@ const html = read('index.html')
   .replace('./assets/shield.svg', inline('shield.svg'))
   .replace(/<link rel="stylesheet".*?>/, () => '<style>' + css + '</style>')
   .replace(/<link rel="preload".*?>/,'')
-  .replace(/<script .*?<\/script>/g,'')
+  .replace(/<script (?:defer|type="module") src="[^"]*"><\/script>/g,'')
   .replace('</body>', () => '<template id="licenses"><pre>' + licenses + '</pre></template>\n<script>' +
     phaser + '</script>\n<script>' + app + '</script>\n</body>');
 assert(!/<script[^>]* src=|<link[^>]*href="(?!data:)|url\((?!data:)/i.test(html.split('<script>')[0]));
