@@ -682,11 +682,13 @@ export default (ui) => {
         (s) => s.z0 === 2 && s.z1 === 3 && s.z2 === 4,
       ],
       [
-        'Read the policy from the top. The first matching rule wins, so an old deny can hide a new allow.',
-        (s) => !s.rules.includes('0121') || shadowed(s.rules) < 0,
+        'Read the policy from the top. The first matching rule wins, so the old deny in rule 1 would hide a new allow. Take it out.',
+        (s) =>
+          !s.rules.includes('0121') ||
+          (s.rules.includes(approved[0]) && shadowed(s.rules) < 0),
       ],
       [
-        'Delete the leftover rules. Add one narrow allow rule for each approved path.',
+        'Delete the other leftover rules. Add one narrow allow rule for each approved path.',
         (s) =>
           approved.every((r) => s.rules.includes(r)) &&
           s.rules.every((r) => r[0] === '0' || approved.includes(r)),
