@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#19254d">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r4gkFmRiFQ/xzCaLT3DP/T6MR1Y1GyfBxDzQcKTVuGc='; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nREvpLAuljgQWeQKSiVPLI3vXuufIh9gdhEtrFgJ+4o='; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Lab 01 · Incident desk | SOC Shift</title>
   <link rel="icon" href="assets/shield.svg">
   <style>
@@ -342,6 +342,84 @@ dialog .sheet{max-height:calc(90dvh - 55px);overflow:auto}
 .label{gap:6px}
 h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Guided work stays in a single incident window. */
+#desk.guided{width:min(916px,calc(100% - 36px));padding:26px 0 34px;gap:16px;grid-template-columns:minmax(0,1fr)}
+.guided .brand h1{font-size:clamp(25px,3.2vw,36px)}
+.guided .brand img{width:41px;height:41px}
+.guided .headgear{font-size:15px;min-height:40px;padding:9px 16px}
+.guidewin{box-shadow:inset 2px 2px white,inset -2px -2px #7885a6,5px 6px #0b17387f,0 16px 55px #0e193c44}
+.guidewin .bar{min-height:42px;padding:8px 13px}
+.guidewin .bar .mono{color:#fff;font-size:14px}
+.ribbon{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#e8eaf6;border:1px solid #949fbd;border-top:0}
+.ribbon li{font-weight:800;padding:11px 4px;display:flex;justify-content:center;align-items:center;gap:9px;border-bottom:3px solid transparent;color:#58647d;font-size:15px}
+.ribbon li+li{border-left:1px solid #b5bdd4}
+.ribbon .here{background:white;border-bottom-color:#3259bf;color:#244594}
+.ribbon .done{color:#06644e;background:#e3f5ef;border-bottom-color:#30a68d}
+.ribbon i{font:700 13px var(--mono);display:grid;place-items:center;border-radius:50%;height:22px;width:22px;background:#cdd5ea;color:#465674}
+.ribbon .here i{color:white;background:#3259bf}
+.ribbon .done i{color:white;background:#0b896f}
+.guided .workpad{padding:clamp(16px,3vw,31px);min-width:0;border:1px solid #9fa9c6;border-top:0;background:#fcfdff;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;overflow-wrap:anywhere}
+.courseHelp{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:15px;background:linear-gradient(115deg,#15274e,#263a72);border:2px solid #0d2045;border-radius:5px;box-shadow:inset 0 0 0 1px #5a73a9;color:#fff;padding:15px 18px 16px}
+.courseHelp .wolf{width:72px;height:72px;filter:drop-shadow(0 4px 2px #08163066)}
+.courseHelp .tiny{color:var(--gold);font-size:13px;margin-bottom:4px;letter-spacing:.2px}
+.courseHelp h2{font-size:clamp(20px,2.3vw,24px);line-height:1.24;letter-spacing:-.3px;margin:0 0 5px}
+.courseHelp p{color:#e5eeff;font-weight:600;font-size:16px;line-height:1.42}
+.courseHelp button{border:1px solid #8195c5;background:#364f86;color:white;box-shadow:inset 1px 1px #7086b8,1px 2px #0d1f44;font-size:14px;padding:8px 11px}
+.courseHelp button:hover{background:#47649e}
+.courseHelp button[aria-pressed=true]{background:#ffe49d;color:#39250a;box-shadow:none}
+.courseHelp code{color:#fff8d2;background:#142550;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.guided .instrument{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.guided .paperhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.paperhead span{margin-left:auto;color:#506086;font-size:14px;font-weight:700}
+.guided .witness{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:#233152}
+.witness .avatar{width:46px;height:46px;flex:none}
+.witness b{font-weight:900}
+.guideRows{overflow:hidden;border:1px solid #99aacb;border-radius:4px;background:#fff;min-width:0}
+.guided .reading{display:grid;grid-template-columns:1.1fr .8fr .8fr 1.45fr 20px;gap:12px;text-align:left;align-items:center;width:100%;border:0;border-bottom:1px solid #c9d5e8;background:white;box-shadow:none;border-radius:0;font-size:16px;padding:13px 16px;min-height:52px;line-height:1.35;color:#17294e}
+.guided .reading:last-child{border-bottom:0}
+.guided .reading:nth-child(odd){background:#f6f8fd}
+.guided .reading.labels{background:#e7edf8;color:#425176;font-weight:800;font-size:14px;min-height:36px;padding-block:8px}
+.reading .fraction{color:#344f74;font:600 16px/1.3 var(--mono);text-align:right}
+.reading .fraction:nth-child(3){margin-right:6px}
+.reading b{font-weight:900}.reading strong{color:var(--blue);font-size:22px;line-height:.9;text-align:right}
+.reading.labels span:nth-child(2),.reading.labels span:nth-child(3){text-align:right}
+.reading .rate{display:grid;grid-template-columns:minmax(20px,1fr) 45px;gap:10px;text-align:right;font:700 15px var(--mono);align-items:center}
+.reading .rate i{background:#ffd38b;height:14px;display:block;border:1px solid #293c6d33;border-radius:3px;overflow:hidden}
+.reading .rate em{display:block;background:#0b9281;height:100%}
+.guided button.reading:hover,.guided button.reading:focus-visible{background:#edf1ff;filter:none;outline:0;box-shadow:inset 0 0 0 2px #4565b6}
+.guided .reading.capture{grid-template-columns:1.3fr .75fr .8fr 1fr 20px}
+.guided .capture span{text-align:left!important}.guided .capture .mono{font-size:15px}
+.guided .reading.pulse,.guided .scenario.pulse{background:#fff2c5;outline:none;box-shadow:inset 0 0 0 3px #db8518}
+.guided .gTip{padding:12px 15px;border-radius:3px;line-height:1.42;background:#fff2ce;border:1px solid #e5b24d;border-left:5px solid #cc7619;color:#5c3a14}
+.guided .gTip.miss{background:#fff1ea;border-color:#e6a18a;border-left-color:#c45125;color:#752e17}
+.guided .gTip.pass{background:#e4f8f1;border-color:#9ed9c4;border-left-color:#0a8a6b;color:#145344}
+.guided .legend{gap:10px 18px;font-weight:650}
+.guided .status{padding:5px 10px;font-weight:700}.guided #oneTask:focus{outline:none}
+.guided .terminal{padding:15px}
+.guided .terminal pre{height:155px}
+.guided .terminal input{min-width:80px}
+.guided .cmd button{min-width:72px;min-height:38px}
+.guided .shortcut{min-height:37px;font-size:15px}
+.guided .pulse:not(.reading):not(.scenario){outline:3px solid #e9951d;outline-offset:3px}
+.guided .scenario{display:flex;align-items:center;gap:13px;padding:12px 14px;background:white;border:1px solid #b3c0de;border-radius:4px;cursor:pointer;line-height:1.35}
+.guided .scenario:hover,.guided .scenario:focus-within{border-color:#2a54a3;background:#f1f5ff}
+.guided .scenario:has(input:checked){background:#edf3ff;border-color:#3255ac;box-shadow:inset 0 0 0 1px #3255ac}
+.scenario input{margin:0;flex:none;width:19px;height:19px;accent-color:#2c509f}
+.scenario small{display:block;font-size:15px;margin-top:2px}
+.guided .footaction{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.guided .primary,.guided .gold{min-height:42px;padding:9px 18px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #bbc7dc;background:#eef3fc;border-radius:3px;padding:13px 0}
+.notes div{padding:0 15px;min-width:0}.notes div+div{border-left:1px solid #c0cae3}.notes dt{font-size:14px;color:#41547c;font-weight:750}.notes dd{font-weight:900;font-size:17px;margin-top:4px}
+.guided .formstep{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.guided .formstep select{min-height:44px}
+.guided .formstep .field{font-size:16px}
+.guided .impact{background:#f0f9f7;padding:14px;border:1px solid #a2d7c9;border-radius:4px}
+.guided .impact strong{color:#0a6654}
+.guided .terminal .gold{min-height:36px;padding:6px 14px}
+@media(max-height:810px) and (min-width:681px){#desk.guided{padding:11px 0 19px;gap:10px}.guided .workpad{padding:15px 20px;gap:12px}.guided .instrument{gap:9px}.guided .reading{padding-block:9px;min-height:43px}.guided .courseHelp{padding:11px 15px;grid-template-columns:57px minmax(0,1fr) auto}.courseHelp .wolf{width:57px;height:57px}.ribbon li{padding:7px 3px}.guidewin .bar{min-height:35px;padding:6px 11px}.guided .hero{min-height:95px}.guided .headgear{min-height:36px}.guided .terminal pre{height:130px}}
+@media(max-width:700px){#desk.guided{width:calc(100% - 14px);padding:12px 0 max(20px,env(safe-area-inset-bottom));gap:10px}.guided .brand img{width:32px;height:32px}.guided .brand h1{font-size:25px}.guided .headgear{min-height:38px;font-size:14px;padding:7px 11px}.guidewin .bar{font-size:14px;padding:6px 9px;min-height:36px}.guidewin .bar .mono{font-size:12px}.ribbon li{font-size:13px;gap:5px;padding:9px 1px}.ribbon i{width:17px;height:17px;font-size:11px}.guided .workpad{padding:12px 11px 14px;gap:12px}.courseHelp{grid-template-columns:42px minmax(0,1fr) auto;padding:10px 12px 13px;gap:6px 9px}.courseHelp .wolf{width:42px;height:42px}.courseHelp .words{display:contents}.courseHelp h2,.courseHelp p{grid-column:1/-1;margin:0}.courseHelp p{font-size:15px}.courseHelp button{grid-column:3;grid-row:1;min-height:34px;padding:6px 9px;font-size:13px}.courseHelp button svg{display:none}.courseHelp .tiny{font-size:12px;letter-spacing:0;margin:0}.guided .instrument{gap:9px}.guidewin .bar .label{font-size:14px}.guided .reading{font-size:14px;padding:11px 8px;grid-template-columns:minmax(79px,1.3fr) minmax(40px,1fr) minmax(41px,1fr) minmax(50px,1fr) 10px;gap:5px}.guided .reading.labels{font-size:12px;padding-block:8px;min-height:34px}.reading .fraction,.reading .rate{font-size:14px}.reading .rate{display:flex;flex-direction:column-reverse;gap:4px;align-items:end}.reading .rate i{width:100%;height:6px}.reading .fraction:nth-child(3){margin-right:0}.reading.labels span:nth-child(4){text-align:right}.guided .legend{font-size:13px;gap:5px 13px}.guided .reading.capture{grid-template-columns:1.55fr .65fr .75fr .85fr 10px;font-size:13px}.guided .capture .mono{font-size:12px}.guided .capture.labels{font-size:11.5px}.guided .status span:last-child{display:block}.guided .witness{font-size:15px}.witness .avatar{width:38px;height:38px}.paperhead span{font-size:13px}.paperhead h3{font-size:16px}.guided .gTip{padding:10px 12px;font-size:15px}.guided .terminal{font-size:13px;padding:10px}.guided .terminal pre{height:145px}.guided .terminal .cmd label{width:100%}.guided .footaction{align-items:stretch;flex-direction:column}.scenario small{font-size:14px}.notes{grid-template-columns:1fr;padding:0 10px}.notes div{display:flex;gap:7px;padding:7px 0;justify-content:space-between;align-items:center;flex-wrap:wrap}.notes div+div{border-left:0;border-top:1px solid #c0cae3}.notes dd{margin:0;font-size:15px}.guided .workpad .fields{grid-template-columns:1fr}.guided .scenario{padding:10px;gap:10px}.guided .impact{padding:10px}.guided .impact strong{font-size:21px}.guided .formstep{gap:12px}}
+@media(max-width:390px){.guided .reading{grid-template-columns:1.35fr .85fr .85fr .9fr 9px;gap:4px;font-size:13px;padding-inline:6px}.guided .reading.labels{font-size:11px}.guided .capture .mono{font-size:11px}.guided .reading.capture{grid-template-columns:1.65fr .65fr .8fr .85fr 9px;font-size:12px}.ribbon li{font-size:12px}.guidewin .bar .label{font-size:13px}.guided .legend{font-size:12px}.guided .courseHelp{padding-inline:9px}.courseHelp .tiny{font-size:11px}.guided .status{font-size:11px}}
   </style>
 </head>
 <body>
@@ -354,7 +432,7 @@ h2{font-size:21px}}
 'use strict';
 // The workstation is entirely in memory. No command is sent to a shell or network.
 const manual = [
-  ["traffic","Diagnose a service outage","Traffic monitor","8","Students keep timing out. Find the service in trouble and restore access without shutting out the residence hall.","Compare requests with completions in Traffic Monitor. Pin a problem minute, then inspect the packets.","Try a firewall change, replay the peak and send a ticket with the evidence.","Tell a normal rush from a flood of unfinished connections. Prove that real students can get through."],
+  ["traffic","Diagnose a service outage","Traffic monitor","8","Students keep timing out. Find the service in trouble and restore access without shutting out the residence hall.","Select the service with the smallest share of completed requests. Find the first drop and match the final reply in the packet sample.","Run the two server checks, test a protection change and send your findings to the right team.","Tell a normal rush from a flood of unfinished connections. Prove that real students can get through."],
   ["tls","Repair the TLS policy","Certificate console","9","Three campus sites have security warnings. Keep supported devices online while you fix them.","Choose Scan all sites. Read the site name, certificate dates and supported TLS versions for each warning.","Fix the settings, bind a matching certificate or request a new one, then scan again.","Separate an outdated connection setting from an expired or mismatched website certificate."],
   ["zones","Build a screened subnet","Firewall manager","10","Put the campus portal online while keeping student records out of public reach.","Read the approved paths. Place each server in a zone and read the firewall rules from the top down.","Use Send test packet to find the matching rule. Adjust the rules and run the full test plan.","Predict which rule handles a request and check that only approved connections get through."],
   ["accounts","Restrict local accounts","Local users and groups","8","Review the accounts on library computer LIB-04. Keep a working administrator on duty.","Open HR roster. Compare each role with the Users list. Check sign-in permission and group membership separately.","Update Password policy and choose Test sign-ins. Check both allowed and denied attempts.","Remove unneeded privileges without locking out the people responsible for the computer."],
@@ -558,7 +636,7 @@ function run(raw){
     case 'ufw status':case 'sudo ufw status':answer='Status: active\n\nTo             Action    From\n22/tcp         ALLOW     10.20.1.0/24\n443/tcp        '+(cfg.deny?'DENY':'ALLOW')+'     Anywhere\n\nMVU edge policy · '+controls[cfg.limit]+(cfg.block?' · 203.0.113.18 denied':'');break;
     default:answer='This practice terminal only supports the listed commands. Type help.';break;
   }
-  if(answer)S.lines.push(answer);S.lines=S.lines.slice(-65);notice(advice);render('line');
+  if(answer)S.lines.push(answer);S.lines=S.lines.slice(-65);notice(advice);render(S.guide?'panel':'line');
 }
 function resultFor(cfg){
   const q=cfg.deny?0:cfg.cookies?11:99, rate=cfg.cookies ? 0.99 : 0.5875;
@@ -621,7 +699,238 @@ function pointToTask(){
   else if(p===5)node=S.report.includes(-1)?$('answer'+S.report.indexOf(-1)):focusAction('submit');
   if(node)node.classList.add(S.hints?'hinted':'suggest');
 }
+
+// Guided practice uses the desktop's case, readings, terminal and replay model.
+// The player acts on one live tool at a time. The evidence follows the ticket.
+const guidedApps=['monitor','monitor','packets','terminal','firewall','ticket','ticket'];
+const caseAvatar='<svg viewBox="0 0 16 16" class="avatar" aria-hidden="true" shape-rendering="crispEdges"><path fill="#242143" d="M4 1h8v1h2v3h1v9H1V5h1V2h2z"/><path fill="#764069" d="M4 2h7v1H7v1H3V3h1z"/><path fill="#ffbe86" d="M4 6h3V5h3V4h1v2h2v5h-2v1H5v-1H3V7h1zM6 12h4v3H6z"/><path fill="#201d3c" d="M5 7h1v2H5zm5 0h1v2h-1zM7 10h2v1H7z"/><path fill="#4e76cb" d="M3 13h3v1h4v-1h3v1h2v2H1v-2h2z"/><path fill="white" d="M6 13h1v1h2v-1h1v3H6z"/></svg>';
+function stage(){
+  if(S.closed)return 6;
+  if(!S.pin&&S.picked!==1)return 0;
+  if(!S.pin||S.report[1]!==2)return 1;
+  if(!S.diagnosed)return 2;
+  if(!S.observed||!S.configRead)return 3;
+  if(!S.verified||diff())return 4;
+  return 5;
+}
+function gStep(title,action,hint,content,why=''){
+  return {title,action,hint,content,why};
+}
+function gHeader(tool,name,detail){
+  return `<div class="paperhead">${icon(tool)}<h3>${name}</h3><span>${detail}</span></div>`;
+}
+function gMessage(text,kind=''){
+  return `<div class="gTip ${kind}" role="status">${text}</div>`;
+}
+function gInfo(items){
+  return '<dl class="notes">'+items.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+}
+function gTarget(active=true){return S.hints&&active?' pulse':''}
+function gReadings(byTime){
+  const values=byTime?flow[1]:flow.map(row=>row[3]);
+  const rows=values.map(([total,done],i)=>{
+    const percent=Math.round(100*done/total),title=byTime?minutes[i]:services[i];
+    const text=`<b>${title}</b><span class="fraction">${n(total)}</span><span class="fraction">${n(done)}</span><span class="rate"><i><em style="width:${percent}%"></em></i>${percent}%</span><strong aria-hidden="true">›</strong>`;
+    return button((byTime?'gTime:':'gService:')+i,text,'reading'+gTarget(i===(byTime?2:1)),'aria-label="'+title+', '+total+' requests, '+done+' finished, '+percent+' percent complete"');
+  }).join('');
+  return `<div class="guideRows"><div class="reading labels" aria-hidden="true"><span>${byTime?'Time':'Service'}</span><span>Requests</span><span>Finished</span><span>Finished %</span><span></span></div>${rows}</div>
+    <div class="legend"><span><i class="teal"></i>Finished</span><span><i class="amber"></i>Waiting</span><span>Each row is selectable.</span></div>`;
+}
+function gCompare(){
+  return gStep('Which service is struggling?',
+    'Select the row with the lowest <b>Finished %</b>. A busy service can still be healthy if most requests finish.',
+    'For every 100 requests, only 5 finish on Registration. Select the highlighted row.',
+    gHeader('monitor','Traffic Monitor','09:13 · Same minute')+gReadings(false),
+    'You’ll learn to spot an outage, test a fix and explain what restored access.');
+}
+function gTime(){
+  return gStep('When did the trouble start?',
+    'Read from the top. Select the <b>first minute</b> when less than half of the requests finished. I’ll attach it to the ticket.',
+    'At 09:11 almost every request finished. The next row drops to 25%. Select 09:12.',
+    gHeader('monitor','Traffic Monitor','Registration')+gReadings(true),
+    'Registration finished only 5% at 09:13. Now find out how early the slowdown began.');
+}
+function gPackets(){
+  const hostsInTrace=['203.0.113.18','198.51.100.201','10.20.0.8','192.0.2.77','203.0.113.140'];
+  const lines=hostsInTrace.map((host,i)=>button('gClient:'+i,`<span class="mono">${host}</span><span>Sent</span><span>Sent</span><b class="${i===2?'good':'warn'}">${i===2?'Sent':'Missing'}</b><strong aria-hidden="true">›</strong>`,'reading capture'+gTarget(i===2),'aria-label="'+host+', final ACK '+(i===2?'sent':'missing')+'"')).join('');
+  return gStep('Which visitor finished connecting?',
+    'A visitor asks to connect (SYN), the server answers (SYN-ACK), then the visitor confirms (ACK). Select the row where the <b>final ACK</b> was sent.',
+    'Look down the final ACK column. The residence hall at 10.20.0.8 is the one visitor that replied.',
+    gHeader('packets','Packet Viewer','Registration · 09:13 sample')+
+    `<div class="guideRows"><div class="reading labels capture"><span>Visitor</span><span>SYN</span><span>SYN-ACK</span><span>Final ACK</span><span></span></div>${lines}</div>`,
+    'The outage began at 09:12. We’ll inspect the busiest minute, 09:13, to find out why.');
+}
+function gConsole(){
+  const index=S.observed?1:0,cmd=cmds[index];
+  const inserted=S.typed.trim()===cmd;
+  const content=gHeader('terminal','Terminal','registration-01 · Simulated Linux')+
+    `<div class="terminal"><pre id="output" tabindex="0" aria-label="Terminal history">${esc(S.lines.join('\n')||'Connected to registration-01 · 10.20.4.10\nReady for your command.')}</pre>
+      <form id="command" class="cmd"><label for="line">analyst@registration-01:~$</label><input id="line" aria-label="Terminal command" placeholder="Enter command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" value="${esc(S.typed)}"><button type="submit" class="${inserted?'gold':'normal'}${gTarget(inserted)}">Run</button></form></div>
+      <div class="footaction"><small>${index?'2 of 2 · Read the protection setting':'1 of 2 · Inspect waiting connections'}</small>${button('gFill:'+index,'Insert command', (inserted?'shortcut':'primary')+gTarget(!inserted))}</div>`;
+  return gStep(index?'Is the server protecting its queue?':'Check the server’s waiting list',
+    'Type <code>'+cmd+'</code> or choose <b>Insert command</b>. Then select <b>Run</b>. '+(index?'A value of 0 means SYN cookies are off.':'The lab adds a count of connections still waiting for an ACK.'),
+    inserted?'The command is in the terminal. Select Run or press Enter.':'Select Insert command below the terminal. It fills the line for you. Select Run to see the result.',
+    content,index?'The server has '+n(flow[1][S.pin.minute][0]-flow[1][S.pin.minute][1])+' unfinished connections at '+minutes[S.pin.minute]+'. They take up waiting space called the backlog.':'Only one of five visitors finished. The rest left the server waiting. Let’s confirm that on the server.');
+}
+
+function otherChanges(){return [0,2].some(h=>changed(h)||JSON.stringify(S.policies[h])!==JSON.stringify(cleanPolicy()))}
+function gImpact(){
+  const r=S.replay;
+  return `<div class="impact"><div>Students connected<strong>94 → ${r.students} of 160</strong><span><i class="teal" style="width:${r.students/1.6}%"></i></span></div><div>Backlog used<strong>99% → ${r.queue}%</strong><span><i class="amber" style="width:${r.queue}%"></i></span></div></div>`;
+}
+function gPolicy(){
+  if(otherChanges())return gStep('Keep the fix on Registration',
+    'There are other changes from independent practice. Restore the two healthy services first. Your Registration evidence stays here.',
+    'Select Restore healthy services. Only the simulated Library and Student mail policies will reset.',
+    '<div>'+button('gRestore','Restore healthy services','primary'+gTarget())+'</div>');
+  const options=[['Deny HTTPS traffic','Stop all web requests to this service.'],['Enable SYN cookies','When the queue fills, wait for a reply before reserving space.'],['Limit each address to 10 connections per minute','Apply the same cap to every address, including the shared dorm gateway.']];
+  const list=options.map(([title,desc],i)=>`<label class="scenario${gTarget(i===1)}"><input type="radio" name="trial" value="${i}" ${i===S.trial?'checked':''}><span><b>${title}</b><small>${desc}</small></span></label>`).join('');
+  const result=S.replay&&!S.verified?gImpact():'';
+  const on=S.policies[1].cookies;
+  return gStep('Protect the queue and keep students online',
+    'Choose one change for Registration, then select <b>Apply and test</b>. The residence hall shares one address for 110 requests.',
+    'Blocking web traffic locks everyone out. A low cap also hurts the dorm. Choose Enable SYN cookies, then Apply and test.',
+    gHeader('firewall','Firewall & host protection','Registration · 09:13 replay')+result+
+      `<div class="checklist" role="radiogroup" aria-label="Test one change">${list}</div><div class="footaction"><small>Goal · 155 or more students online and backlog below 25%</small>${button('gTest','Apply and test',S.trial>=0?'primary':'',S.trial>=0?'':'disabled')}</div>`,
+    'The server returned net.ipv4.tcp_syncookies = '+(on?'1. SYN cookies are enabled. Run a test to verify the result.':'0. SYN cookies are off, so unfinished connections can fill the queue.'));
+}
+function gReport(){
+  const done=S.report[2]===1;
+  const inputs=`<div class="formstep">${select('answer2','Likely cause',defs,S.report[2],'Choose the cause')}
+    ${done?select('answer3','Route to',teams,S.report[3],'Choose the response team'):''}
+    ${done&&S.report[3]===1?'<div>'+button('submit','Send incident report','primary'+gTarget())+'</div>':''}</div>`;
+  let title='What caused the outage?',action='The server answered, but most visitors never confirmed. Choose the <b>likely cause</b> below.',hint='A large number of unfinished connections is a sign of a SYN flood. Choose SYN flood.';
+  if(done){
+    title='Who should receive this ticket?';action='Select the team that manages <b>campus network traffic</b>. Your findings and replay results are already attached.';
+    hint='Choose Campus network response under Route to.';
+    if(S.report[3]===1){title='Send your findings';action='Check the service, start time and test results, then select <b>Send incident report</b>. This stays inside the simulation.';hint='Your ticket is ready. Select Send incident report to resolve the case.'}
+  }
+  return gStep(title,action,hint,gHeader('ticket','Incident report','NET-311 · Evidence attached')+gImpact()+
+    gInfo([['Service',services[S.pin.service]],['First abnormal minute',minutes[S.report[1]]],['Tested change','SYN cookies on']])+inputs,
+    'The replay connected '+(S.replay.students-94)+' more students. The waiting queue fell from 99% to '+S.replay.queue+'% full.');
+}
+function gFinish(){
+  const check=S.transfer?gMessage('<b>Correct.</b> Almost every connection finished. Check response times and student reports before calling it a flood.','pass'):
+    `<p>Another app had 2,000 requests, 1,986 completions and an 8% full backlog. What would you report?</p><div class="row">${button('extra:0','Another SYN flood')+button('extra:1','Busy service, investigate further',gTarget())}</div>`;
+  return gStep('Registration is back online',
+    'You spotted the first drop in completed connections, checked the missing replies and tested a change that protected real users.',
+    'Compare requests with completions. A busy service where almost everyone connects needs more investigation before you call it an attack.',
+    `<div class="witness">${caseAvatar}<span><b>Maya · Residence hall</b><br>“I’m back in! Everyone here can register again.”</span></div>${gImpact()}<h3>One last check</h3>${check}<div class="row rule">${button('reset','Practice again','primary')+button('book:1','Lab 02 quick-start')}</div>`);
+}
+const guidedContent=[gCompare,gTime,gPackets,gConsole,gPolicy,gReport,gFinish];
+function renderGuide(focus=''){
+  const step=stage(),part=step<3?0:step<5?1:2;
+  const shell=$('desk'), bar=$('taskbar'), before=document.activeElement;
+  const lastAction=before?.dataset?.do,oldId=before?.id;
+  S.app=guidedApps[step];
+  if(S.pin)S.fireHost=S.termHost=S.pin.service;
+  const info=guidedContent[step]();
+  const title=S.closed?'Case resolved':'Step '+(step+1)+' of 6';
+  const phases=['Investigate','Restore','Report'].map((word,i)=>{
+    const complete=i<part||S.closed;
+    return `<li class="${complete?'done':i===part?'here':''}" ${!complete&&i===part?'aria-current="step"':''}><i>${complete?'✓':i+1}</i>${word}</li>`;
+  }).join('');
+  const primaryHelp=`<div class="courseHelp"><span class="wolf" aria-hidden="true"></span><div class="words"><div class="tiny">Sentinel · ${title}</div><h2 id="aim" tabindex="-1">${info.title}</h2><p id="nextPrompt">${info.action}</p></div>${S.transfer&&S.closed?'':button('gHint',icon('hint')+(S.hints?'Hide hint':'Show me'),'','aria-pressed="'+Boolean(S.hints)+'"')}</div>`;
+  const feedback=S.hints?gMessage('<b>Hint</b> &nbsp;'+info.hint):S.tone==='bad'?gMessage(esc(S.note),'miss'):'';
+  const why=step===0?`<div class="witness">${caseAvatar}<span><b>Maya · Residence hall</b><br>“Our campus pages keep timing out. Can you find out what’s wrong?”</span></div>`:info.why&&!feedback?'<p class="muted">'+info.why+'</p>':'';
+  bar.hidden=true;bar.innerHTML='';shell.className='guided';
+  shell.innerHTML=`<header class="between"><div class="brand"><img src="assets/shield.svg" alt=""><div><h1>SOC <span>SHIFT</span></h1><div class="small">Lab 01 · Guided practice</div></div></div>${button('gMenu','Options ▾','glass headgear')}</header>
+    <article class="window guidewin" id="workstation" aria-label="Guided incident ticket">
+      <div class="bar"><div class="label">${icon('brief')}Campus service outage</div><span class="mono">NET-311</span></div>
+      <ol class="ribbon" aria-label="Case progress">${phases}</ol>
+      <section class="workpad" id="oneTask" tabindex="-1" aria-labelledby="aim" aria-describedby="nextPrompt">
+        ${why}${primaryHelp}${feedback}<div class="instrument">${info.content}</div>
+        ${step===0?'<small><b>What you’ll learn</b> · '+info.why+'</small>':''}
+      </section>
+      <div class="status"><span>${S.closed?'Resolved':'Practice only · No live changes'}</span><span>Refresh resets this case</span></div>
+    </article>`;
+  const output=$('output');if(output)output.scrollTop=output.scrollHeight;
+  const aim=$('oneTask');
+  const next=focus==='line'&&$('line')?$('line'):focus==='panel'?aim:$(focus||oldId)||[...shell.querySelectorAll('[data-do]')].find(b=>b.dataset.do===lastAction);
+  if(next&&next!==document.body)next.focus({preventScroll:true});
+  if(focus==='panel'||S.tone==='bad'||S.hints){
+    const box=$('workstation').getBoundingClientRect();if(box.top<0||box.top>innerHeight*.30)$('workstation').scrollIntoView({block:'start'});
+  }
+  if(S.hints&&step===5&&!S.closed){const f=$('answer3')||$('answer2');if(f&&S.report[3]!==1)f.classList.add('pulse')}
+  if(focus==='panel')$('announce').textContent=title+'. '+info.title+' '+$('nextPrompt').textContent;
+}
+
+function guideOptions(){
+  showDialog('Lab options',`<div class="stack"><h2>Guided practice</h2><p>Stay on this ticket and Sentinel will bring each tool to you. Independent practice opens the full desktop and keeps your work.</p><div class="row">${button('close','Back to my task','primary')+button('book:0','Handbook · 17 labs')+button('mode','Open independent desktop')+button('reset','Restart case')}</div></div>`);
+}
+function gWrong(text){notice(text,'bad');render('panel')}
+function guideCommand(raw){
+  const cmd=raw.trim().replace(/\s+/g,' '),want=cmds[S.observed?1:0];
+  if(cmd!==want){
+    S.hints=0;notice('Try '+want+' for this check. Choose Insert command to fill it in, then select Run.','bad');return render('line');
+  }
+  S.hints=0;notice();run(cmd);
+}
+function guideAction(act,i){
+  if(act==='gMenu')return guideOptions();
+  if(act==='gHint'){S.hints=S.hints?0:1;notice();return render()}
+  if(act==='gFill'){
+    S.hints=0;notice();S.typed=cmds[i];render('line');
+    const input=$('line');if(input)input.setSelectionRange(input.value.length,input.value.length);return;
+  }
+  S.hints=0;notice();
+  if(act==='gService'){
+    const [r,d]=flow[i][3];
+    if(i!==1)return gWrong(services[i]+' finished '+n(d)+' of '+n(r)+' requests. Look for a much smaller percentage in the last column.');
+    S.picked=S.service=S.report[0]=i;S.seen=7;
+    record('Compared all three services. Registration finished only 5% of requests at 09:13.');
+  }else if(act==='gTime'){
+    if(i!==2)return gWrong(i>2?'Check the earlier rows. Find the first percentage below 50%, even if a later minute was worse.':'Almost every request finished in that minute. Read down to the first percentage below 50%.');
+    S.report[0]=S.service=1;S.report[1]=i;S.seen=7;
+    if(!S.pin){S.minute=3;attach()}
+    record('Added the start time, 09:12, to the incident report.');
+  }else if(act==='gClient'){
+    if(i!==2)return gWrong('That visitor started a connection but never sent the last reply. Look for Sent in the final ACK column.');
+    S.filters|=10;S.filter=3;S.diagnosed=true;
+    S.termHost=S.fireHost=1;S.typed='';
+    record('Matched the residence hall’s final ACK to its request. Four other handshakes were incomplete.');
+  }else if(act==='gRestore'){
+    for(const h of [0,2]){S.fireHost=h;applyPolicy(true)}S.fireHost=1;S.verified=false;S.replay=null;
+  }else if(act==='gTest'){
+    if(![0,1,2].includes(S.trial))return gWrong('Choose a change to try first.');
+    S.fireHost=1;S.drafts[1]=cleanPolicy();
+    if(S.trial===0)S.drafts[1].deny=true;
+    if(S.trial===1)S.drafts[1].cookies=true;
+    if(S.trial===2)S.drafts[1].limit=1;
+    if(changed(1))applyPolicy(false);
+    replay();
+    if(!S.verified)return gWrong(S.trial===0?'No students can connect when all HTTPS is denied. Try a change that leaves the site open.':'The limit applies to the entire dorm. Try protecting waiting space without limiting visitors by address.');
+    S.report[0]=1;S.report[1]=2;
+  }
+  notice();render('panel');
+}
+function guideReport(field,value){
+  const i=Number(field.slice(-1));S.report[i]=Number(value);S.hints=0;notice();
+  if(i===2&&S.report[2]!==1){
+    S.report[3]=-1;
+    if(S.report[2]>=0)notice(['A normal rush would finish most connections. Look for the event that fills the waiting queue.','','The server was waiting for connection replies before it could exchange a certificate. Look at the missing ACKs.','These requests all went to the same service. Which event leaves many connections half-open?'][S.report[2]],'bad');
+  }
+  if(i===3&&S.report[3]>=0&&S.report[3]!==1)notice('This is a traffic and availability issue. Choose the network team.','bad');
+  render(field);
+  const next=$('answer3')||$('answer2');
+  if(next&&next.getBoundingClientRect().bottom>innerHeight-10)next.scrollIntoView({block:'center'});
+}
+function switchPractice(){
+  S.guide=!S.guide;S.full=false;S.expanded=false;S.hints=0;notice();
+  if(S.guide){
+    if(S.pin){S.report[0]=S.pin.service;S.seen=7}
+    if(S.observed&&S.configRead&&S.verified&&S.report[2]!==1)S.report[3]=-1;
+    S.trial=undefined;S.typed='';
+  }else{
+    S.app=taskApp[progress()];if(S.app==='monitor')S.seen|=1<<S.service;
+    notice('The full desktop is open. To return to your guided ticket, choose Shift and turn on guided practice.');
+  }
+  render('panel');
+}
+
 function render(focus=''){
+  if(S.guide)return renderGuide(focus);
+  $('taskbar').hidden=false;
   const active=S.app,p=progress(),shell=$('desk');
   const prev=document.activeElement,oldId=prev?.id,oldDo=prev?.dataset?.do;
   const tools=['monitor','packets','terminal','firewall','ticket'];
@@ -729,6 +1038,7 @@ function submitReport(){
 }
 function processAction(act,arg){
   const i=Number(arg);
+  if(S.guide&&act.startsWith('g'))return guideAction(act,i);
   if(act==='book')return handbook(i);
   if(act==='tips')return toolHelp();
   if(act==='menu')return menu();
@@ -736,7 +1046,9 @@ function processAction(act,arg){
   if($('popup').open)$('popup').close();
   if(act==='close')return;
   if(act==='restart'){newCase(Boolean(i));return render('panel')}
-  if(act==='mode'){S.guide=!S.guide;S.hints=0;notice(S.guide?'Coaching on. '+tips[progress()][0]:'Independent mode on. Select Hint if you need a hand.');return render()}
+  if(act==='mode')return switchPractice();
+  if(S.guide&&act==='next')return render('panel');
+  if(S.guide&&act==='submit'){S.hints=0;submitReport();return render('panel')}
   if(act==='min')return launch('desktop');
   if(act==='max'){S.full=!S.full;return render('panel')}
   if(act==='expand'){S.expanded=!S.expanded;return render()}
@@ -748,7 +1060,7 @@ function processAction(act,arg){
     S.hints=(S.hints+1)%3;S.expanded=false;notice();render();document.querySelector('.coach').scrollIntoView({block:'nearest'});return;
   }
   if(act==='extra'){
-    S.transfer=i===1;notice(S.transfer?'You checked how many connections finished. That’s the useful comparison.':'1,986 of 2,000 finished. Look at the completion rate before declaring an attack.',S.transfer?'ok':'bad');return render();
+    S.hints=0;S.transfer=i===1;notice(S.transfer?'You checked how many connections finished. That’s the useful comparison.':'1,986 of 2,000 finished. Look at the completion rate before declaring an attack.',S.transfer?'ok':'bad');return render();
   }
   if(act==='fill'){
     const line=$('line');S.typed=line.value=cmds[i];line.focus();line.setSelectionRange(line.value.length,line.value.length);return;
@@ -780,6 +1092,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const {id,value,checked}=e.target;
   if(id==='bookIndex')return handbook(Number(value));
+  if(S.guide&&e.target.name==='trial'){
+    S.trial=Number(value);S.hints=0;notice();
+    const test=document.querySelector('[data-do="gTest"]');test.disabled=false;test.classList.add('primary');
+    const msg=$('oneTask').querySelector('.gTip');if(msg)msg.remove();
+    for(const row of $('oneTask').querySelectorAll('.pulse'))row.classList.remove('pulse');
+    return;
+  }
+  if(S.guide&&/^answer[23]$/.test(id))return guideReport(id,value);
   if(/^answer[0-3]$/.test(id)){S.report[Number(id.slice(-1))]=Number(value);notice();return render(id)}
   if(!['https','limit','cookies','block'].includes(id))return;
   if(S.closed){notice('Ticket closed. Restart the case to change the settings.');return render(id)}
@@ -793,7 +1113,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();S.cursor=Math.max(0,Math.min(S.history.length,S.cursor+(e.key==='ArrowUp'?-1:1)));
   S.typed=e.target.value=S.history[S.cursor]||'';
 });
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='command')run($('line').value)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='command')(S.guide?guideCommand:run)($('line').value)});
 newCase();render();setInterval(clock,15000);
 </script>
 </body>
