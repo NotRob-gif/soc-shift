@@ -454,8 +454,8 @@ export const help = {
   ],
   zones: [
     [0, 'Select Gateway, then Screened subnet. Select Portal, then Application. Select Records, then Data.'],
-    [1, 'Rule 1 blocks visitors from reaching the gateway. Delete it.'],
-    [1, 'Delete all three old rules. Add these: Internet to Screened subnet on HTTPS 443. Screened subnet to Application on App TLS 8443. Application to Data on SQL 5432.'],
+    [1, 'Rule 1 blocks visitors from reaching the gateway. Press Delete next to it.'],
+    [1, 'Delete the other two old rules. Add these: Internet to Screened subnet on HTTPS 443. Screened subnet to Application on App TLS 8443. Application to Data on SQL 5432.'],
     [2, 'Choose Internet visitor, Gateway and HTTPS 443, then press Send test packet.'],
     [2, 'Press Run test plan. Every line should say Match.'],
   ],
