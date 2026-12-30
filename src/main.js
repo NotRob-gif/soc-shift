@@ -123,15 +123,14 @@ function title() {
     ['Controls', 'pad', () => controls(title)],
     ['About', 'info', about],
   ];
-  // The single-file campaign has no separate exam or labs pages.
+  // The standalone campaign has no separate exam page.
   const hosted = location.protocol === 'https:' || location.protocol === 'http:';
   if (hosted)
-    entries.splice(
-      2,
-      0,
-      ['Practice Exam', 'badge', () => location.assign('./exam.html')],
-      ['Practice Labs', 'flask', () => location.assign('./labs.html')],
-    );
+    entries.splice(2, 0, [
+      'Practice Exam',
+      'badge',
+      () => location.assign('./exam.html'),
+    ]);
   menu.classList.toggle('with-exam', hosted);
   menu.innerHTML = entries
     .map(([name, glyph], i) =>
