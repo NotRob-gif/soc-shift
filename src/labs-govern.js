@@ -319,8 +319,8 @@ export default (ui) => {
         (s) => Boolean(s.away && s.lock && s.crypt),
       ],
       [
-        'If you are over budget, find a system that has better protection than it needs.',
-        (s) => cost(s) <= budget,
+        'Check the budget. If you are over it, find a system that has better protection than it needs.',
+        (s) => cost(s) <= budget && [0, 1, 2].every((i) => meets(s, i)),
       ],
       [
         'Test a restore somewhere safe, then run the ransomware drill.',
