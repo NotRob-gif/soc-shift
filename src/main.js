@@ -30,7 +30,7 @@ stars();
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(saveKey));
-    return validSave(data) ? data : null;
+    return validSave(data) ? copySave(data) : null;
   } catch {
     return null;
   }
@@ -73,6 +73,43 @@ function validSave(g) {
     ['ask', 'feedback', 'foe'].includes(b.phase) &&
     (whole(b.pick, 0, 3) || (b.phase === 'ask' && b.pick === undefined))
   );
+}
+// Copy the fields the game uses and leave anything else in the save behind.
+function copySave(g) {
+  const copy = {
+    version: 1,
+    stage: Number(g.stage),
+    room: Object.keys(names).find((id) => id === g.room),
+    x: Number(g.x),
+    y: Number(g.y),
+    answers: g.answers.map((a) => ({
+      q: Number(a.q),
+      pick: Number(a.pick),
+      ...(a.help === true && { help: true }),
+    })),
+    deck: g.deck.map(Number),
+    clues: g.clues.map(String),
+    step: Number(g.step),
+  };
+  if (g.stage > 0) {
+    copy.name = g.name.slice(0, 14);
+    copy.pet = Number(g.pet);
+  }
+  const b = g.battle;
+  if (!b) return copy;
+  copy.battle = {
+    id: Number(b.id),
+    hp: Number(b.hp),
+    enemy: Number(b.enemy),
+    round: Number(b.round),
+    turn: Number(b.turn),
+    phase: ['ask', 'feedback', 'foe'].find((phase) => phase === b.phase),
+    q: Number(b.q),
+    order: b.order.map(Number),
+    help: b.help === true,
+  };
+  if (b.pick !== undefined) copy.battle.pick = Number(b.pick);
+  return copy;
 }
 function title() {
   view = 'title';
@@ -175,14 +212,20 @@ const domains = [
   'Security Operations',
   'Security Program Management & Oversight',
 ];
-const escapeText = (s) =>
-  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const entities = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => entities[c]);
 // Other people can contribute questions. Show their text as text, never as code.
 const safeQuestions = questions.map((q) => ({
-  objective: escapeText(q.objective),
-  prompt: escapeText(q.prompt),
-  explanation: escapeText(q.explanation),
-  choices: q.choices.map(escapeText),
+  objective: escapeHtml(q.objective),
+  prompt: escapeHtml(q.prompt),
+  explanation: escapeHtml(q.explanation),
+  choices: q.choices.map(escapeHtml),
 }));
 const shuffle = (list) => {
   const a = list.slice();
@@ -352,7 +395,7 @@ function pause() {
   save();
   modal(
     head('Field menu', names[game.room]) +
-      `<p><strong>${missions[game.stage][2]}</strong> · ${names[missions[game.stage][0]]}</p><p>${escapeText(game.name)} • ${game.answers.length} practice answers</p><p>${storageWarning ? 'Saving unavailable' : 'Saved to this browser'}</p>`,
+      `<p><strong>${missions[game.stage][2]}</strong> · ${names[missions[game.stage][0]]}</p><p>${escapeHtml(game.name)} • ${game.answers.length} practice answers</p><p>${storageWarning ? 'Saving unavailable' : 'Saved to this browser'}</p>`,
     [
       ['Resume', field, 'btn primary'],
       ['Help me', helpMe],
@@ -456,7 +499,7 @@ function confirmPet(i) {
           save();
           room();
           talk('Prof. Vega', [
-            `Look at ${escapeText(game.name)} go! Come talk to me to start training. Walk with WASD or the arrows, or tap my name. The gold objective also leads you to me. Stuck at any time? Choose Help me.`,
+            `Look at ${escapeHtml(game.name)} go! Come talk to me to start training. Walk with WASD or the arrows, or tap my name. The gold objective also leads you to me. Stuck at any time? Choose Help me.`,
           ]);
         },
         'btn primary',
@@ -905,7 +948,7 @@ function battle(animate = false) {
   const status = foe
     ? enemy + ' answers'
     : 'Your turn • ' + (b.turn + 1) + '/2';
-  const header = `<div class="arena">${combatant(escapeText(game.name), game.pet, b.hp, max, 'ally')}
+  const header = `<div class="arena">${combatant(escapeHtml(game.name), game.pet, b.hp, max, 'ally')}
  <div class="vs"><small>${type}</small>Round ${b.round}</div>${combatant(enemy, b.id + 3, b.enemy, total, 'foe')}</div>`;
   const result = foe
     ? success
@@ -998,7 +1041,7 @@ function summary() {
     : 'Perfect run. Try a replay for more scenarios across the five domains.';
   modal(
     `<div class="award">${icon('badge')}<div>${head('Demo complete • Badge earned', 'Campus Defender')}</div></div>
- <p>You and ${escapeText(game.name)} helped secure Mesa Vista.</p>
+ <p>You and ${escapeHtml(game.name)} helped secure Mesa Vista.</p>
  <div class="stats"><div>${score(all)}%<small>Accuracy</small></div><div>${all.length}<small>Answered</small></div><div>${misses.length}<small>Missed</small></div>${helped ? `<div>${helped}<small>Helped</small></div>` : ''}</div>
  ${areas.map(({ i, name, list, rate }) => `<div class="domain">${i + 1}. ${name}<span>${list.filter((a) => !a.pick).length}/${list.length} · ${rate}%</span></div><div class="progress"><i style="width:${rate}%"></i></div>`).join('')}
  <p><strong>Study next</strong> · ${focus}</p>`,
