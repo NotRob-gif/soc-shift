@@ -119,8 +119,6 @@ const icons = {
   pin: '<path fill="#ffb735" d="M12 22L4 12V6l4-4h8l4 4v6z"/><path stroke-width="4" d="M12 7v5"/>',
   badge:
     '<path fill="#ff8224" d="M5 12L2 22l5-1 2 2 3-9 3 9 2-2 5 1-3-10z"/><path fill="#ffce47" d="M8 1h8v2h3v3h2v7h-2v2h-3v2H8v-2H5v-2H3V6h2V3h3z"/><path stroke="#9f492b" d="M8 8l3 3 5-5"/>',
-  flask:
-    '<path fill="#f2fbff" d="M8 2h8v7h2v3h2v4h2v6H2v-6h2v-4h2V9h2z"/><path fill="#3fd6a0" stroke="none" d="M6 14h12v2h3v5H3v-5h3z"/><path stroke="#fff" d="M7 18h2m5-1h2"/><path d="M7 2h10"/>',
 };
 export const icon = (name) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${icons[name]}</svg>`;
