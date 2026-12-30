@@ -5,7 +5,7 @@ const el = id => document.getElementById(id);
 const root = el('exam');
 const panel = el('popup');
 const temporary = new URLSearchParams(location.search).has('session');
-const modes = {timed:'Timed exam', open:'Untimed exam', drill:'Quick practice', cases:'Scenario lab', retry:'Retry missed'};
+const modes = {timed:'Timed exam', open:'Untimed exam', drill:'Quick practice', cases:'Scenario practice', retry:'Retry missed'};
 const labels = ['General security concepts', '', 'Security architecture', 'Security operations', 'Program management and oversight'];
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const letter = n => String.fromCharCode(65 + n);
@@ -13,8 +13,8 @@ const key = () => 'soc-shift-exam-v1-' + code;
 const memory = new Map();
 // Six scenarios per full exam, spread across the domains.
 const scenarios = [1, 1, 1, 2, 1];
-// The lab that practices each objective. Other topics open the study guide.
-const labFor = {
+// Link each objective to a related lesson when one is available.
+const lessonFor = {
   801: {'1.1':'accounts', '1.3':'tls', '2.1':'vulns', '2.3':'mail', '2.4':'weblog', '2.5':'signins', '2.6':'chatbot',
     '3.1':'cloud', '3.2':'zones', '3.3':'records', '3.4':'recovery', '4.1':'linux', '4.2':'mobile', '4.3':'vulns',
     '4.4':'signins', '4.5':'accounts', '4.7':'evidence', '4.8':'evidence', '5.2':'risk', '5.4':'records', '5.6':'mail'},
@@ -22,18 +22,15 @@ const labFor = {
     '3.2':'zones', '3.3':'records', '3.4':'recovery', '4.1':'linux', '4.2':'mobile', '4.3':'vulns', '4.4':'signins',
     '4.5':'mail', '4.6':'accounts', '4.8':'evidence', '4.9':'signins', '5.2':'risk', '5.4':'records', '5.6':'mail'},
 };
-const labNames = {tls:'Repair the TLS policy', zones:'Build a screened subnet', accounts:'Restrict local accounts',
-  cloud:'Review cloud storage', mobile:'Harden the mobile fleet', records:'Protect student records', signins:'Trace a password attack',
-  linux:'Harden a Linux server', mail:'Stop spoofed campus email', vulns:'Triage a vulnerability scan', evidence:'Contain and preserve an infected PC',
-  weblog:'Read a web server log', recovery:'Plan a recovery that works', risk:'Work a risk register', chatbot:'Secure a help desk chatbot'};
 let code = '801', run = null, view = 'home', filter = 'all', reviewIndex = 0;
 const domains = () => labels.map((name,i) => name || versions[code].second);
 const objective = q => q[versions[code].field];
 const belongs = (t,d) => Number(objective(bank[t.id])[0]) === d;
 const helped = () => run.items.filter(t => t.help).length;
-const practice = (q,extra='') => {
-  const slug = labFor[code][objective(q)];
-  return `<a href="./labs.html${temporary?'?session=1':''}#${slug || 'study'}"${extra}>${slug ? 'Practice lab: ' + labNames[slug] : 'Open the study guide'} ›</a>`;
+const studyLink = (q,extra='') => {
+  const slug = lessonFor[code][objective(q)];
+  const page = temporary ? './study.html?session=1' : './study.html';
+  return `<a href="${page}${slug ? '#lesson-' + slug : ''}"${extra}>${slug ? 'Review this topic' : 'Open the study guide'} ›</a>`;
 };
 const misses = () => run.items.filter(t => !correct(t));
 const count = () => run.items.filter(answered).length;
@@ -177,7 +174,7 @@ function home() {
     previous ? `<aside class="strip"><div><b>Last result · ${modes[run.kind]}</b><p>${score(run.items)} of ${run.items.length} correct · ${percent(run.items)}%</p></div><button data-do="results">View results</button></aside>` : '';
   display('home',`<section class="paper landing">
     <div class="splash"><div class="kicker">Mesa Vista University</div>
-      <h1 data-focus tabindex="-1">Practice Exam</h1><p>Security+ study lab</p></div>
+      <h1 data-focus tabindex="-1">Practice Exam</h1><p>Security+</p></div>
     <div class="pad">
       <div class="row"><h2>Choose your exam</h2><div class="tabs" aria-label="Exam version">${['801','701'].map(v=>`<button data-do="version" data-id="${v}" aria-pressed="${v===code}">SY0-${v}</button>`).join('')}</div></div>
       <p class="muted">${v.topics.flat().length} objectives across five domains · 90 questions from a bank of ${bank.filter(q=>q[v.field]).length}, including six interactive scenarios</p>
@@ -188,7 +185,7 @@ function home() {
       </div>
       <div class="row drill"><div><h2>Short practice</h2><p class="muted">Choose a topic or try all ${bank.filter(q=>q.tasks && q[v.field]).length} scenarios.</p></div>
         <div class="pick"><select id="domain" aria-label="Practice topic"><option value="0">All five domains</option>${domains().map((d,i)=>`<option value="${i+1}">${i+1}. ${d}</option>`).join('')}</select>
-        <div class="actions"><button data-do="start" data-id="drill">10 questions</button><button data-do="start" data-id="cases">Scenario lab</button></div></div></div>
+        <div class="actions"><button data-do="start" data-id="drill">10 questions</button><button data-do="start" data-id="cases">Scenario practice</button></div></div></div>
       <details><summary>How grading and saves work</summary>
       <p>Each complete, correct question earns one point. Select every required answer or finish all three parts of a scenario. Unanswered questions earn zero. Review explanations after you submit.</p>
       <p>Stuck? Press Help me on any question to see the right answer and why it is right. That question is marked Helped, does not count as correct and comes back when you retry missed questions.</p>
@@ -242,7 +239,7 @@ function answerPanel(t) {
   const q=bank[t.id];
   const keys=q.tasks?'':t.order[0].map((n,k)=>n<q.pick?letter(k):'').filter(Boolean).join(' and ');
   return `<aside class="study" id="answer" tabindex="-1"><h2>${q.tasks?'The right answers are marked above':`The right answer is ${keys}`}</h2>
-    <p><b>Why?</b> ${esc(q.why)}</p><p>${practice(q,' target="_blank" rel="noopener"')}</p>
+    <p><b>Why?</b> ${esc(q.why)}</p><p>${studyLink(q,' target="_blank" rel="noopener"')}</p>
     <p class="muted">This question is marked Helped, so it does not count as correct. You can try it again with Retry missed.</p></aside>`;
 }
 
@@ -333,7 +330,7 @@ function results() {
       <div class="actions">${wrong.length?'<button class="gold" data-do="review" data-id="missed">Review missed</button>':''}<button data-do="review" data-id="all">Review all</button>${flagged?'<button data-do="review" data-id="flags">Review flags</button>':''}</div>
       <h2 class="break">Results by domain</h2><p class="muted">Choose a domain to see its questions and explanations.</p>
       ${rows}
-      ${wrong.length?`<aside class="study"><h2>Study next</h2><ul>${topics.map(t=>`<li>${t.name} · ${t.n} missed<br>${practice(t.q)}</li>`).join('')}</ul><button data-do="start" data-id="retry">Retry ${wrong.length} missed</button></aside>`:'<aside class="study">Every answer was correct. Try another set to reinforce what you learned.</aside>'}
+      ${wrong.length?`<aside class="study"><h2>Study next</h2><ul>${topics.map(t=>`<li>${t.name} · ${t.n} missed<br>${studyLink(t.q)}</li>`).join('')}</ul><button data-do="start" data-id="retry">Retry ${wrong.length} missed</button></aside>`:'<aside class="study">Every answer was correct. Try another set to reinforce what you learned.</aside>'}
       <p class="muted">One point per fully correct question. This percentage is for practice only.</p>
     </div></section>`);
 }
@@ -350,7 +347,7 @@ function review(which,index=0) {
     <h2>Question ${run.items.indexOf(t)+1} · ${status}${t.flag?' · Flagged':''}</h2>
     <h1 class="prompt" data-focus tabindex="-1">${esc(q.prompt)}</h1>
     ${answersHTML(t,true)}
-    <aside class="study"><h2>Why this works</h2><p>${esc(q.why)}</p><p>${practice(q)}</p></aside>
+    <aside class="study"><h2>Why this works</h2><p>${esc(q.why)}</p><p>${studyLink(q)}</p></aside>
     <div class="row nav"><button data-do="prev-review" ${index?'':'disabled'}>Back</button><button data-do="results">Results</button>
     <button class="gold" data-do="next-review">${index+1===group.length?'Done':'Next'}</button></div></div></section>`);
 }
@@ -410,7 +407,7 @@ function init() {
   window.addEventListener('pageshow',e=>{ if(e.persisted) tick(); });
   document.addEventListener('visibilitychange',tick);
   setInterval(tick,1000);
-  if (temporary) el('labs-link').href += '?session=1';
+  if (temporary) el('study-link').href += '?session=1';
   home();
 }
 
