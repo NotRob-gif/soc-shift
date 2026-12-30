@@ -312,7 +312,7 @@ function goal() {
 }
 function room() {
   hud.hidden = false;
-  hud.innerHTML = `<div id="markers"></div><div id="location">${icon('pin')}${names[game.room]}</div><button id="help" class="square" aria-label="Help me">?<span>Help me</span></button><button id="pause" class="square" aria-label="Field menu">${icon('pause')}</button><button id="quest"></button><div id="near"></div>`;
+  hud.innerHTML = `<div id="markers"></div><div id="location">${icon('pin')}${names[game.room]}</div><button id="help" class="square" aria-label="Help me"><span>?</span>Help<span>me</span></button><button id="pause" class="square" aria-label="Field menu">${icon('pause')}</button><button id="quest"></button><div id="near"></div>`;
   $('help').onclick = helpMe;
   $('pause').onclick = pause;
   $('quest').onclick = () => world.guide();
