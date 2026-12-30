@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131d40">
+  <title>Study Guide • SOC Shift</title>
+  <link rel="icon" href="./assets/shield.svg">
+  <style>
+@font-face {font-family: Pixel; src: url(assets/pixelify-sans.woff2); font-display: swap}
+@font-face {font-family: Tiny; src: url(assets/silkscreen.woff2); font-display: swap}
+@font-face {font-family: Body; src: url(assets/nunito-sans.woff2); font-display: swap}
+:root {
+  --ink:#131d40; --navy:#192b57; --blue:#224b8b;
+  --edge:#dfad68; --muted:#455172; --line:#c4cfdc; color:var(--ink); background:var(--ink);
+  font:17px/1.48 Body,Arial,sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100dvh; padding:0 max(16px,env(safe-area-inset-left)) 30px}
+body::before {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#0b16388a,#131d4055 40%,#0a1537ba),url(assets/sunset.png) center / cover;
+}
+header.top,main,footer {max-width:1240px;margin:auto}
+.top,footer,nav,.homebar,.brand {display:flex;align-items:center;gap:10px}
+.top,footer,nav,.homebar {flex-wrap:wrap}
+.top,footer,.homebar {justify-content:space-between}
+.top {padding:21px 0;color:white}
+.brand {font:700 32px/1 Pixel,monospace;text-shadow:0 3px var(--ink),2px 0 var(--ink),-2px 0 var(--ink)}
+.brand img {width:36px;height:36px;filter:drop-shadow(0 3px 0 var(--ink))}
+footer,.footnote {color:white;background:#101b39ed;padding:14px 20px;border-radius:10px;font-size:.9rem}
+footer {margin-top:20px}
+a {color:var(--blue);font-weight:800;text-underline-offset:3px}
+footer a {color:#ffda78}
+nav a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;
+  font:700 .94rem/1.25 Body,Arial,sans-serif;color:white;text-decoration:none;touch-action:manipulation;
+  background:var(--ink);border:2px solid #fff1c8;border-radius:8px;box-shadow:0 3px 0 var(--ink)
+}
+nav a:hover {transform:translateY(-1px);filter:brightness(1.05)}
+nav a:active {transform:translateY(2px)}
+:focus-visible {outline:3px solid #138cbc;outline-offset:3px}
+[tabindex="-1"]:focus {outline:none}
+h1,h2,h3,h4,p,pre,ol,ul,dl,dd {margin:0}
+h1,h2,h3,.homebar>b {font:700 28px/1.12 Pixel,monospace;letter-spacing:-.02em}
+h1 {font-size:36px;margin:12px 0}
+h3 {font-size:23px}
+p+p {margin-top:10px}
+.tiny {font:13px/1.55 Tiny,monospace;color:var(--blue)}
+.pixel {width:36px;height:36px;flex:none;image-rendering:pixelated}
+.hero,.paper {border-radius:14px;border:4px solid var(--ink);background:linear-gradient(135deg,#fffbee,#ffedc3);box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px var(--edge),0 5px 0 #0b1635,0 10px 0 #0c153744}
+.hero {background:linear-gradient(90deg,#122046fc,#172951d9 41%,#17295100 85%),url(assets/lab.png) center 48% / cover;color:white;padding:clamp(24px,3.5vw,42px);text-shadow:0 2px 3px var(--ink);box-shadow:0 5px 0 #0b1635}
+.hero h1 {font-size:clamp(46px,6vw,68px);text-shadow:0 4px var(--ink);margin:4px 0 10px}
+.hero.small {padding:24px clamp(20px,3vw,36px)}
+.hero.small h1 {font-size:clamp(38px,5vw,54px)}
+.hero p {max-width:520px}
+.hero .tiny {color:#ffdc78}
+.homebar {margin:22px 0 15px;background:var(--navy);color:white;padding:12px 18px;border-radius:11px}
+.footnote {margin-top:21px}
+.scroll {position:relative;overflow:auto;margin:10px 0;max-width:100%;border:1px solid var(--line);border-radius:7px}
+table {width:100%;border-collapse:collapse;font-size:15px;background:#fffefa}
+th,td {text-align:left;padding:9px 11px;border-bottom:1px solid #dce3ed;vertical-align:middle}
+tr:last-child td {border-bottom:0}
+th {background:#e1e9f5;color:#273e69;white-space:nowrap}
+tbody tr:nth-child(even) {background:#f6f8fb}
+.lesson section+section {margin-top:22px}
+.lesson h3 {margin-bottom:10px}
+.terms {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.terms div {background:#edf2fa;border-radius:8px;padding:11px 14px}
+.terms dt {font-weight:800;color:var(--blue)}
+.tips ul {padding-left:21px}
+.tips li+li {margin-top:7px}
+.tips {background:#fff3cf;border-radius:9px;padding:15px 18px}
+.cards {display:grid;gap:9px}
+summary {cursor:pointer;font-weight:800;color:var(--blue)}
+.cards details {background:#fafcff;border:2px solid var(--line);border-radius:8px;padding:11px 14px}
+.cards p {margin-top:7px}
+.reader .paper {scroll-margin-top:16px;padding:18px 24px;margin-bottom:12px}
+.paper>summary {display:flex;align-items:center;gap:14px;font:700 24px/1.2 Pixel,monospace;color:var(--ink)}
+.paper>summary small {display:flex;flex-wrap:wrap;gap:3px 12px;font:600 14px/1.5 Body,Arial,sans-serif;color:var(--muted);margin-top:4px}
+.paper[open]>summary {margin-bottom:16px}
+.open ol {padding-left:22px;margin-top:10px}
+.open {margin-top:16px}
+.group {color:white;text-shadow:0 2px var(--ink);margin:20px 4px 11px}
+@media(max-width:680px){
+  :root {font-size:16px}
+  body {padding-inline:9px}
+  .top {padding:15px 3px}
+  .brand {font-size:24px;gap:6px}
+  .brand img {width:28px;height:28px}
+  nav a {padding:8px 10px;font-size:15px}
+  .hero {background-position:left center;background-image:linear-gradient(90deg,#142447f7,#142447ad),url(assets/lab.png)}
+  .tiny {font-size:12px}
+  th,td {padding:8px 8px;font-size:14px}
+  .homebar {padding:13px}
+  .reader .paper {padding:16px 15px}
+  .paper>summary {font-size:21px;gap:10px}
+}
+@media(max-width:440px){nav {width:100%} nav a {flex:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before {animation:none!important;transition:none!important}}
+  </style>
+  <script type="module" src="./src/study.js?v=20261230"></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><img src="./assets/shield.svg" alt="">SOC SHIFT</div>
+    <nav aria-label="Game"><a id="exam-link" href="./exam.html">Practice Exam</a><a href="./">‹ Main menu</a></nav>
+  </header>
+  <main><p class="footnote">Opening the study guide…</p></main>
+  <footer><span>Security+ study guide</span><a href="https://github.com/NotRob-gif" target="_blank" rel="noopener noreferrer">Created by NotRob-gif</a></footer>
+  <noscript>Enable JavaScript to read the study guide.</noscript>
+</body>
+</html>
