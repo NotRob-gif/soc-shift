@@ -42,14 +42,14 @@ The tutorial, two encounters and final boss require **28 correct answers** in to
 
 Progress saves automatically in this browser under `soc-shift-v1`. Continue restores the last checkpoint. A new game replaces the single save after confirmation. Clearing site data removes it. Music is opt-in.
 
-## Practice labs and exam
+## Practice exam and study guide
 
-The main menu also opens two study pages. Both work on phones and keep their own progress in your browser.
+Choose **Practice Exam** on the main menu. Your latest attempt for each exam version saves separately from your campaign.
 
-* **[Practice Labs](https://notrob-gif.github.io/soc-shift/labs.html).** Read a short lesson on one of 17 topics, then practice it in a simulated tool such as a firewall manager, a log search, a certificate console or a Linux terminal. Each lab grades your setup and explains what you missed. The study guide has quick tables to review.
 * **[Practice Exam](https://notrob-gif.github.io/soc-shift/exam.html).** Take a timed or untimed set of 90 questions for SY0-701 or SY0-801, drawn from a bank of 195 original questions. Shorter sets cover one domain at a time.
+* **[Study Guide](https://notrob-gif.github.io/soc-shift/study.html).** Open the guide from the exam page to review 17 lessons, test yourself with flashcards and look up topics in ten reference tables.
 
-Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. In a lab it points to the next step. On the practice exam it shows the right answer and explains why.
+Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. On the practice exam it shows the right answer and explains why.
 
 ## CompTIA Security+ SY0-701 alignment
 
@@ -94,7 +94,7 @@ Run **npm test** with Node.js 22.12 or later to check the question bank. The [br
 * **Phaser 3.90** renders the campus. Keyboard motion and click-to-walk routes share collision tests. The companion follows a short trail of player positions.
 * **HTML, CSS and JavaScript modules** provide the interface, battle state, incident progression, responsive layouts and local persistence. The world loop sleeps during quizzes and menus.
 * [World](src/world.js) and [characters](src/people.js) handle exploration. [Game flow](src/main.js), [case evidence](src/case.js) and [questions](src/questions.js) keep authored data separate from rendering.
-* [Practice Labs](src/labs.js) and the [Practice Exam](src/exam.js) are separate pages that never read or change the campaign save. Lab content lives in the `src/labs-*.js` files, and lessons are in [lab-lessons.js](src/lab-lessons.js).
+* The [Practice Exam](src/exam.js) and [Study Guide](src/study.js) run on separate pages. Neither reads or changes the campaign save. The [study notes](src/study-notes.js) contain lessons, flashcards and reference tables.
 * [Browser tests](tests/play.mjs) play through the UI using Playwright. [Content checks](tests/content.mjs) validate bank structure and objective coverage.
 
 ## Contributing
