@@ -46,10 +46,10 @@ Progress saves automatically in this browser under `soc-shift-v1`. Continue rest
 
 Choose **Practice Exam** on the main menu. Your latest attempt for each exam version saves separately from your campaign.
 
-* **[Practice Exam](https://notrob-gif.github.io/soc-shift/exam.html).** Take a timed or untimed set of 90 questions for SY0-701 or SY0-801, drawn from a bank of 195 original questions. Shorter sets cover one domain at a time.
+* **[Practice Exam](https://notrob-gif.github.io/soc-shift/exam.html).** Each SY0-701 or SY0-801 exam starts with five interactive scenarios, one per domain. Answer 85 more questions with one correct choice each. Take 90 minutes in timed mode or work at your own pace. Short practice offers ten questions or a set of twelve scenarios.
 * **[Study Guide](https://notrob-gif.github.io/soc-shift/study.html).** Open the guide from the exam page to review 17 lessons, test yourself with flashcards and look up topics in ten reference tables.
 
-Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. On the practice exam it shows the right answer and explains why.
+Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. On the practice exam it reveals the solution for zero credit. In untimed practice, **Check answer** locks and grades your response. After grading, review individual answers and results by objective.
 
 ## CompTIA Security+ SY0-701 alignment
 

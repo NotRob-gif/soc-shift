@@ -161,8 +161,55 @@ dialog .actions:last-child {justify-content:flex-end;margin-top:20px}
   .grid {grid-template-columns:repeat(5,1fr)}
   .headband span:first-child {flex:1 0 100%}
 }
+.context {margin-top:16px; max-width:76ch; line-height:1.6}
+.brief,.workspace {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); gap:22px; align-items:start}
+.brief {padding:19px; border:2px solid #c7aa6c; border-radius:12px; background:#fffdfa}
+.brief h2 {margin:6px 0 10px}
+.brief ol {padding-left:22px; line-height:1.6}
+.brief .exhibit,.workspace .exhibit {margin:0; padding:16px; font-size:.84rem}
+.steps {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:16px 0 22px}
+.steps button {flex-direction:column; gap:3px; padding:9px 5px; line-height:1.25; overflow-wrap:anywhere}
+.steps button>span {font:bold 21px/1 Pixel,monospace}
+.steps button:has(span span:not(:empty)):not([aria-pressed=true]) {color:var(--green); background:#e0f6ee}
+.workspace .nav {gap:8px; margin:16px 0 4px}
+.workspace .nav button {font-size:.92rem; padding-inline:11px}
+.tasklist {grid-template-columns:minmax(0,1fr); gap:16px}
+.tasklist+.tasklist {margin-top:24px; padding-top:18px; border-top:2px dashed #c7aa6c}
+.tasklist h2 {font-size:24px}
+fieldset.task {border:0; padding:0; margin:0}
+.task legend {font-weight:800; padding:0 0 6px}
+.pairs {display:flex; flex-wrap:wrap; gap:8px}
+.pairs .choice {display:flex; flex:1 0 auto; max-width:100%; min-height:46px; margin:0; padding:10px; line-height:1.3}
+.pairs input {width:18px; height:18px}
+.reason,.selection {display:block; margin-top:6px; font-size:.91rem; font-weight:500}
+.selection {color:var(--muted)}
+.selection:empty {display:none}
+.exam-nav {border-top:2px solid #d9be83; padding-top:16px}
+.analysis {margin:10px 0; border:2px solid #a6adc4; border-radius:9px; background:#fffefa; overflow:hidden}
+.analysis summary {margin:0; box-shadow:none; color:var(--ink)}
+.analysis[open] summary {background:#e4edf8}
+.analysis[open] summary span:last-child {transform:rotate(90deg)}
+.topic {width:100%; text-align:left; justify-content:space-between; border:0; border-top:1px solid #c8cedf; border-radius:0; box-shadow:none; padding:13px 18px; color:var(--blue)}
+.topic b {white-space:nowrap}
+.topic:hover {background:#f0f5ff}
+.topic:focus-visible,.analysis summary:focus-visible {outline-offset:-4px}
+@media(max-width:760px) {
+  .brief,.workspace {grid-template-columns:minmax(0,1fr); gap:16px}
+  .brief {padding:13px}
+  .steps {gap:5px}
+  .steps small {font-size:12px}
+  .exam-nav .actions {flex:1 1 100%}
+  .exam-nav button {flex:auto}
+  .headband span:first-child {flex-basis:100%}
+}
+@media(max-width:560px) {
+  .steps small {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+  .workspace .nav button {flex:auto}
+  .brief .exhibit,.workspace .exhibit {padding:12px}
+  .tasklist h2 {font-size:22px}
+}
   </style>
-  <script type="module" src="./src/exam.js?v=20261230"></script>
+  <script type="module" src="./src/exam.js?v=775e570"></script>
 </head>
 <body>
   <header>

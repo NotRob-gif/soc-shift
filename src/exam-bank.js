@@ -3096,5 +3096,1947 @@ export const bank = [
     ],
     "why": "An NDA protects shared information. An SLA sets measurable service levels. A statement of work spells out one project.",
     "v7": "5.3"
+  },
+  {
+    "id": 195,
+    "obj": "1.2",
+    "v7": "1.3",
+    "title": "Registration release",
+    "role": "Release coordinator",
+    "prompt": "Registration opens tonight. Decide whether the university can release a new course search service.",
+    "exhibit": "RELEASE 41  /  Course search\n18:00  Approval covers search only\n18:15  Canary traffic starts at 5%\n18:18  Error rate reaches 4.8%\nRule   Revert above 2% for two minutes\n18:21  Error rate still 4.5%\nFallback  Previous release verified at 17:45",
+    "steps": [
+      {
+        "name": "Scope the release",
+        "size": 2
+      },
+      {
+        "name": "Map dependencies",
+        "size": 2
+      },
+      {
+        "name": "Interpret the rollout",
+        "size": 2
+      },
+      {
+        "name": "Apply the stop rule",
+        "size": 2
+      },
+      {
+        "name": "Close the ticket",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "A developer wants to include an unrelated fee calculation.",
+        "options": [
+          "Request a separate change for the fee update",
+          "Bundle it with the approved search release",
+          "Add it to the deployment notes afterward"
+        ],
+        "why": "Fee calculation falls outside the scope that reviewers approved."
+      },
+      {
+        "label": "Deploy the approved course search changes.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "Release 41 covers course search."
+      },
+      {
+        "label": "Which service needs a dependency check before release?",
+        "options": [
+          "The catalog database queried by search",
+          "A standalone alumni mailing list",
+          "An offline badge printer"
+        ],
+        "why": "Map the services on the request path to predict the impact of failure."
+      },
+      {
+        "label": "Where is the fallback recorded?",
+        "options": [
+          "17:45 verification",
+          "18:15 canary start",
+          "18:21 error sample"
+        ],
+        "why": "The previous build was verified before the rollout."
+      },
+      {
+        "label": "What did sending 5% of traffic to the release accomplish?",
+        "options": [
+          "It limited the number of users exposed to failure",
+          "It verified the backup can restore the database",
+          "It proved the release can handle peak load"
+        ],
+        "why": "A canary limits exposure while the team observes real requests."
+      },
+      {
+        "label": "The canary alone proves that peak demand is safe.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "Five percent of traffic cannot demonstrate peak capacity."
+      },
+      {
+        "label": "Earliest required rollback if the rate stayed above the limit",
+        "options": [
+          "18:20",
+          "18:18",
+          "18:22"
+        ],
+        "why": "Add two minutes to the first sustained breach at 18:18."
+      },
+      {
+        "label": "What should the release owner do at 18:21?",
+        "options": [
+          "Restore the verified previous release",
+          "Increase traffic to 25% for a larger sample",
+          "Continue until registration opens"
+        ],
+        "why": "The error rate stayed above the agreed threshold for three minutes."
+      },
+      {
+        "label": "Discard the error samples after service recovers.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "The decision record needs the evidence that triggered the rollback."
+      },
+      {
+        "label": "What evidence supports closing the change?",
+        "options": [
+          "Successful search tests, normal error rates and a recorded rollback",
+          "A copy of the original approval alone",
+          "A successful command exit code alone"
+        ],
+        "why": "Test the user-facing service and record the actual outcome."
+      }
+    ],
+    "why": "The approval defines the scope. A measured rollback trigger tells the team when to stop, and a user-facing test confirms recovery."
+  },
+  {
+    "id": 196,
+    "obj": "2.5",
+    "v7": "2.4",
+    "title": "Tournament outage",
+    "role": "Event operations analyst",
+    "prompt": "A game design club reports that its tournament site briefly disappeared. Reconstruct the incident from the edge service records.",
+    "exhibit": "EVENT WINDOW  /  Tournament portal\n12:00  Baseline 800 requests per minute\n12:04  46,000 requests per minute from 820 networks\n12:05  Requests target the same leaderboard URL\n12:06  Web workers saturated, database load normal\n12:09  Edge rate limit applied to leaderboard\n12:11  Sign-in and score viewing pass synthetic tests",
+    "steps": [
+      {
+        "name": "Identify the surge",
+        "size": 2
+      },
+      {
+        "name": "Classify impact",
+        "size": 2
+      },
+      {
+        "name": "Trace saturation",
+        "size": 2
+      },
+      {
+        "name": "Limit disruption",
+        "size": 2
+      },
+      {
+        "name": "Validate recovery",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Peak requests per minute",
+        "options": [
+          "46,000",
+          "820",
+          "800"
+        ],
+        "why": "The log lists 820 source networks and 46,000 requests per minute."
+      },
+      {
+        "label": "Which observation is strongest evidence of a distributed event?",
+        "options": [
+          "The simultaneous surge across hundreds of networks",
+          "The name of the affected page",
+          "The normal database load"
+        ],
+        "why": "Independent source networks distinguish a distributed surge from one busy host."
+      },
+      {
+        "label": "Which security property suffered directly?",
+        "options": [
+          "Availability",
+          "Integrity",
+          "Confidentiality"
+        ],
+        "why": "The symptom was loss of service. No record change or disclosure is shown."
+      },
+      {
+        "label": "The evidence confirms a change to tournament scores.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "There is no record of altered scores."
+      },
+      {
+        "label": "Which resource first shows clear exhaustion?",
+        "options": [
+          "Web request workers",
+          "Database storage",
+          "Identity provider certificates"
+        ],
+        "why": "The record explicitly reports saturated workers."
+      },
+      {
+        "label": "Which route is associated with the surge?",
+        "options": [
+          "Leaderboard",
+          "Sign-in",
+          "Score submission"
+        ],
+        "why": "The 12:05 event identifies the targeted route."
+      },
+      {
+        "label": "Which response preserves unaffected routes?",
+        "options": [
+          "Limit excess requests to the leaderboard at the edge",
+          "Block every visitor for the rest of the tournament",
+          "Reset all players’ passwords"
+        ],
+        "why": "A targeted limit protects shared resources while other requests continue."
+      },
+      {
+        "label": "Allow normal sign-in requests while limiting excess leaderboard traffic.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "Separate routes let unaffected functions continue."
+      },
+      {
+        "label": "First recorded successful end-to-end tests",
+        "options": [
+          "12:11",
+          "12:09",
+          "12:06"
+        ],
+        "why": "The rate limit is a change. The later successful tests are evidence of recovery."
+      },
+      {
+        "label": "Which statement belongs in the incident update?",
+        "options": [
+          "Service tests passed after limiting traffic. Intent is unconfirmed.",
+          "An identified attacker stole the standings.",
+          "The database ran out of space."
+        ],
+        "why": "The traffic pattern supports investigation. It cannot establish intent or data theft."
+      }
+    ],
+    "why": "Separate the observed outage from assumptions about its cause. Measure recovery using the actions visitors actually perform."
+  },
+  {
+    "id": 197,
+    "obj": "3.4",
+    "v7": "3.4",
+    "title": "Dining failover",
+    "role": "Continuity coordinator",
+    "prompt": "A residence hall outage has interrupted meal payments. Work through the continuity decision and check the recovery targets.",
+    "exhibit": "DINING SYSTEM  /  All times local\nOutage starts       11:20\nLast replica write  11:17\nNightly export      02:00\nStandby ready       11:31\nFirst good purchase 11:36\nApproved RPO 5 min, RTO 20 min\nReceipts queue on disconnected registers.",
+    "steps": [
+      {
+        "name": "Choose a recovery source",
+        "size": 2
+      },
+      {
+        "name": "Measure data loss",
+        "size": 2
+      },
+      {
+        "name": "Measure downtime",
+        "size": 2
+      },
+      {
+        "name": "Verify the targets",
+        "size": 2
+      },
+      {
+        "name": "Reconcile sales",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Which recovery copy best meets the data loss target?",
+        "options": [
+          "The 11:17 replica",
+          "The 02:00 export",
+          "Last week’s archive"
+        ],
+        "why": "The replica trails the outage by three minutes."
+      },
+      {
+        "label": "Use the nightly export as the sole recovery copy.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "The export is many hours older than the outage."
+      },
+      {
+        "label": "How many minutes of writes may be missing from that copy?",
+        "options": [
+          "3 minutes",
+          "11 minutes",
+          "16 minutes"
+        ],
+        "why": "Compare the final replicated write with the start of the outage."
+      },
+      {
+        "label": "Approved maximum age of recovered data",
+        "options": [
+          "5 minutes",
+          "20 minutes",
+          "16 minutes"
+        ],
+        "why": "The recovery point objective sets the data loss limit."
+      },
+      {
+        "label": "How long was the payment service unavailable, using the first good purchase?",
+        "options": [
+          "16 minutes",
+          "11 minutes",
+          "19 minutes"
+        ],
+        "why": "A ready server at 11:31 is only an intermediate milestone. The purchase succeeded at 11:36."
+      },
+      {
+        "label": "Deadline for successful purchases",
+        "options": [
+          "11:40",
+          "11:25",
+          "11:51"
+        ],
+        "why": "The 20-minute restoration target starts at 11:20."
+      },
+      {
+        "label": "Standby startup alone proves that a register can take payments.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "A transaction tests the service from the user’s side."
+      },
+      {
+        "label": "Which result can the incident lead report?",
+        "options": [
+          "Both recovery targets were met",
+          "Only the data recovery target was met",
+          "Only the restoration time target was met"
+        ],
+        "why": "Three minutes is within five, and sixteen is within twenty."
+      },
+      {
+        "label": "How should staff handle queued receipts?",
+        "options": [
+          "Reconcile unique transaction IDs before posting missing purchases",
+          "Replay all receipts without matching IDs",
+          "Discard the queue after failover"
+        ],
+        "why": "Matching IDs prevents duplicate charges while recovering omitted records."
+      },
+      {
+        "label": "Retain the register queue until reconciliation is verified.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "The receipts support reconciliation and help identify missing purchases."
+      }
+    ],
+    "why": "Measure lost writes and unavailable time separately. Reconcile the register queue after recovery."
+  },
+  {
+    "id": 198,
+    "obj": "4.8",
+    "v7": "4.9",
+    "title": "Payroll transfer review",
+    "role": "Incident investigator",
+    "prompt": "A payroll clerk denies exporting a staff directory. Correlate the evidence before deciding what the records actually prove.",
+    "exhibit": "CASE 07  /  Clocks in UTC\nIdentity provider and file service use accurate time.\nProxy clock is 4 minutes fast.\n08:12  Identity  Session M7 for clerk account\n08:14  Files     Directory export, M7, 12 MB\n08:19  Proxy     12 MB upload, unknown destination, M7\n08:16  Identity  Session M7 revoked\nProxy does not inspect content.",
+    "steps": [
+      {
+        "name": "Identify the session",
+        "size": 2
+      },
+      {
+        "name": "Align the clocks",
+        "size": 2
+      },
+      {
+        "name": "Order the events",
+        "size": 2
+      },
+      {
+        "name": "Test the claim",
+        "size": 2
+      },
+      {
+        "name": "Preserve evidence",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Which value best connects the events?",
+        "options": [
+          "The session identifier M7",
+          "The size of the directory alone",
+          "The clerk’s job title"
+        ],
+        "why": "An identifier carried across sources is stronger evidence than matching file sizes."
+      },
+      {
+        "label": "Which record establishes the export time?",
+        "options": [
+          "File service",
+          "Identity provider",
+          "Proxy clock"
+        ],
+        "why": "The file service records the export at 08:14."
+      },
+      {
+        "label": "When did the upload occur on the accurate timeline?",
+        "options": [
+          "08:15",
+          "08:19",
+          "08:23"
+        ],
+        "why": "Subtract the four-minute offset from the proxy time. Retain the raw timestamps."
+      },
+      {
+        "label": "Overwrite the original proxy timestamps to remove the offset.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Keep the original records and apply the correction in a working timeline."
+      },
+      {
+        "label": "Was the upload before or after revocation?",
+        "options": [
+          "One minute before",
+          "Three minutes after",
+          "Seven minutes after"
+        ],
+        "why": "The corrected time precedes 08:16."
+      },
+      {
+        "label": "From export to upload, how much time passed?",
+        "options": [
+          "1 minute",
+          "5 minutes",
+          "4 minutes"
+        ],
+        "why": "The export occurred at 08:14 and the corrected upload at 08:15."
+      },
+      {
+        "label": "What can the investigator support?",
+        "options": [
+          "The export and upload shared a session, but the content is unverified",
+          "The clerk personally sent the directory",
+          "Revocation failed to block a later upload"
+        ],
+        "why": "A session is not proof of the operator’s identity. Byte counts alone cannot establish file contents."
+      },
+      {
+        "label": "Matching byte counts prove the files were identical.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "Different files can be the same size."
+      },
+      {
+        "label": "Preserve timestamped source logs and document the four-minute offset.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "A second investigator must be able to reproduce the correlation."
+      },
+      {
+        "label": "Which follow-up would best test whether the same file left the device?",
+        "options": [
+          "Compare endpoint file transfer telemetry with the exported file identifier",
+          "Check the clerk’s next scheduled work shift",
+          "Compare the total number of directory entries"
+        ],
+        "why": "Endpoint evidence can connect a specific file to a transfer when a proxy records only size."
+      }
+    ],
+    "why": "Correlate identifiers and normalize clocks before drawing conclusions. Report what the evidence supports and what remains unknown."
+  },
+  {
+    "id": 199,
+    "obj": "5.2",
+    "v7": "5.2",
+    "title": "Studio outage budget",
+    "role": "Risk analyst",
+    "prompt": "The campus radio station is deciding whether to fund an alternate broadcast link. Assess the exposure and recommend how to track the remaining risk.",
+    "exhibit": "RISK FILE  /  Studio uplink\nEstimated loss per outage     $12,000\nCurrent frequency            3 outages per year\nWith backup                  1 outage per year\nAnnual backup cost           $9,000\nLoss per outage stays the same.\nPolicy requires owner review above $10,000 in residual annual loss.",
+    "steps": [
+      {
+        "name": "Establish exposure",
+        "size": 2
+      },
+      {
+        "name": "Estimate residual loss",
+        "size": 2
+      },
+      {
+        "name": "Compare annual costs",
+        "size": 2
+      },
+      {
+        "name": "Classify the decision",
+        "size": 2
+      },
+      {
+        "name": "Assign ownership",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Loss for one studio outage",
+        "options": [
+          "$12,000",
+          "$36,000",
+          "$9,000"
+        ],
+        "why": "The estimate per event is $12,000."
+      },
+      {
+        "label": "What is the present annualized loss expectancy?",
+        "options": [
+          "$36,000",
+          "$12,000",
+          "$4,000"
+        ],
+        "why": "Multiply the loss per event by the expected annual frequency."
+      },
+      {
+        "label": "Expected outages per year with the backup",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "why": "Frequency drops from three outages to one."
+      },
+      {
+        "label": "What is the expected annual loss after installing the link, excluding its price?",
+        "options": [
+          "$12,000",
+          "$9,000",
+          "$21,000"
+        ],
+        "why": "One remaining outage costs $12,000. The subscription is a separate control expense."
+      },
+      {
+        "label": "Expected reduction before subscription fees",
+        "options": [
+          "$24,000",
+          "$15,000",
+          "$9,000"
+        ],
+        "why": "Avoiding two $12,000 losses saves $24,000 before costs."
+      },
+      {
+        "label": "What net annual benefit is expected after paying for the backup?",
+        "options": [
+          "$15,000",
+          "$24,000",
+          "$27,000"
+        ],
+        "why": "Subtract $12,000 in remaining loss and $9,000 in control cost from $36,000."
+      },
+      {
+        "label": "Which risk treatment does the alternate link implement?",
+        "options": [
+          "Mitigation",
+          "Transfer",
+          "Avoidance"
+        ],
+        "why": "The station continues operating and makes service interruptions less frequent."
+      },
+      {
+        "label": "The link transfers all financial liability to a provider.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "The backup reduces frequency. No transfer agreement is described."
+      },
+      {
+        "label": "How far above the review threshold is the expected remaining loss?",
+        "options": [
+          "$2,000",
+          "$9,000",
+          "$12,000"
+        ],
+        "why": "Subtract the $10,000 threshold from $12,000."
+      },
+      {
+        "label": "What should happen to the remaining risk?",
+        "options": [
+          "Send the $12,000 exposure to the owner for review",
+          "Close it because the control saves money",
+          "Record only the price of the link as residual risk"
+        ],
+        "why": "The remaining expected loss exceeds the review threshold."
+      }
+    ],
+    "why": "Financial benefit and risk tolerance are separate decisions. A cost-effective control can leave enough risk to require review."
+  },
+  {
+    "id": 200,
+    "obj": "4.5",
+    "v7": "4.6",
+    "title": "Newsroom access",
+    "role": "Identity administrator",
+    "prompt": "The campus newspaper is replacing shared editorial accounts. Apply the approved access rules and decide what to do when staff roles change.",
+    "exhibit": "EDITORIAL ACCESS  /  Approved matrix\nReporter    Draft and submit own stories\nReviewer    Comment on submitted stories\nPublisher   Release approved stories\nRule        Authors cannot approve their own articles\nGuest       Review one assigned story for 48 hours\nAudit       Identify the person behind every change",
+    "steps": [
+      {
+        "name": "Provision identities",
+        "size": 2
+      },
+      {
+        "name": "Evaluate requests",
+        "size": 3
+      },
+      {
+        "name": "Enforce separation",
+        "size": 2
+      },
+      {
+        "name": "Restrict guests",
+        "size": 2
+      },
+      {
+        "name": "Verify the transfer",
+        "size": 2
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Which account design meets the audit requirement?",
+        "options": [
+          "Individual identities linked to editorial roles",
+          "One shared identity for each shift",
+          "An anonymous editing link with a strong password"
+        ],
+        "why": "Shared credentials make individual attribution unreliable."
+      },
+      {
+        "label": "Let the whole editorial shift use a shared login.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Each change must be traceable to an individual."
+      },
+      {
+        "label": "A reporter must comment on one colleague’s submission. What should change?",
+        "options": [
+          "Grant review permission for that story only",
+          "Grant full publishing rights",
+          "Make the reporter a site administrator"
+        ],
+        "why": "Limit the additional access to the task and resource."
+      },
+      {
+        "label": "A reporter submits their own draft.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "Submitting a draft is part of the reporter role."
+      },
+      {
+        "label": "A reviewer publishes a story without a publisher role.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Release is reserved for publishers."
+      },
+      {
+        "label": "Which rule prevents a writer from approving their own submission?",
+        "options": [
+          "Compare the current reviewer with the author before approval",
+          "Require a longer password for reviewers",
+          "Log every approval once a month"
+        ],
+        "why": "A transaction-level check enforces separation of duties even when roles overlap."
+      },
+      {
+        "label": "An author with two roles approves their own article.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "The author restriction still applies when roles overlap."
+      },
+      {
+        "label": "What is the best setting for the guest?",
+        "options": [
+          "Scope review to the assigned article with automatic expiry",
+          "Allow access to all drafts for 48 hours",
+          "Give a permanent account and request a yearly review"
+        ],
+        "why": "Both resource scope and duration are specified."
+      },
+      {
+        "label": "A guest comments on another team’s unassigned draft.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "The guest is limited to one assigned article."
+      },
+      {
+        "label": "Retain the release permission after the transfer to reporter only.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Retained rights can cause privilege creep."
+      },
+      {
+        "label": "A publisher transfers to reporting only. How should the editor verify the change?",
+        "options": [
+          "Remove publishing rights and verify effective permissions including inherited groups",
+          "Add reporter access and retain existing groups",
+          "Change the display name and wait for the password to expire"
+        ],
+        "why": "Role changes should remove unneeded privileges, including inherited permissions."
+      }
+    ],
+    "why": "Use named accounts, narrow permissions and time limits. Check effective access after each role change."
+  },
+  {
+    "id": 201,
+    "obj": "1.3",
+    "v7": "1.4",
+    "title": "Release signing incident",
+    "role": "Software trust coordinator",
+    "prompt": "A game studio paused distribution after a signing laptop disappeared. Decide which releases can ship, where to store the replacement key and how to communicate trust to players.",
+    "exhibit": "RELEASE RECORD  /  Client 3.2\n09:10  Laptop lost with signing key K1\n09:25  Build A signed with K1, origin unknown\n10:00  Key K2 created in managed hardware\n10:10  Build B from a verified source, signed by K2\nCatalog  Independently managed certificate list\nRule  Block suspect keys and unverifiable builds.",
+    "steps": [
+      {
+        "name": "Contain the loss",
+        "size": 2
+      },
+      {
+        "name": "Handle the replacement",
+        "size": 2
+      },
+      {
+        "name": "Review the build queue",
+        "size": 2
+      },
+      {
+        "name": "Restore trust",
+        "size": 2
+      },
+      {
+        "name": "Document the outcome",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Suspend releases signed by K1.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "The lost laptop could expose the key."
+      },
+      {
+        "label": "Continue trusting K1 until its ordinary expiration.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Suspected compromise requires prompt revocation."
+      },
+      {
+        "label": "Destination for K2 private operations",
+        "options": [
+          "Managed hardware",
+          "Public catalog",
+          "Player download folder"
+        ],
+        "why": "Private signing operations should remain inside the protected device."
+      },
+      {
+        "label": "Material that players receive",
+        "options": [
+          "Public verification certificate",
+          "Private signing key",
+          "Key recovery credentials"
+        ],
+        "why": "Verifiers need the public component."
+      },
+      {
+        "label": "Build A with a valid signature from the suspect laptop",
+        "options": [
+          "Hold",
+          "Release"
+        ],
+        "why": "A valid signature cannot re-establish custody of K1."
+      },
+      {
+        "label": "Build B after independent K2 validation",
+        "options": [
+          "Release",
+          "Hold"
+        ],
+        "why": "The source and trusted replacement signature are verified."
+      },
+      {
+        "label": "Where should players obtain the new verification certificate?",
+        "options": [
+          "Managed catalog",
+          "Unverified mirror",
+          "Comment on a download page"
+        ],
+        "why": "The catalog is managed independently of a distribution mirror."
+      },
+      {
+        "label": "What should happen to the certificate for K1?",
+        "options": [
+          "Request revocation",
+          "Extend its validity",
+          "Publish its private key"
+        ],
+        "why": "Revocation signals the loss of trust before normal expiry."
+      },
+      {
+        "label": "What does successful K2 verification support?",
+        "options": [
+          "The signed bytes have not changed since signing",
+          "The build is guaranteed free of bugs",
+          "The download is confidential"
+        ],
+        "why": "Signature verification detects later changes to the signed content."
+      }
+    ],
+    "why": "A signature binds a file to a key. The trust decision also depends on the key’s custody and the source of the file."
+  },
+  {
+    "id": 202,
+    "obj": "2.3",
+    "v7": "2.2",
+    "title": "Festival vendor alerts",
+    "role": "Message triage analyst",
+    "prompt": "The student festival desk has three requests before ticket sales open. Sort the reports, check the evidence and decide which contacts need follow-up.",
+    "exhibit": "APPROVED VENDOR  /  tickets.example\nA   Email from billing@ticket5.example requests new payment details.\nB   Text message directs volunteers to a payroll sign-in link.\nC   Voice caller asks for a login code.\nD   Expected ticket manifest in the authenticated vendor portal.\nKnown contact  Procurement directory\nNo evidence of a successful sign-in yet.",
+    "steps": [
+      {
+        "name": "Classify the channel",
+        "size": 3
+      },
+      {
+        "name": "Route the messages",
+        "size": 3
+      },
+      {
+        "name": "Verify the supplier",
+        "size": 1
+      },
+      {
+        "name": "Evaluate evidence",
+        "size": 2
+      },
+      {
+        "name": "Escalate safely",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Report A",
+        "options": [
+          "Email phishing",
+          "Voice phishing",
+          "Text phishing"
+        ],
+        "why": "An email uses a lookalike domain."
+      },
+      {
+        "label": "Report B",
+        "options": [
+          "Smishing",
+          "Vishing",
+          "Tailgating"
+        ],
+        "why": "Smishing is delivered by text message."
+      },
+      {
+        "label": "Report C",
+        "options": [
+          "Vishing",
+          "Smishing",
+          "USB baiting"
+        ],
+        "why": "The request arrived by voice."
+      },
+      {
+        "label": "Send A to procurement for independent verification.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "A payment change from an unfamiliar domain needs verification."
+      },
+      {
+        "label": "Open B on the payroll computer.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Use a trusted portal rather than a link from an unexpected message."
+      },
+      {
+        "label": "Retrieve D from the known portal after verifying the account.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "The authenticated portal matches the expected delivery path."
+      },
+      {
+        "label": "Best callback source",
+        "options": [
+          "Procurement directory",
+          "Number supplied in A",
+          "Caller ID from C"
+        ],
+        "why": "Use independently maintained contact details."
+      },
+      {
+        "label": "A uses a lookalike domain.",
+        "options": [
+          "Supported",
+          "Unsupported"
+        ],
+        "why": "The digit 5 replaces the last letter of tickets."
+      },
+      {
+        "label": "The payroll account was definitely compromised.",
+        "options": [
+          "Unsupported",
+          "Supported"
+        ],
+        "why": "No successful session or credential entry is confirmed."
+      },
+      {
+        "label": "What should go in the ticket?",
+        "options": [
+          "Channel, timestamps and preserved reports",
+          "A copied login code",
+          "A claim that funds were stolen"
+        ],
+        "why": "Record the relevant evidence without including authentication secrets."
+      }
+    ],
+    "why": "Classify each channel, verify requests through independent contacts and distinguish suspected exposure from confirmed access."
+  },
+  {
+    "id": 203,
+    "obj": "3.3",
+    "v7": "3.3",
+    "title": "Research data release",
+    "role": "Data protection analyst",
+    "prompt": "Researchers need attendance trends for a grant. Prepare a release that supports their analysis within the campus privacy rules.",
+    "exhibit": "DATA REQUEST  /  Spring term\nRequired  Attendance totals by program only\nMinimum published group  10 students\nRobotics  8    Art  41    Music  10\nSource  Name, student ID, program, attendance\nTransfer  Managed portal for named researchers\nRetention ends  June 30, including shared copies.",
+    "steps": [
+      {
+        "name": "Trim the export",
+        "size": 3
+      },
+      {
+        "name": "Apply the minimum",
+        "size": 3
+      },
+      {
+        "name": "Check inference risk",
+        "size": 1
+      },
+      {
+        "name": "Set permissions",
+        "size": 2
+      },
+      {
+        "name": "Close the release",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Student ID",
+        "options": [
+          "Remove",
+          "Keep"
+        ],
+        "why": "The recipient does not require individual records."
+      },
+      {
+        "label": "Program name",
+        "options": [
+          "Keep",
+          "Remove"
+        ],
+        "why": "The analysis groups results by program."
+      },
+      {
+        "label": "Student name",
+        "options": [
+          "Remove",
+          "Keep"
+        ],
+        "why": "A name is unnecessary for an aggregate."
+      },
+      {
+        "label": "Robotics",
+        "options": [
+          "Suppress",
+          "Publish"
+        ],
+        "why": "Eight falls below ten."
+      },
+      {
+        "label": "Art",
+        "options": [
+          "Publish",
+          "Suppress"
+        ],
+        "why": "Forty-one exceeds the minimum."
+      },
+      {
+        "label": "Music",
+        "options": [
+          "Publish",
+          "Suppress"
+        ],
+        "why": "The minimum includes a group of ten."
+      },
+      {
+        "label": "All other program totals are visible. What should happen to the grand total?",
+        "options": [
+          "Suppress it if it reveals the hidden group by subtraction",
+          "Publish it in another tab",
+          "Include the roster as a footnote"
+        ],
+        "why": "A total can undo suppression through simple subtraction."
+      },
+      {
+        "label": "Grant named researchers read access.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "Access should be limited to approved recipients."
+      },
+      {
+        "label": "Enable a permanent public sharing link.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "The approved transfer is restricted and time-limited."
+      },
+      {
+        "label": "What closes the June 30 retention task?",
+        "options": [
+          "Verify deletion of shared copies and record completion",
+          "Rename the shared file",
+          "Remove the portal bookmark"
+        ],
+        "why": "An expiration date requires a verified disposal action."
+      }
+    ],
+    "why": "Share a minimal summary, protect it in transit and through storage, then verify disposal. Avoid totals that expose suppressed cells."
+  },
+  {
+    "id": 204,
+    "obj": "4.8",
+    "v7": "4.9",
+    "title": "Evidence intake",
+    "role": "Evidence custodian",
+    "prompt": "A campus video editing station was isolated after an unauthorized export. Prepare its evidence record and identify gaps before analysis starts.",
+    "exhibit": "CUSTODY FILE  /  E-806\nSerial VX-29    Device isolated, running\n09:10 UTC  Jordan seals item E-806\n09:35 UTC  Jordan signs release to Lee\n09:36 UTC  Receiving signature blank\nImage digest captured at acquisition\nPolicy  Work only on verified copies.\nPreserve originals and log every handoff.",
+    "steps": [
+      {
+        "name": "Identify the item",
+        "size": 2
+      },
+      {
+        "name": "Audit custody",
+        "size": 3
+      },
+      {
+        "name": "Resolve the gap",
+        "size": 1
+      },
+      {
+        "name": "Validate the image",
+        "size": 2
+      },
+      {
+        "name": "Prepare analysis",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Unique evidence reference",
+        "options": [
+          "E-806",
+          "Editing station",
+          "09:35"
+        ],
+        "why": "The evidence tag follows the item through transfers."
+      },
+      {
+        "label": "Physical hardware identifier",
+        "options": [
+          "VX-29",
+          "E-806",
+          "Jordan"
+        ],
+        "why": "The serial number distinguishes this hardware from other stations."
+      },
+      {
+        "label": "Release time recorded",
+        "options": [
+          "Present",
+          "Missing"
+        ],
+        "why": "The release was recorded at 09:35 UTC."
+      },
+      {
+        "label": "Receiving signature recorded",
+        "options": [
+          "Missing",
+          "Present"
+        ],
+        "why": "The receiver field is blank."
+      },
+      {
+        "label": "Time zone documented",
+        "options": [
+          "Present",
+          "Missing"
+        ],
+        "why": "The log specifies UTC."
+      },
+      {
+        "label": "Best next action",
+        "options": [
+          "Flag the gap and obtain a documented acknowledgment",
+          "Backdate a signature on Lee’s behalf",
+          "Delete the incomplete entry"
+        ],
+        "why": "Record the actual evidence and explain any delay."
+      },
+      {
+        "label": "Compare the copy digest with the acquisition record.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "The comparison can detect changes in the copy."
+      },
+      {
+        "label": "Analyze an altered copy with a mismatched digest.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Investigate the mismatch and obtain a verified copy first."
+      },
+      {
+        "label": "Where should analysis occur?",
+        "options": [
+          "On a verified working copy",
+          "On the sealed original",
+          "On an unrecorded export"
+        ],
+        "why": "The policy preserves the original for independent examination."
+      }
+    ],
+    "why": "A verified copy protects the original. Document missing custody records accurately instead of guessing who received an item."
+  },
+  {
+    "id": 205,
+    "obj": "4.4",
+    "v7": "4.4",
+    "title": "Silent print servers",
+    "role": "Monitoring engineer",
+    "prompt": "A dashboard shows no print jobs at two sites. Find the missing signal, decide what the evidence supports and repair the alert policy.",
+    "exhibit": "COLLECTOR  /  15:00 UTC\nHeartbeat every 60 seconds, even when idle.\nPage on-call after 3 consecutive missed beats.\nNorth   Last beat 14:59   Jobs 0\nSouth   Last beat 14:53   Jobs 0\nEast    Last beat 15:00   Jobs 21\nMaintenance  None approved\nThe collector is receiving other event types.",
+    "steps": [
+      {
+        "name": "Triage the sites",
+        "size": 3
+      },
+      {
+        "name": "Check the timeline",
+        "size": 2
+      },
+      {
+        "name": "Interpret the silence",
+        "size": 1
+      },
+      {
+        "name": "Configure alerts",
+        "size": 2
+      },
+      {
+        "name": "Test the rule",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "North",
+        "options": [
+          "Monitor",
+          "Page"
+        ],
+        "why": "One interval has elapsed."
+      },
+      {
+        "label": "South",
+        "options": [
+          "Page",
+          "Monitor"
+        ],
+        "why": "Seven minutes exceeds the three-beat threshold."
+      },
+      {
+        "label": "East",
+        "options": [
+          "Monitor",
+          "Page"
+        ],
+        "why": "East sent its heartbeat at 15:00."
+      },
+      {
+        "label": "First missed beat at South",
+        "options": [
+          "14:54",
+          "14:53",
+          "14:56"
+        ],
+        "why": "The first missed interval is one minute after the last receipt."
+      },
+      {
+        "label": "Earliest page time",
+        "options": [
+          "14:56",
+          "14:55",
+          "15:00"
+        ],
+        "why": "The missed beats are 14:54, 14:55 and 14:56."
+      },
+      {
+        "label": "What can you conclude about South?",
+        "options": [
+          "Its heartbeat path needs investigation",
+          "The printer is definitely powered off",
+          "There were no print requests"
+        ],
+        "why": "A missing heartbeat does not identify which component failed."
+      },
+      {
+        "label": "Require a print job before sending a heartbeat.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Heartbeats must be independent of activity."
+      },
+      {
+        "label": "Route missing heartbeat events to the duty analyst.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "The policy calls for a page to the responsible team."
+      },
+      {
+        "label": "Best acceptance test",
+        "options": [
+          "Simulate three missed signals in staging, verify the page and restore the signal",
+          "Print one document",
+          "Review the dashboard color scheme"
+        ],
+        "why": "A full test covers detection, notification and recovery."
+      }
+    ],
+    "why": "A missing activity record can mean an idle service. An independent heartbeat and tested routing make collection failures visible."
+  },
+  {
+    "id": 206,
+    "obj": "5.3",
+    "v7": "5.3",
+    "title": "Vendor exit review",
+    "role": "Supplier risk coordinator",
+    "prompt": "A transcription contract ends Friday. Campus services must retain needed records, close supplier access and document deletion before the exit file is approved.",
+    "exhibit": "EXIT FILE  /  VoiceWorks\nThu 15:00  Export created, contents unchecked\nFri 17:00  Support access must end\nActive   Service token and two named users\nRetention  Supplier must erase copies within 14 days\nEvidence  Signed deletion record covering backups\nOwner  Procurement lead",
+    "steps": [
+      {
+        "name": "Prepare the transfer",
+        "size": 3
+      },
+      {
+        "name": "Close access",
+        "size": 3
+      },
+      {
+        "name": "Verify revocation",
+        "size": 1
+      },
+      {
+        "name": "Review the deletion receipt",
+        "size": 2
+      },
+      {
+        "name": "Escalate exceptions",
+        "size": 1
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Validate file counts against the source.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "A comparison detects omissions."
+      },
+      {
+        "label": "Test a sample of exported transcripts.",
+        "options": [
+          "Allow",
+          "Deny"
+        ],
+        "why": "Successful export alone does not prove readability."
+      },
+      {
+        "label": "Delete the source before validation.",
+        "options": [
+          "Deny",
+          "Allow"
+        ],
+        "why": "Keep the source available until recovery is verified."
+      },
+      {
+        "label": "Service token at the cutoff",
+        "options": [
+          "Revoke",
+          "Keep"
+        ],
+        "why": "An integration can continue even when user accounts are closed."
+      },
+      {
+        "label": "Both named support users at the cutoff",
+        "options": [
+          "Revoke",
+          "Keep"
+        ],
+        "why": "Supplier access must end at the agreed time."
+      },
+      {
+        "label": "Approved campus archive owner",
+        "options": [
+          "Keep",
+          "Revoke"
+        ],
+        "why": "The campus still needs a custodian."
+      },
+      {
+        "label": "What confirms completion?",
+        "options": [
+          "Disabled grants and a verified denial through the approved access test",
+          "A deleted desktop shortcut",
+          "A closed purchasing ticket"
+        ],
+        "why": "The test verifies an enforcement decision."
+      },
+      {
+        "label": "Receipt covers live records only.",
+        "options": [
+          "Return",
+          "Accept"
+        ],
+        "why": "The contract includes backups."
+      },
+      {
+        "label": "Signed record covers all copies within fourteen days.",
+        "options": [
+          "Accept",
+          "Return"
+        ],
+        "why": "Both the scope and deadline match."
+      },
+      {
+        "label": "No receipt has arrived by the deadline. What next?",
+        "options": [
+          "Document the exception and escalate to procurement",
+          "Declare closure because access was disabled",
+          "Issue a new service token"
+        ],
+        "why": "Loss of access does not demonstrate deletion."
+      }
+    ],
+    "why": "A complete exit requires usable records, verified revocation and evidence for all copies covered by the contract."
+  },
+  {
+    "id": 207,
+    "obj": "1.1",
+    "v7": "1.1",
+    "prompt": "What is the primary function of the new alert?",
+    "context": "Researchers enter the archive with badges. A new rule requires an alert whenever a door remains open for more than 30 seconds. Fire code requires the door to stay usable for emergency exits. The facility manager wants to classify the alert separately from the badge reader.",
+    "pick": 1,
+    "choices": [
+      "Detective",
+      "Preventive",
+      "Corrective",
+      "Directive"
+    ],
+    "reasons": [
+      "The alarm reports an open door after the threshold is reached.",
+      "The badge reader can deny entry. The alert does not block passage.",
+      "The alarm itself does not close the door or restore the latch.",
+      "A posted rule tells staff what to do. The alert observes a condition."
+    ],
+    "why": "Classify the specific action being evaluated. The existing reader and the new alert serve different purposes."
+  },
+  {
+    "id": 208,
+    "obj": "1.1",
+    "v7": "1.2",
+    "prompt": "Which change best prevents one employee from completing the entire transaction?",
+    "context": "A scholarship processor can approve an award and edit the bank account receiving it. All staff already use strong authentication. An audit finds that a single employee can redirect an award and approve the change without another person seeing it.",
+    "pick": 1,
+    "choices": [
+      "Require a different authorized person to approve a recipient change",
+      "Require the processor to authenticate a second time",
+      "Send an end-of-month export to audit",
+      "Rotate processors between departments each quarter"
+    ],
+    "reasons": [
+      "The system can compare both identities before allowing payment.",
+      "It verifies the same identity twice.",
+      "The payment could leave before an audit detects it.",
+      "An individual still has both powers during each rotation."
+    ],
+    "why": "Enforce independent authorization at the point where money could be redirected."
+  },
+  {
+    "id": 209,
+    "obj": "1.2",
+    "v7": "1.3",
+    "prompt": "What must be demonstrated before approving the release?",
+    "context": "A new staff scheduling release passed unit tests. In a rehearsal the team discovered that the release rewrites stored rosters into a format the old version cannot read. The current recovery plan only reinstalls the old application. The maintenance window is tomorrow.",
+    "pick": 1,
+    "choices": [
+      "Restore a representative roster and open it in the previous version",
+      "Double the number of web servers",
+      "Notify staff of a longer maintenance window",
+      "Verify the new interface in another browser"
+    ],
+    "reasons": [
+      "This tests the failure identified in rehearsal.",
+      "More capacity cannot make the previous version read the new format.",
+      "Communication gives users warning but leaves recovery untested.",
+      "Browser compatibility is unrelated to the stored format."
+    ],
+    "why": "Test recovery of the data and the application as a compatible pair."
+  },
+  {
+    "id": 210,
+    "obj": "1.3",
+    "v7": "1.4",
+    "prompt": "Which method best lets students verify the university released the download?",
+    "context": "Students download an accessibility plug-in from several volunteer mirrors. Each mirror hosts both the file and a text file containing its checksum. A mirror operator could replace both. The university already publishes a trusted verification certificate through its managed software catalog.",
+    "pick": 1,
+    "choices": [
+      "Verify a university digital signature using the catalog certificate",
+      "Compare the file to a second checksum on the same mirror",
+      "Require larger download files to be compressed",
+      "Check that the mirror uses a secure web connection"
+    ],
+    "reasons": [
+      "The mirror cannot issue a valid university signature with the public certificate.",
+      "Both checksums are controlled by the same operator.",
+      "Compression does not authenticate the publisher.",
+      "Transport protection authenticates the mirror, not the university publisher."
+    ],
+    "why": "Use a trust source independent of the mirror."
+  },
+  {
+    "id": 211,
+    "obj": "1.1",
+    "v7": "1.2",
+    "prompt": "Which design enforces this requirement most directly?",
+    "context": "A student can sign into the library from a personal device. Staff payroll exports require a university-managed device and recent verification. During a valid session a laptop falls out of compliance. The library must remain available, but the next payroll export must be refused.",
+    "pick": 1,
+    "choices": [
+      "Evaluate device health and session assurance on each payroll request",
+      "Trust all devices on the campus network until logout",
+      "Shorten passwords for library accounts",
+      "Allow exports and review a monthly report"
+    ],
+    "reasons": [
+      "The sensitive action can be refused without ending library access.",
+      "A location check would miss the mid-session change.",
+      "Password length is unrelated to device posture.",
+      "Detection after an export misses the required enforcement point."
+    ],
+    "why": "Make the decision at the protected resource using current context."
+  },
+  {
+    "id": 212,
+    "obj": "2.3",
+    "v7": "2.2",
+    "prompt": "Which response most reliably verifies the request?",
+    "context": "A campus club receives a call from someone claiming to be a printing vendor. The caller knows the event name and asks the treasurer to read a one-time login code. The number shown on the phone matches a familiar number on the club website.",
+    "pick": 1,
+    "choices": [
+      "End the call and contact the vendor through the approved directory",
+      "Ask the caller to repeat the public event date",
+      "Trust the call because the displayed number matches",
+      "Ask for a different employee from the same call"
+    ],
+    "reasons": [
+      "The directory supplies an independent contact path.",
+      "The date is public and proves little about identity.",
+      "Displayed caller information can be misleading.",
+      "The current caller still controls the connection."
+    ],
+    "why": "Use a separately established channel and keep login codes private."
+  },
+  {
+    "id": 213,
+    "obj": "2.5",
+    "v7": "2.4",
+    "prompt": "Which explanation best fits the pattern?",
+    "context": "Security staff see the same source make one failed sign-in against each of 240 accounts in twenty minutes. No single account approaches the lockout threshold. There is no evidence about where any usernames or passwords came from, and no successful sign-in is recorded.",
+    "pick": 1,
+    "choices": [
+      "Suspected password spraying",
+      "Repeated guessing against one account",
+      "Confirmed theft of an active session",
+      "A user mistyping a password after a reset"
+    ],
+    "reasons": [
+      "Activity spread thinly across many identities fits this pattern.",
+      "There is only one failure per identity.",
+      "The record shows failed logins, with no session evidence.",
+      "One user would not normally generate attempts for 240 identities."
+    ],
+    "why": "The breadth of accounts and low attempt count per account are the strongest clues."
+  },
+  {
+    "id": 214,
+    "obj": "2.2",
+    "v7": "2.1",
+    "prompt": "Which motivation is most strongly supported by the evidence?",
+    "context": "A design studio receives a threat to publish unreleased character art unless it transfers money. The sender supplies a sample of a private draft. Systems are still accessible, no files appear encrypted and the message makes no political demand.",
+    "pick": 1,
+    "choices": [
+      "Financial extortion",
+      "Political activism",
+      "Destruction of production systems",
+      "Authorized security testing"
+    ],
+    "reasons": [
+      "The sender demands payment in exchange for withholding material.",
+      "There is no stated political demand.",
+      "The threat concerns disclosure while the systems still work.",
+      "An unsolicited demand for payment is not evidence of authorization."
+    ],
+    "why": "The demand and consequence reveal the objective even if the actor’s identity is unknown."
+  },
+  {
+    "id": 215,
+    "obj": "2.4",
+    "v7": "2.3",
+    "prompt": "Which action most completely eliminates this unnecessary exposure?",
+    "context": "The university retires a ticketing site and removes it from the public directory. Its old hostname still resolves to a running server using software the vendor no longer supports. The records have already been migrated, and the service owner confirms no applications depend on the server.",
+    "pick": 1,
+    "choices": [
+      "Decommission the old service and remove its obsolete records",
+      "Change the text on the old login page",
+      "Remove only the public hostname",
+      "Accept the risk until the next annual review"
+    ],
+    "reasons": [
+      "This ends the running service and removes the stale name.",
+      "The unsupported application remains active.",
+      "The service can remain reachable through other paths.",
+      "There is no remaining service need to justify keeping it online."
+    ],
+    "why": "Retire the unused asset through change control and verify its removal."
+  },
+  {
+    "id": 216,
+    "obj": "2.6",
+    "v7": null,
+    "prompt": "Which design most directly limits the consequences if the assistant follows the embedded text?",
+    "context": "An admissions assistant summarizes uploaded essays. One essay contains text instructing the assistant to ignore its normal job and reveal other students’ notes. The assistant only needs the applicant’s essay and never needs access to the rest of the admissions system.",
+    "pick": 1,
+    "choices": [
+      "Supply only the current essay and deny the assistant access to other records",
+      "Increase the maximum summary length",
+      "Rely entirely on a stronger instruction at the top of the essay",
+      "Store all applicants’ notes in the same conversation"
+    ],
+    "reasons": [
+      "Even a bad model decision cannot retrieve data outside the permitted scope.",
+      "Output length does not constrain data access.",
+      "Another instruction is not an enforced access boundary.",
+      "This exposes more records than the task requires."
+    ],
+    "why": "Treat documents as untrusted input and enforce data boundaries outside the model."
+  },
+  {
+    "id": 217,
+    "obj": "3.1",
+    "v7": "3.1",
+    "prompt": "Who is responsible for deploying and validating that update?",
+    "context": "The campus housing team runs its own application on rented virtual machines. The provider manages the physical facility, networking hardware and hypervisor. A critical operating system update is available for the guest servers. The contract does not include managed operating system services.",
+    "pick": 1,
+    "choices": [
+      "The campus team that manages the guest operating systems",
+      "The provider’s physical security group",
+      "The hypervisor vendor",
+      "The housing application’s end users"
+    ],
+    "reasons": [
+      "The customer controls the guest software in this arrangement.",
+      "Facility access is separate from guest administration.",
+      "The patch applies to the guest, not the virtualization platform.",
+      "Application access gives residents no server management responsibility."
+    ],
+    "why": "Assign responsibility according to the service boundary in the contract."
+  },
+  {
+    "id": 218,
+    "obj": "3.2",
+    "v7": "3.2",
+    "prompt": "Which design best enforces the required traffic pattern now?",
+    "context": "Scoreboards in the athletics center receive schedules from one internal server. The displays do not need to contact one another, initiate connections to payroll or browse the internet. The devices cannot run endpoint software. A replacement would take a year.",
+    "pick": 1,
+    "choices": [
+      "Use isolated device ports and allow only the schedule service",
+      "Use a new network name with the same routing permissions",
+      "Move displays and payroll to a common dedicated segment",
+      "Add a warning to the on-screen calendar"
+    ],
+    "reasons": [
+      "Port isolation blocks peer traffic. A narrow allow rule controls other destinations.",
+      "Renaming leaves paths unchanged.",
+      "The displays would share a trust boundary with payroll.",
+      "A warning cannot enforce which devices may communicate."
+    ],
+    "why": "Enforce the rule where traffic leaves the devices and between peers."
+  },
+  {
+    "id": 219,
+    "obj": "3.3",
+    "v7": "3.3",
+    "prompt": "Which change best applies data minimization while preserving the requested analysis?",
+    "context": "The registrar sends weekly enrollment summaries to the planning office. Analysts only need the number of students in each degree program. The current export includes full names, student numbers, addresses and dates of birth. The planning office has no reason to inspect individual records.",
+    "pick": 1,
+    "choices": [
+      "Generate program totals before sharing the export",
+      "Encrypt the full roster and share the key",
+      "Replace names with codes while retaining all other fields",
+      "Send the roster through a different transfer service"
+    ],
+    "reasons": [
+      "The recipient gets exactly the figures needed.",
+      "The recipient can still read all unnecessary fields.",
+      "The unnecessary individual records remain.",
+      "Changing transport does not reduce content."
+    ],
+    "why": "Reduce the information transferred at its source."
+  },
+  {
+    "id": 220,
+    "obj": "3.4",
+    "v7": "3.4",
+    "prompt": "Which improvement best addresses the failure observed in rehearsal?",
+    "context": "The campus magazine replicates its production files to another region every minute. During rehearsal, an operator deletes the current issue. The deletion reaches the replica before the team notices. Editors want to recover yesterday’s work even if a production administrator makes a mistake.",
+    "pick": 1,
+    "choices": [
+      "Keep versioned backups protected from production deletion and test restores",
+      "Increase replication frequency to every second",
+      "Place another replica in a third region with the same deletion behavior",
+      "Add a second connection to the primary storage system"
+    ],
+    "reasons": [
+      "Earlier versions survive an accidental deletion propagated to replicas.",
+      "The deletion would propagate faster.",
+      "Every mirror would still apply the deletion.",
+      "A second path improves access to the same current state."
+    ],
+    "why": "Maintain independently protected recovery points and verify that they restore."
+  },
+  {
+    "id": 221,
+    "obj": "3.2",
+    "v7": "3.2",
+    "prompt": "Which design provides the narrowest required access?",
+    "context": "A public course catalog needs to accept secure web requests. The database contains unpublished sections and must never accept a direct connection from an internet client. A separate application tier is available. The team must limit the effect of a compromise at the public edge.",
+    "pick": 1,
+    "choices": [
+      "Expose the web tier and permit database connections only from the application tier",
+      "Put all three tiers in the public subnet with identical permissions",
+      "Publish the database behind a second public hostname",
+      "Allow any encrypted connection to the database"
+    ],
+    "reasons": [
+      "Public visitors have no direct path to the data store.",
+      "Identical grants remove isolation between components.",
+      "A different name still provides a public connection path.",
+      "Encryption alone cannot limit connections to the application tier."
+    ],
+    "why": "Give each tier only the paths required for its role."
+  },
+  {
+    "id": 222,
+    "obj": "4.6",
+    "v7": "4.7",
+    "prompt": "Which design best limits the impact of a bad signal?",
+    "context": "A support automation currently opens a ticket when an endpoint stops reporting. A proposed update would also disable the associated user. During a network outage the same alert can fire for hundreds of healthy devices. The desk wants automatic triage without a mass lockout.",
+    "pick": 1,
+    "choices": [
+      "Keep automatic ticketing, cap actions and require approval before disabling accounts",
+      "Increase the automation account’s permissions",
+      "Allow every action and email the weekly totals",
+      "Run the same workflow twice for each alert"
+    ],
+    "reasons": [
+      "The team retains fast triage while preventing an unchecked wave of lockouts.",
+      "Broader permissions increase the damage a faulty decision could cause.",
+      "A weekly report arrives after the accounts would be disabled.",
+      "Repeating the same signal adds no independent confirmation."
+    ],
+    "why": "Separate low-impact collection from high-impact changes and bound the number of accounts affected."
+  },
+  {
+    "id": 223,
+    "obj": "4.3",
+    "v7": "4.3",
+    "prompt": "Which remediation decision is best supported by these facts?",
+    "context": "Two findings compete for one maintenance window. The first affects a public admissions service, is being exploited elsewhere and has a tested fix. The second has a higher severity rating but affects an isolated demonstration image that is powered off and scheduled for destruction tomorrow.",
+    "pick": 1,
+    "choices": [
+      "Fix admissions first and verify retirement of the image",
+      "Patch the image first because its rating is higher",
+      "Wait for a confirmed local incident before fixing admissions",
+      "Close both findings because the image is offline"
+    ],
+    "reasons": [
+      "The live service combines reachability, real exploitation and business value.",
+      "A numerical rating lacks information about this environment.",
+      "A tested preventive change is available now.",
+      "The admissions service remains exposed."
+    ],
+    "why": "Use exposure, exploitation evidence and business impact together with severity."
+  },
+  {
+    "id": 224,
+    "obj": "4.4",
+    "v7": "4.4",
+    "prompt": "How should the analyst tune the rule?",
+    "context": "A new alert marks every scheduled archive export as suspicious. A review confirms the expected job uses one service identity, one destination and a fixed 20-minute window. Investigators still need to detect exports from that identity to another destination or at a different time.",
+    "pick": 1,
+    "choices": [
+      "Exclude only the combination of approved identity, destination and time",
+      "Ignore all activity by the archive account",
+      "Disable export monitoring for the entire shift",
+      "Increase the size threshold above the largest archive"
+    ],
+    "reasons": [
+      "Changing any one condition still produces an alert.",
+      "A different destination would also be ignored.",
+      "Other users and destinations would escape review.",
+      "A smaller unauthorized export could still matter."
+    ],
+    "why": "Make the exception as specific as the verified business activity."
+  },
+  {
+    "id": 225,
+    "obj": "4.7",
+    "v7": "4.8",
+    "prompt": "Which next action best reduces the chance of immediate reinfection?",
+    "context": "A support technician has isolated a compromised computer, preserved the relevant evidence and removed the confirmed malicious files. The incident team has identified an outdated application as the entry point. A clean replacement image is available, but it contains the same outdated application.",
+    "pick": 1,
+    "choices": [
+      "Patch or remove the affected application and validate the rebuilt device in isolation",
+      "Reconnect the unchanged image to reduce downtime",
+      "Archive the incident report and release the device",
+      "Disable endpoint monitoring during the first day"
+    ],
+    "reasons": [
+      "The original exposure is addressed before returning to service.",
+      "It still contains the known exposure.",
+      "Documentation does not repair the image.",
+      "This reduces evidence of recurrence."
+    ],
+    "why": "Address the original cause before reconnecting the restored endpoint."
+  },
+  {
+    "id": 226,
+    "obj": "4.2",
+    "v7": "4.2",
+    "prompt": "Which record best supports that decision?",
+    "context": "Facilities lends tablets to event staff. Two units share the same friendly name after a reset. The purchase record identifies a batch, but the help desk must determine which physical unit was issued to each worker and whether it returned before the next shift.",
+    "pick": 1,
+    "choices": [
+      "A checkout history linking serial numbers to custodians and return times",
+      "A list of wireless addresses observed in the event hall",
+      "The invoice total for the entire batch",
+      "The most recent device nickname"
+    ],
+    "reasons": [
+      "Each transfer is tied to one physical unit and a time.",
+      "Network presence does not prove return or assigned custody.",
+      "A price cannot identify the current holder.",
+      "The names are duplicated and can change."
+    ],
+    "why": "Use a stable device identifier and a recorded transfer between people."
+  },
+  {
+    "id": 227,
+    "obj": "5.1",
+    "v7": "5.1",
+    "prompt": "Which document should governance publish?",
+    "context": "A university policy requires sensitive research records to remain protected while stored. Each department interprets this differently. Administrators ask for a mandatory document that names the approved storage settings and minimum configuration values. They already have a separate installation checklist for each platform.",
+    "pick": 1,
+    "choices": [
+      "A technical standard",
+      "A second statement of intent",
+      "An optional guideline",
+      "A new installation procedure for one platform"
+    ],
+    "reasons": [
+      "A standard specifies required values that administrators can verify.",
+      "Repeating the broad goal leaves configuration choices unresolved.",
+      "Recommendations cannot establish a mandatory minimum.",
+      "One procedure cannot define the common requirement across platforms."
+    ],
+    "why": "The missing document is the measurable requirement that implements the policy."
+  },
+  {
+    "id": 228,
+    "obj": "5.2",
+    "v7": "5.2",
+    "prompt": "What is the net expected annual financial effect of buying the service?",
+    "context": "A records office expects a rare disruption to cost $40,000 each time it occurs. Historical data suggests one incident every four years. A proposed service costs $12,000 annually and would reduce the loss per incident to $8,000 without changing the frequency. Ignore indirect benefits for this calculation.",
+    "pick": 1,
+    "choices": [
+      "A $4,000 net annual cost",
+      "An $8,000 net annual saving",
+      "A $20,000 net annual saving",
+      "A $2,000 net annual cost"
+    ],
+    "reasons": [
+      "The annual expense exceeds the expected reduction by $4,000.",
+      "That is the reduction before paying the fee.",
+      "This treats the event as annual instead of once every four years.",
+      "That is the remaining annualized loss before the service fee."
+    ],
+    "why": "Expected loss falls from $10,000 to $2,000 per year. Compare the $8,000 reduction with the $12,000 yearly price."
+  },
+  {
+    "id": 229,
+    "obj": "5.3",
+    "v7": "5.3",
+    "prompt": "Which document should contain those measurable commitments?",
+    "context": "A vendor reports 99.99% uptime for its learning platform. Students rely on the platform during final exams. Purchasing needs a contract term that defines how availability is measured, which maintenance windows are excluded and what happens if the provider misses the commitment.",
+    "pick": 1,
+    "choices": [
+      "Service level agreement",
+      "Non-disclosure agreement",
+      "Rules of engagement",
+      "Internal acceptable use policy"
+    ],
+    "reasons": [
+      "It describes measurable service targets and consequences for missing them.",
+      "Its primary concern is the handling of confidential information.",
+      "These define the boundaries of an assessment.",
+      "This governs user behavior rather than provider performance."
+    ],
+    "why": "Put service performance, measurement and remedies into an enforceable service commitment."
+  },
+  {
+    "id": 230,
+    "obj": "5.5",
+    "v7": "5.5",
+    "prompt": "What additional evidence would most directly establish operating effectiveness?",
+    "context": "An auditor needs to establish that quarterly access reviews operated throughout the previous year. The security manager provides a current screenshot showing that reviews are enabled. The system maintains completed review records, including the reviewer, decisions and follow-up tickets for each quarter.",
+    "pick": 1,
+    "choices": [
+      "Sample completed reviews and trace required removals to closed tickets across all four quarters",
+      "Obtain a second screenshot of the current settings",
+      "Read the draft policy for next year",
+      "Count accounts listed in today’s directory"
+    ],
+    "reasons": [
+      "This tests repeated operation and whether decisions led to action.",
+      "It still covers one moment.",
+      "Future intent cannot establish past performance.",
+      "An account count provides no history of review decisions."
+    ],
+    "why": "Evidence must cover both the period in question and the actions taken."
+  },
+  {
+    "id": 231,
+    "obj": "5.6",
+    "v7": "5.6",
+    "prompt": "Which comparison provides the strongest evidence of improvement?",
+    "context": "An awareness campaign teaches student employees to report suspicious messages through a help desk button. Nearly everyone completed the video. The next semester has twice as many employees, and leadership wants to know whether the training changed behavior rather than merely increasing attendance.",
+    "pick": 1,
+    "choices": [
+      "Compare the percentage reporting equivalent practice messages within one hour before and after training",
+      "Compare the total number of messages sent each term",
+      "Count the number of video views",
+      "Compare the price of the two campaigns"
+    ],
+    "reasons": [
+      "The rate and time measure the target behavior and normalize for group size.",
+      "Volume can increase simply because the group grew.",
+      "Views measure participation rather than reporting behavior.",
+      "Cost does not show whether employees acted differently."
+    ],
+    "why": "Compare the intended behavior under similar conditions and account for differences in group size."
   }
 ];
