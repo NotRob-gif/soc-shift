@@ -1,4 +1,10 @@
-import { bank, versions } from './exam-bank.js?v=a9df2f2';
+import { bank as archive, versions } from './exam-bank.js?v=a9df2f2';
+import { practiceForm } from './exam-form.js?v=3bf2767';
+
+// Historical question IDs still resolve when an earlier attempt is opened.
+const bank = archive.slice();
+for (const q of practiceForm) bank[q.id] = {...q, form:true, why:q.why ?? q.reasons[0]};
+let slot = 'exam';
 
 // Practice sessions have their own storage. The campaign save is never accessed.
 const el = id => document.getElementById(id);
@@ -9,7 +15,10 @@ const modes = {timed:'Timed exam', open:'Untimed exam', drill:'Quick practice', 
 const labels = ['General security concepts', '', 'Security architecture', 'Security operations', 'Program management and oversight'];
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const letter = n => String.fromCharCode(65 + n);
-const key = () => 'soc-shift-exam-v1-' + code;
+function storageKey(area = slot, version = code) {
+  if (area === 'legacy') return 'soc-shift-exam-v1-' + version;
+  return `soc-shift-${version}-${area}-1`;
+}
 const memory = new Map();
 
 // Link each objective to a related lesson when one is available.
@@ -46,40 +55,26 @@ function shuffle(list) {
 }
 
 function createSet(code, kind, domain = 0, retry = []) {
-  const {field, quota, topics} = versions[code];
-  const pool = shuffle(bank.filter(q => q[field]));
-  const singles = pool.filter(q => q.pick === 1 && q.choices.length === 4);
-  const group = n => singles.filter(q => Number(q[field][0]) === n);
-  const cases = pool.filter(q => q.steps?.length === 5);
-  let draw;
-  if (kind === 'retry') draw = shuffle(retry.map(id => bank[id]));
-  else if (kind === 'cases') draw = cases;
-  else if (kind === 'drill') draw = domain ? group(domain).slice(0, 10) :
-    shuffle(quota.flatMap((_, i) => group(i + 1).slice(0, 2)));
-  else {
-    const opening = quota.map((_, i) => cases.find(q => Number(q[field][0]) === i + 1));
-    const selected = quota.flatMap((n, i) => {
-      const available = group(i + 1);
-      const chosen = new Set();
-      // Count the opening case toward both the domain quota and objective coverage.
-      for (let j = 0; j < topics[i].length; j++) {
-        const key = `${i + 1}.${j + 1}`;
-        if (opening[i][field] !== key) chosen.add(available.find(q => q[field] === key));
-      }
-      for (const q of available.filter(q => q.context).slice(0, 3)) chosen.add(q);
-      for (const q of available) {
-        if (chosen.size >= n - 1) break;
-        chosen.add(q);
-      }
-      return [...chosen];
-    });
-    draw = [...shuffle(opening), ...shuffle(selected)];
+  let draw = practiceForm;
+  if (kind === 'retry') draw = retry.map(id => bank[id]);
+  if (kind === 'cases') draw = practiceForm.filter(q => q.steps);
+  if (kind === 'drill') {
+    const pool = shuffle(practiceForm.filter(q => q.pick === 1));
+    const group = n => pool.filter(q => Number(q.obj[0]) === n);
+    draw = domain ? group(domain).slice(0, 10) :
+      shuffle(versions[code].quota.flatMap((_, i) => group(i + 1).slice(0, 2)));
   }
+  // Keep the form fixed and balance the key positions across each sitting.
+  const positions = shuffle(draw.filter(q => q.pick === 1).map((_,i) => i % 4));
   return draw.map(q => {
-    const lists = q.tasks ? q.tasks.map(task => task.options) : [q.choices];
-    const order = lists.map(list => {
-      const indexes = list.map((_, i) => i);
-      return list.length === 2 ? indexes.sort((a,b) => list[a].localeCompare(list[b])) : shuffle(indexes);
+    const lists = q.tasks ? q.tasks.map(t => t.options) : [q.choices];
+    const order = lists.map(options => {
+      const indexes = options.map((_,i) => i);
+      if (q.tasks) return indexes.sort((a,b) => options[a].localeCompare(options[b]));
+      if (q.pick !== 1) return shuffle(indexes);
+      const choices = shuffle(indexes.slice(1));
+      choices.splice(positions.pop(), 0, 0);
+      return choices;
     });
     return {id:q.id, order, answers:q.tasks ? q.tasks.map(() => -1) : [], flag:false};
   });
@@ -119,19 +114,19 @@ function validAttempt(s, code) {
   });
 }
 
-function readSave() {
-  let value = memory.get(key());
+function readSave(area = slot, version = code) {
+  const key = storageKey(area, version);
   try {
-    if (!value) value = (temporary ? sessionStorage : localStorage).getItem(key());
+    const value = memory.get(key) || (temporary ? sessionStorage : localStorage).getItem(key);
     const parsed = value && JSON.parse(value);
-    return validAttempt(parsed,code) ? parsed : null;
+    return validAttempt(parsed, version) ? parsed : null;
   } catch { return null; }
 }
 
 function saveRun() {
   const text = JSON.stringify(run);
-  memory.set(key(), text);
-  try { (temporary ? sessionStorage : localStorage).setItem(key(), text); }
+  memory.set(storageKey(), text);
+  try { (temporary ? sessionStorage : localStorage).setItem(storageKey(), text); }
   catch { el('storage').hidden = false; }
 }
 
@@ -157,6 +152,7 @@ function tick() {
 function display(name,html) {
   view = name;
   if (panel.open) panel.close();
+  document.body.classList.toggle('exam-mode', name==='question' && !!bank[run.items[run.pos].id].form);
   root.innerHTML = html;
   window.scrollTo(0,0);
   root.querySelector('[data-focus]')?.focus({preventScroll:true});
@@ -171,48 +167,61 @@ function modal(title,body,actions) {
 }
 
 function home() {
+  code = '801';
+  slot = 'exam';
   run = readSave();
   if (expired()) return finish();
-  const v = versions[code];
-  const pending = run && !run.done;
-  const previous = run && run.done;
-  const notice = pending ? `<aside class="strip"><div><b>${modes[run.kind]} in progress</b><p>${count()} of ${run.items.length} complete ${run.limit ? ' · <span data-clock></span> remaining' : ''}</p></div><button class="gold" data-do="resume">Resume</button></aside>` :
-    previous ? `<aside class="strip"><div><b>Last result · ${modes[run.kind]}</b><p>${score(run.items)} of ${run.items.length} correct · ${percent(run.items)}%</p></div><button data-do="results">View results</button></aside>` : '';
+  const notice = run ? `<aside class="strip"><div><b>${modes[run.kind]} · ${run.done ? 'Last result' : 'In progress'}</b>
+    <p>${run.done ? `${score(run.items)} of 90 correct · ${percent(run.items)}%` : `${count()} of 90 complete ${run.limit ? ' · <span data-clock></span> remaining' : ''}`}</p></div>
+    <button class="gold" data-do="${run.done ? 'results' : 'resume'}">${run.done ? 'View results' : 'Resume'}</button></aside>` : '';
+  const other = [['study','801'],['study','701'],['legacy','801'],['legacy','701']].map(([area, version]) => {
+    const saved = readSave(area, version);
+    if (!saved) return '';
+    return `<button data-do="saved" data-id="${area}" data-version="${version}">${saved.done ? 'Review' : 'Resume'} ${area === 'legacy' ? 'previous ' : ''}SY0-${version} ${modes[saved.kind].toLowerCase()} · ${saved.items.length} questions</button>`;
+  }).join('');
   display('home',`<section class="paper landing">
-    <div class="splash"><div class="kicker">Mesa Vista University</div>
-      <h1 data-focus tabindex="-1">Practice Exam</h1><p>Security+</p></div>
+    <div class="splash"><div class="kicker">Mesa Vista University</div><h1 data-focus tabindex="-1">Practice Exam</h1><p>Security+ · SY0-801</p></div>
     <div class="pad">
-      <div class="row"><h2>Choose your exam</h2><div class="tabs" aria-label="Exam version">${['801','701'].map(v=>`<button data-do="version" data-id="${v}" aria-pressed="${v===code}">SY0-${v}</button>`).join('')}</div></div>
-      <p class="muted">90 questions · 5 interactive scenarios followed by 85 single-answer questions. Covers all ${v.topics.flat().length} objectives across five domains.</p>
-      ${notice}${previous ? domainReport(false) : ''}
+      <h2>90 questions · 5 domains</h2>
+      <p class="muted">Work through five interactive cases, then answer 85 single-choice questions. Both modes use the same questions in the same order. Answer choices shuffle on each attempt.</p>
+      ${notice}${run?.done ? domainReport(false) : ''}
       <div class="modes">
-        <button class="mode yellow" data-do="start" data-id="timed"><span class="kicker">90 MINUTES</span><strong>Timed exam</strong><span>The clock keeps running if you leave. Your answers are graded when time runs out.</span></button>
-        <button class="mode blue" data-do="start" data-id="open"><span class="kicker">NO TIME LIMIT</span><strong>Untimed exam</strong><span>Flag questions for review or check an answer to lock it and see the explanation.</span></button>
+        <button class="mode yellow" data-do="start" data-id="timed"><span class="kicker">90 MINUTES</span><strong>Timed exam</strong><span>Flag questions and review your work. Feedback unlocks after grading. The clock keeps running if you leave.</span></button>
+        <button class="mode blue" data-do="start" data-id="open"><span class="kicker">NO TIME LIMIT</span><strong>Untimed exam</strong><span>Take your time. Check an answer to lock it and see why each option is right or wrong.</span></button>
       </div>
-      <div class="row drill"><div><h2>Short practice</h2><p class="muted">Choose a topic or try all ${bank.filter(q=>q.steps && q[v.field]).length} scenarios.</p></div>
+      ${other ? `<div class="actions saved">${other}</div>` : ''}
+      <details><summary>Short practice</summary>
+        <p>Review questions from this exam. Short practice and retries share one save, separate from your full exam.</p>
         <div class="pick"><select id="domain" aria-label="Practice topic"><option value="0">All five domains</option>${domains().map((d,i)=>`<option value="${i+1}">${i+1}. ${d}</option>`).join('')}</select>
-        <div class="actions"><button data-do="start" data-id="drill">10 questions</button><button data-do="start" data-id="cases">Scenario practice</button></div></div></div>
-      <details><summary>How grading and saves work</summary>
-      <p>Each complete, correct question earns one point. Choose one answer per multiple-choice question. A scenario earns its point when every decision is correct. Unanswered questions earn zero. Review explanations after you submit.</p>
-      <p>Stuck? Press Help me on any question to see the right answer and why it is right. That question is marked Helped, does not count as correct and comes back when you retry missed questions.</p>
-      <p>Full exam questions by domain · ${v.quota.join(' / ')}. Elapsed time includes time away. Each version keeps its latest attempt separately from your campaign. Starting another attempt in that version replaces the previous one.</p>
-      <p>These are original study questions. A practice percentage does not predict a CompTIA scaled score.</p></details>
+        <div class="actions"><button data-do="start" data-id="drill">10 questions</button><button data-do="start" data-id="cases">5 scenarios</button></div></div>
+      </details>
+      <details><summary>Scoring and saves</summary>
+        <p>Each fully correct question earns one point. A case needs all its decisions correct for the point. Review also shows which individual decisions you got right. Incomplete questions and answers revealed with Help me earn zero.</p>
+        <p>Questions per domain · ${versions[code].quota.join(' / ')}. Your latest full attempt saves separately from the campaign and earlier exam versions. Elapsed time includes time away.</p>
+        <p>These are original exercises. A practice percentage does not predict a CompTIA scaled score.</p></details>
       <div class="save-note">${temporary?'Saved in this tab only.':'Progress saves in this browser.'} <a href="${temporary?'./exam.html':'./exam.html?session=1'}">${temporary?'Use device saves':'Use this tab only'}</a></div>
     </div></section>`);
 }
 
+function startSlot(kind) {
+  return kind === 'timed' || kind === 'open' ? 'exam' : 'study';
+}
+
 function askStart(kind) {
-  const d = Number(el('domain')?.value || 0);
-  if (!run) return begin(kind,d);
-  const message = run.done ? 'Your previous result and its review will be replaced.' : 'Your unfinished attempt and its answers will be replaced.';
-  modal('Start a new attempt?',`<p>${message} Your campaign and other exam version are separate.</p>`,
-    `<button data-do="close">Keep current</button><button class="gold" data-do="begin" data-id="${kind}" data-domain="${d}">Start ${modes[kind].toLowerCase()}</button>`);
+  const domain = Number(el('domain')?.value || 0);
+  const area = startSlot(kind);
+  const previous = readSave(area, kind === 'retry' ? code : '801');
+  if (!previous) return begin(kind,domain);
+  const label = area === 'exam' ? 'full exam' : 'short practice';
+  modal('Start a new attempt?',`<p>This replaces your ${previous.done ? 'previous result' : 'unfinished attempt'} for ${label}. Your other saves stay intact.</p>`,
+    `<button data-do="close">Cancel</button><button class="gold" data-do="begin" data-id="${kind}" data-domain="${domain}">Start ${modes[kind].toLowerCase()}</button>`);
 }
 
 function begin(kind,domain) {
   const items = createSet(code,kind,domain,kind==='retry' ? misses().map(t=>t.id) : []);
   if (!items.length) return;
   const start = Date.now();
+  slot = startSlot(kind);
   run = {code,kind,items,pos:0,start,limit:kind==='timed'?start+5400000:0,finish:0,done:false};
   saveRun();
   question();
@@ -225,6 +234,73 @@ function stepRows(q, index) {
 
 function stepDone(t, index) {
   return stepRows(bank[t.id], index).every(i => t.answers[i] >= 0);
+}
+
+function decisionRow(t, i, review, step) {
+  const task = bank[t.id].tasks[i], choice = t.answers[i];
+  const id = `decision-${i}`, tag = `Item ${String(i+1).padStart(2,'0')}`;
+  const heading = `<div class="record-line"><span>${tag}</span><span>${step.take ? 'Checklist' : task.options.length === 2 ? 'Decision' : 'Finding'}</span></div>`;
+  let control;
+  if (review) {
+    const answer = choice < 0 ? 'No response' : task.options[choice];
+    control = `<div class="outcome ${choice===0?'good':'miss'}">${choice===0?'Correct':'Your response'} · ${esc(answer)}</div>
+      ${choice===0 ? '' : `<strong>Correct response · ${esc(task.options[0])}</strong>`}<p>${esc(task.why)}</p>`;
+  } else if (step.take) {
+    control = `<input id="${id}" type="checkbox" data-check="${i}" ${task.options[choice]==='Select'?'checked':''}>`;
+    return `<div class="decision">${heading}<label class="checkline">${control}<span>${esc(task.label)}</span></label></div>`;
+  } else if (task.options.length === 2) {
+    control = `<div class="switches" role="group" aria-labelledby="${id}">${t.order[i].map(n=>`<label><input type="radio" data-task="${i}" name="decision-${i}" value="${n}" ${choice===n?'checked':''}> ${esc(task.options[n])}</label>`).join('')}</div>`;
+  } else {
+    control = `<select data-task="${i}" aria-labelledby="${id}"><option value="-1">Select…</option>${t.order[i].map(n=>`<option value="${n}" ${choice===n?'selected':''}>${esc(task.options[n])}</option>`).join('')}</select>
+      <small class="chosen" id="selection-${i}">${esc(task.options[choice]||'')}</small>`;
+  }
+  return `<div class="decision">${heading}<div class="decision-label" id="${id}">${esc(task.label)}</div>${control}</div>`;
+}
+
+function consolePanel(t, index, review) {
+  const q = bank[t.id], step = q.steps[index];
+  return `<div class="work-panel"><h3><i aria-hidden="true"></i>${esc(step.panel)}</h3>
+    ${step.evidence ? `<pre class="records">${esc(step.evidence)}</pre>` : ''}
+    <div class="panel-note">${step.size} items${step.take ? ` · Select ${step.take}` : ' · Choose one response per item'}</div>
+    ${stepRows(q,index).map(i=>decisionRow(t,i,review,step)).join('')}</div>`;
+}
+
+function stepProgress(t, index) {
+  const q=bank[t.id], step=q.steps[index], rows=stepRows(q,index);
+  if (step.take) {
+    const selected=rows.filter(i=>q.tasks[i].options[t.answers[i]]==='Select').length;
+    return `${selected} of ${step.take} selected`;
+  }
+  return `${rows.filter(i=>t.answers[i]>=0).length} of ${rows.length} answered`;
+}
+
+function decisionScore(t) {
+  return `${t.answers.filter(n=>n===0).length} of ${t.answers.length} decisions correct`;
+}
+
+function activity(t, locked) {
+  const q=bank[t.id], index=t.step??0, step=q.steps[index], last=index===q.steps.length-1;
+  return `<section class="activity" aria-label="${esc(q.title)}">
+    <div class="activity-head"><h1 data-focus tabindex="-1">Activity · ${esc(q.title)}</h1><p>${esc(q.prompt)}</p></div>
+    <div class="step-bar"><div role="group" aria-label="Scenario steps">${q.steps.map((s,i)=>`<button id="step-${i}" data-do="case-step" data-id="${i}" aria-label="Step ${i+1}, ${esc(s.name)}" aria-current="${i===index?'step':'false'}" class="${stepDone(t,i)?'done':''}">${i+1}</button>`).join('')}</div><span>Step ${index+1} of ${q.steps.length}</span></div>
+    <div class="stage-scroll" tabindex="0" role="region" aria-label="Step ${index+1} tasks">
+      <h2><span aria-hidden="true">▤</span> ${index+1}. ${esc(step.name)}</h2><p class="instruction">${esc(step.instruction)}</p>
+      ${consolePanel(t,index,locked)}
+    </div>
+    <div class="stage-actions">${index?`<button data-do="case-step" data-id="${index-1}">← Back</button>`:''}
+      <span role="status" id="hint">${locked ? decisionScore(t) : stepProgress(t,index)}</span>
+      ${last ? locked ? '' : '<button data-do="record-case">Record responses</button>' : `<button data-do="case-step" data-id="${index+1}">Next →</button>`}
+    </div><div class="activity-foot">SOC SHIFT</div>
+  </section>`;
+}
+
+function caseReview(t) {
+  const q=bank[t.id];
+  return `<h2>${esc(q.title)}</h2><p>${decisionScore(t)}</p>`+q.steps.map((step,index)=>{
+    const rows=stepRows(q,index), good=rows.filter(i=>t.answers[i]===0).length;
+    return `<details class="case-review" ${good!==rows.length?'open':''}><summary>${index+1}. ${esc(step.name)} · ${good}/${rows.length} correct</summary>
+      <p>${esc(step.instruction)}</p>${consolePanel(t,index,true)}</details>`;
+  }).join('');
 }
 
 function taskHTML(t, i, review, full = false) {
@@ -265,10 +341,11 @@ function scenario(t, review) {
 
 function answersHTML(t, review = false) {
   const q = bank[t.id];
+  if (q.form && q.tasks) return caseReview(t);
   if (q.tasks) return scenario(t, review);
   return `<div class="choices" role="group" aria-label="Answer choices">` + t.order[0].map((n,k) => {
     const picked = t.answers.includes(n), right = n < q.pick;
-    const reason = review && q.reasons ? `<span class="reason">${esc(q.reasons[n])}</span>` : '';
+    const reason = review && q.reasons && (!q.form || !right) ? `<span class="reason">${esc(q.reasons[n])}</span>` : '';
     const body = `<span class="letter">${letter(k)}</span><span>${esc(q.choices[n])}${reason}</span>`;
     if (review) return `<div class="choice ${right ? 'yes' : picked ? 'no' : ''}">${body}<small>${right ? (picked ? 'Correct · your choice' : 'Correct answer') : picked ? 'Your choice' : ''}</small></div>`;
     return `<label class="choice"><input name="answer" type="${q.pick === 1 ? 'radio' : 'checkbox'}" value="${n}" ${picked ? 'checked' : ''}>${body}</label>`;
@@ -281,7 +358,7 @@ function itemType(q) {
 }
 
 function promptHTML(q) {
-  return `${q.context ? `<p class="context">${esc(q.context)}</p>` : ''}<h1 class="prompt" tabindex="-1" data-focus>${esc(q.prompt)}</h1>`;
+  return `${q.context ? `<p class="context">${esc(q.context)}</p>` : ''}${q.record ? `<pre class="records">${esc(q.record)}</pre>` : ''}<h1 class="prompt" tabindex="-1" data-focus>${esc(q.prompt)}</h1>`;
 }
 
 function answerPanel(t) {
@@ -291,6 +368,101 @@ function answerPanel(t) {
 }
 
 function question() {
+  if (expired()) return finish();
+  const {pos, items, kind, limit}=run, t=items[pos], q=bank[t.id];
+  if (!q.form) return legacyQuestion();
+  const locked=!!(t.checked || t.help), last=pos===items.length-1;
+  const body = q.steps ? activity(t,locked) : `<section class="single">${promptHTML(q)}${answersHTML(t,locked)}<p role="status" id="hint"></p></section>`;
+  display('question',`<div class="exam-view">
+    <div class="exam-top"><div class="exam-line"><span class="exam-name">${modes[kind]} · SY0-${code}</span>
+      <span class="exam-time">${limit?'Remaining':'Elapsed'} <b data-clock></b></span><span>Question ${pos+1} of ${items.length}</span><button data-do="home">Save &amp; exit</button></div></div>
+    <div class="exam-body"><div class="tools-line"><h2>Question ${pos+1}</h2>
+      <button id="flag" aria-pressed="${t.flag}" data-do="flag">${t.flag?'Flagged':'Flag for review'}</button>
+      ${!limit && !locked ? `<button data-do="check" id="check" ${answered(t)?'':'disabled'}>Check answer</button><button data-do="help">Help me</button>`:''}</div>
+      ${locked ? answerPanel(t) : ''}${body}
+    </div>
+    <div class="exam-bottom"><div class="exam-line"><button data-do="back" ${pos?'':'disabled'}>Previous</button><small id="complete">${count()} complete</small>
+      <progress id="meter" value="${count()}" max="${items.length}" aria-label="Questions completed"></progress>
+      <button data-do="map">Review list</button><button class="forward" data-do="${last?'map':'next'}">${last?'Finish':'Next question'}</button></div></div>
+  </div>`);
+}
+
+function navigateCase(index) {
+  const t=run.items[run.pos], q=bank[t.id];
+  if (!q.form || !q.steps) return;
+  const missing = q.steps.findIndex((_,i)=>!stepDone(t,i));
+  if (index === 'record') {
+    if (missing < 0) {
+      el('hint').textContent='Response recorded. You can continue to the next question.';
+      el('hint').classList.add('recorded');
+      return;
+    }
+    t.step=missing;
+  } else t.step=Number(index);
+  saveRun();
+  question();
+  if (index === 'record') el('hint').textContent=`Complete step ${missing+1} first. ${stepProgress(t,missing)}.`;
+}
+
+function setCheck(t, row, selected) {
+  const q=bank[t.id], index=t.step??0, step=q.steps[index];
+  const rows=stepRows(q,index);
+  const marked=rows.filter(i=>q.tasks[i].options[t.answers[i]]==='Select');
+  if (selected && marked.length>=step.take) return false;
+  const active=new Set(marked);
+  if (selected) active.add(row);
+  else active.delete(row);
+  for (const i of rows) {
+    const opts=q.tasks[i].options;
+    t.answers[i]=active.has(i) ? opts.indexOf('Select') : active.size===step.take ? opts.indexOf('Leave clear') : -1;
+  }
+  return true;
+}
+
+function updateAnswer(e) {
+  if (view!=='question' || run.done) return;
+  if (expired()) return finish();
+  const input=e.target, n=Number(input.value), t=run.items[run.pos], q=bank[t.id];
+  if (t.help || t.checked) return;
+  const hint=el('hint');
+  hint.classList.remove('recorded');
+  hint.textContent='';
+  if (input.dataset.check!==undefined) {
+    if (!setCheck(t,Number(input.dataset.check),input.checked)) {
+      input.checked=false;
+      hint.textContent='Clear a selection before adding another.';
+      return;
+    }
+  } else if (input.dataset.task!==undefined) {
+    const i=Number(input.dataset.task);
+    t.answers[i]=n;
+    const selection=el('selection-'+i);
+    if (selection) selection.textContent=q.tasks[i].options[n] || '';
+  } else if (input.name==='answer') {
+    if (q.pick===1) t.answers=[n];
+    else if (!input.checked) t.answers=t.answers.filter(v=>v!==n);
+    else if (t.answers.length<q.pick) t.answers.push(n);
+    else {
+      input.checked=false;
+      hint.textContent='Two answers are already selected. Uncheck one to change it.';
+      return;
+    }
+  } else return;
+  if (q.steps) {
+    const index=t.step??0;
+    const mark=el('step-'+index);
+    if (q.form) {
+      mark.classList.toggle('done',stepDone(t,index));
+      hint.textContent=stepProgress(t,index);
+    } else mark.textContent=stepDone(t,index)?' ✓':'';
+  }
+  saveRun();
+  if (el('check')) el('check').disabled=!answered(t);
+  el('meter').value=count();
+  el('complete').textContent=count()+' complete';
+}
+
+function legacyQuestion() {
   if (expired()) return finish();
   const {pos,items,limit,kind} = run, t=items[pos], q=bank[t.id];
   const locked = t.checked || t.help, last = pos === items.length - 1;
@@ -330,36 +502,6 @@ function confirmAnswer(help) {
   modal(help ? 'Reveal the answer?' : 'Check this answer?',
     `<p>${help ? 'Showing the solution gives this question zero points.' : 'Your current response will be graded immediately.'} You cannot change it afterward.</p>`,
     `<button data-do="close">Keep working</button><button class="gold" data-do="${help?'reveal':'lock'}">${help?'Reveal solution':'Lock and check'}</button>`);
-}
-
-function updateAnswer(e) {
-  if (view!=='question' || run.done) return;
-  if (expired()) return finish();
-  const input=e.target, n=Number(input.value), t=run.items[run.pos], q=bank[t.id];
-  if (t.help || t.checked) return;
-  const hint=el('hint');
-  hint.textContent='';
-  if (input.dataset.task!==undefined) {
-    const i=Number(input.dataset.task);
-    t.answers[i]=n;
-    const selection=el('selection-'+i);
-    if (selection) selection.textContent=q.tasks[i].options[n] || '';
-    if (q.steps) el('step-'+t.step).textContent=stepDone(t,t.step)?' ✓':'';
-  }
-  else if (input.name==='answer') {
-    if (q.pick===1) t.answers=[n];
-    else if (!input.checked) t.answers=t.answers.filter(v=>v!==n);
-    else if (t.answers.length<q.pick) t.answers.push(n);
-    else {
-      input.checked=false;
-      hint.textContent='Two answers are already selected. Uncheck one to change it.';
-      return;
-    }
-  } else return;
-  saveRun();
-  if (el('check')) el('check').disabled=!answered(t);
-  el('meter').value=count();
-  el('complete').textContent=count()+' complete';
 }
 
 function moveTo(pos) {
@@ -421,12 +563,16 @@ function responses() {
 
 function results() {
   const list=run.items, wrong=misses(), flagged=list.filter(t=>t.flag).length;
+  const cases=list.filter(t=>bank[t.id].form && bank[t.id].tasks);
+  const decisions=cases.reduce((n,t)=>n+t.answers.length,0);
+  const matched=cases.reduce((n,t)=>n+(t.help?0:t.answers.filter(a=>a===0).length),0);
   const topics=[...new Map(wrong.map(t=>[topic(bank[t.id]),bank[t.id]]))].map(([name,q])=>({name,q,n:wrong.filter(t=>topic(bank[t.id])===name).length})).sort((a,b)=>b.n-a.n).slice(0,3);
   display('results',`<section class="paper"><div class="headband"><span>SY0-${code} / ${modes[run.kind]}</span><button data-do="home">Exam home</button></div>
     <div class="pad">
       <div class="report"><strong>${percent(list)}%</strong><div><div class="kicker">${run.limit && run.finish===run.limit?'Time expired':'Practice result'}</div>
       <h1 class="prompt" data-focus tabindex="-1">${score(list)} of ${list.length} correct</h1><p>${list.length-count()} incomplete · ${flagged} flagged · ${helped()} helped · ${timeLabel(run.finish-run.start)} elapsed</p></div></div>
       <div class="actions">${wrong.length?'<button class="gold" data-do="review" data-id="missed">Review missed</button>':''}<button data-do="review" data-id="all">Review all</button>${flagged?'<button data-do="review" data-id="flags">Review flags</button>':''}</div>
+      ${cases.length ? `<p class="muted">Cases · ${score(cases)}/${cases.length} fully correct · ${matched}/${decisions} decisions correct without help</p>` : ''}
       <p class="muted">Practice target · 80% correct</p>
       ${responses()}
       <h2 class="break">Objective analysis</h2><p class="muted">Expand a domain and select an objective to review its questions.</p>
@@ -459,7 +605,16 @@ function handleClick(e) {
   if (expired()) return finish();
   const {id,domain}=btn.dataset;
   switch (btn.dataset.do) {
-    case 'version': code=id; home(); el('exam').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true}); break;
+    case 'saved':
+      slot=id;
+      code=btn.dataset.version;
+      run=readSave();
+      if (!run) home();
+      else if (run.done) results();
+      else question();
+      break;
+    case 'case-step': navigateCase(id); break;
+    case 'record-case': navigateCase('record'); break;
     case 'start': askStart(id); break;
     case 'begin': begin(id,Number(domain)); break;
     case 'home': home(); break;
