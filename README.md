@@ -44,12 +44,12 @@ Progress saves automatically in this browser under `soc-shift-v1`. Continue rest
 
 ## Practice exam and study guide
 
-Choose **Practice Exam** on the main menu. Your latest attempt for each exam version saves separately from your campaign.
+Choose **Practice Exam** on the main menu. Full exam progress, short practice and the campaign save separately. Existing SY0-701 and SY0-801 attempts remain available for review or completion.
 
-* **[Practice Exam](https://notrob-gif.github.io/soc-shift/exam.html).** Each SY0-701 or SY0-801 exam starts with five interactive scenarios, one per domain. Answer 85 more questions with one correct choice each. Take 90 minutes in timed mode or work at your own pace. Short practice offers ten questions or a set of twelve scenarios.
+* **[Practice Exam](https://notrob-gif.github.io/soc-shift/exam.html).** One fixed SY0-801 exam covers all 27 objectives. Five interactive cases include 105 decisions across governance, incident triage, cloud architecture, device operations and certificate management. The remaining 85 questions have four options and one correct answer each. Choose 90 minutes or no time limit. Retakes keep the same question order and shuffle the multiple-choice options.
 * **[Study Guide](https://notrob-gif.github.io/soc-shift/study.html).** Open the guide from the exam page to review 17 lessons, test yourself with flashcards and look up topics in ten reference tables.
 
-Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. On the practice exam it reveals the solution for zero credit. In untimed practice, **Check answer** locks and grades your response. After grading, review individual answers and results by objective.
+Stuck? Choose **Help me**. On campus it says what to do next and can walk you there. In a battle it crosses out two wrong answers. In untimed practice it reveals the solution for zero credit. **Check answer** locks and grades your response. Timed mode holds feedback until grading. After grading, review individual answers and results by objective.
 
 ## CompTIA Security+ SY0-701 alignment
 
